@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testng-results ignored="0" total="1" passed="1" failed="0" skipped="0">
+  <reporter-output>
+  </reporter-output>
+  <suite started-at="2026-01-13T12:31:02 IST" name="Suite" finished-at="2026-01-13T12:32:55 IST" duration-ms="113359">
+    <groups>
+    </groups>
+    <test started-at="2026-01-13T12:31:02 IST" name="Test" finished-at="2026-01-13T12:32:55 IST" duration-ms="113359">
+      <class name="mobileTests.Transaction.Invoices.POS_SalesInvoiceTest">
+        <test-method is-config="true" signature="setupDrivers(java.lang.String,java.lang.String,java.lang.String,java.lang.String)[pri:0, instance:mobileTests.Transaction.Invoices.POS_SalesInvoiceTest@6622fc65]" started-at="2026-01-13T12:31:02 IST" name="setupDrivers" finished-at="2026-01-13T12:31:13 IST" duration-ms="10629" status="PASS">
+          <params>
+            <param index="0">
+              <value>
+                <![CDATA[mobile]]>
+              </value>
+            </param>
+            <param index="1">
+              <value>
+                <![CDATA[OVFYJFJRROW4PFZ5]]>
+              </value>
+            </param>
+            <param index="2">
+              <value>
+                <![CDATA[]]>
+              </value>
+            </param>
+            <param index="3">
+              <value>
+                <![CDATA[android]]>
+              </value>
+            </param>
+          </params>
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- setupDrivers -->
+        <test-method is-config="true" signature="setThreadContextForTest()[pri:0, instance:mobileTests.Transaction.Invoices.POS_SalesInvoiceTest@6622fc65]" started-at="2026-01-13T12:31:13 IST" name="setThreadContextForTest" finished-at="2026-01-13T12:31:13 IST" duration-ms="0" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- setThreadContextForTest -->
+        <test-method is-config="true" signature="before()[pri:0, instance:mobileTests.Transaction.Invoices.POS_SalesInvoiceTest@6622fc65]" started-at="2026-01-13T12:31:13 IST" name="before" finished-at="2026-01-13T12:31:14 IST" duration-ms="1172" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- before -->
+        <test-method signature="verifySortingFunctionalityByName()[pri:126, instance:mobileTests.Transaction.Invoices.POS_SalesInvoiceTest@6622fc65]" started-at="2026-01-13T12:31:14 IST" name="verifySortingFunctionalityByName" finished-at="2026-01-13T12:32:54 IST" duration-ms="100045" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- verifySortingFunctionalityByName -->
+        <test-method is-config="true" signature="after()[pri:0, instance:mobileTests.Transaction.Invoices.POS_SalesInvoiceTest@6622fc65]" started-at="2026-01-13T12:32:54 IST" name="after" finished-at="2026-01-13T12:32:55 IST" duration-ms="523" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- after -->
+        <test-method is-config="true" signature="clearThreadContextAfterTest()[pri:0, instance:mobileTests.Transaction.Invoices.POS_SalesInvoiceTest@6622fc65]" started-at="2026-01-13T12:32:55 IST" name="clearThreadContextAfterTest" finished-at="2026-01-13T12:32:55 IST" duration-ms="0" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- clearThreadContextAfterTest -->
+        <test-method is-config="true" signature="tearDownDrivers()[pri:0, instance:mobileTests.Transaction.Invoices.POS_SalesInvoiceTest@6622fc65]" started-at="2026-01-13T12:32:55 IST" name="tearDownDrivers" finished-at="2026-01-13T12:32:55 IST" duration-ms="303" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- tearDownDrivers -->
+      </class> <!-- mobileTests.Transaction.Invoices.POS_SalesInvoiceTest -->
+    </test> <!-- Test -->
+  </suite> <!-- Suite -->
+</testng-results>

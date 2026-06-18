@@ -1,0 +1,90 @@
+package mobilePages.Settinigs.AppSettings;
+ 
+import org.openqa.selenium.WebElement;
+import org.openqa.selenium.support.PageFactory;
+
+import io.appium.java_client.pagefactory.AndroidFindBy;
+import io.appium.java_client.pagefactory.AppiumFieldDecorator;
+import reusableComponents.BaseTest;
+import reusableComponents.DriverManager;
+import reusableComponents.IpathConstant;
+import reusableComponents.PropertyFileUtility;
+import reusableComponents.WebDriverUtility;
+ 
+public class AppSettings extends WebDriverUtility {
+	
+	String className = Thread.currentThread().getStackTrace()[1].getClassName();
+	
+	 @AndroidFindBy(uiAutomator = "new UiSelector().text(\"Sales\")")
+	 private WebElement sales;
+	
+	 @AndroidFindBy(xpath= "//android.widget.TextView[@resource-id=\"cloud.effiasoft.justbillingstd:id/txt_other_payment_modes\"]")
+	 private WebElement  otherPaymentModeOption;
+	 String OtherPaymentModeOptionText= "Other Payment Modes";
+	
+	 @AndroidFindBy(uiAutomator = "new UiSelector().className(\"android.widget.Switch\").instance(3)")
+	  private WebElement  adjustAdvancePaidToggle;
+	 @AndroidFindBy(xpath = "//android.widget.ImageButton[@content-desc=\"Navigate up\"]")
+	 private WebElement backIcon;
+	
+	   
+	
+	    PropertyFileUtility propertyFileUtility = new PropertyFileUtility();
+	    String timeout = new PropertyFileUtility().getPropertyFileData("timeout", IpathConstant.propertyFIlepath);
+ 
+	    public AppSettings() {
+	        PageFactory.initElements(new AppiumFieldDecorator(DriverManager.getMobileDriver()), this);
+	    }
+	    
+	    
+	    
+	    public void clickOnSales() {
+	        clickCustom(sales, "sales", timeout, DriverManager.getMobileDriver());
+	        BaseTest.getLogger(AppSettings.class).info(className + "-" + "successfully clicked sales");
+	      //  threadSleep(propertyFileUtility.getPropertyFileData("threadSleeptime", IpathConstant.propertyFIlepath));
+	    }
+ 
+	
+	
+	    public void clickOnAppOtherPaymentModes() {
+	        try {
+	            scrollToElementByText(OtherPaymentModeOptionText, DriverManager.getMobileDriver());
+	            BaseTest.getLogger(AppSettings.class).info(className + "-" + "scroll to Other Payment Modes Text");
+	            clickCustom(otherPaymentModeOption, "Other Payment Modes", timeout, DriverManager.getMobileDriver());
+	            BaseTest.getLogger(AppSettings.class).info(className + "-" + " otherPaymentModeOption clicked successfully clicked successfully");
+	        } catch (Exception e) {
+	            BaseTest.getErrorLogger().error(className + "-" + "Failed to click otherPaymentModeOption", e);
+	            throw e;
+	        }
+	    }
+	     
+	        
+	        
+	        
+		    public void clickOnAdjustAdvancePaidToggle() {
+		        clickCustom(adjustAdvancePaidToggle, "adjustAdvancePaidToggle", timeout, DriverManager.getMobileDriver());
+		        BaseTest.getLogger(AppSettings.class).info(className + "-" + "successfully clicked Adjust Advance Paid Toggle");
+		       // threadSleep(propertyFileUtility.getPropertyFileData("threadSleeptime", IpathConstant.propertyFIlepath));
+		    }
+		    
+ 
+		   
+	        
+	        
+	        
+		    public void clickOnBackIcon() {
+				try {
+					clickCustom(backIcon, " back icon", timeout, DriverManager.getMobileDriver());
+					BaseTest.getLogger(AppSettings.class).info(className + "-" + className+"-"+"Supplier back icon clicked successfully");
+				} catch (Exception e) {
+					try {
+						DriverManager.getMobileDriver().navigate().back();
+						BaseTest.getLogger(AppSettings.class).info(className + "-" + "back icon clicked successfully using navigate back");
+		
+					}catch (Exception ex) {
+						BaseTest.getErrorLogger().error(className + "-" + "back icon not clicked", ex.getMessage());
+						throw ex;
+					}
+				}
+		    }
+}

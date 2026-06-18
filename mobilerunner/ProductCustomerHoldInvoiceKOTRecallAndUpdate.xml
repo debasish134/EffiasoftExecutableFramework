@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE suite SYSTEM "testng-1.0.dtd">
+<suite name="Suite">
+	<listeners>
+		<listener class-name="reusableComponents.ListnerImplementation"></listener>
+	</listeners>
+  <test thread-count="5" name="Test">
+	    <parameter name="platform" value="mobile"></parameter>
+	<parameter name="udid" value="OVFYJFJRROW4PFZ5"/>
+	<parameter name="platformType" value="android"/>
+    <classes>
+      <class name="mobileTests.Transaction.Invoices.VerifyProductCustomerHoldInvoiceKOTRecallAndUpdateTest"/>
+    </classes>
+  </test> <!-- Test -->
+</suite> <!-- Suite -->

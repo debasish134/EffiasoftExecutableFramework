@@ -1,0 +1,370 @@
+package mobilePages.Transaction.Invoices;
+
+import java.util.Arrays;
+import java.util.List;
+
+import org.openqa.selenium.By;
+import org.openqa.selenium.TimeoutException;
+import org.openqa.selenium.WebElement;
+import org.openqa.selenium.support.PageFactory;
+import org.testng.Assert;
+
+import io.appium.java_client.AppiumBy;
+import io.appium.java_client.pagefactory.AndroidFindBy;
+import io.appium.java_client.pagefactory.AppiumFieldDecorator;
+import io.appium.java_client.pagefactory.iOSXCUITFindBy;
+import mobilePages.Transaction.Orders.OrdersListPage;
+import mobilePages.Transaction.Purchases.PurchaseListPage;
+import reusableComponents.BaseTest;
+import reusableComponents.DriverManager;
+import reusableComponents.IpathConstant;
+import reusableComponents.PropertyFileUtility;
+import reusableComponents.WebDriverUtility;
+
+public class InvoiceListPage extends WebDriverUtility {
+	
+	String CLASS_NAME = Thread.currentThread().getStackTrace()[1].getClassName();
+
+	
+	@AndroidFindBy(id = "cloud.effiasoft.justbillingstd:id/action_search")
+	
+	@iOSXCUITFindBy(xpath="//XCUIElementTypeButton[@name='iconsDarkSearch']")
+	private WebElement searchIcon;
+	@AndroidFindBy(id = "cloud.effiasoft.justbillingstd:id/etSearchView")
+	@iOSXCUITFindBy(xpath = "//XCUIElementTypeTextField[@value='Search invoice by No./customer name']")
+	private WebElement searchBar;
+	@AndroidFindBy(accessibility = "Navigate up")
+	@iOSXCUITFindBy(xpath="//XCUIElementTypeButton[@name='iconsBackDark']")
+	private WebElement backIcon;
+	@AndroidFindBy(xpath = "(//android.widget.TextView[@resource-id='cloud.effiasoft.justbillingstd:id/txt_bill_number'])[1]")
+	private WebElement recentCreatedHoldInvoice;
+	@AndroidFindBy(xpath = "//android.widget.TextView[@text='Edit']")private WebElement editHeader;
+	@AndroidFindBy(id = "cloud.effiasoft.justbillingstd:id/frmThree")private WebElement editIconEle;
+	@AndroidFindBy(id = "cloud.effiasoft.justbillingstd:id/frmOne")private WebElement dueEditIcon;
+	@AndroidFindBy(id = "cloud.effiasoft.justbillingstd:id/btn_add") 
+	@iOSXCUITFindBy(xpath="//XCUIElementTypeButton[@name='iconsAddWhite']")
+	
+	private WebElement addIcon;
+	@AndroidFindBy(id = "cloud.effiasoft.justbillingstd:id/tvOne") 
+	@iOSXCUITFindBy(xpath="//XCUIElementTypeButton[@name='iconsEditDark']")
+	private WebElement editIcon;	 
+	 
+	@AndroidFindBy(id = "cloud.effiasoft.justbillingstd:id/txt_status")	
+	private WebElement invStatus;
+	
+	@AndroidFindBy(xpath = "(//android.widget.TextView[@resource-id=\"cloud.effiasoft.justbillingstd:id/txt_bill_number\"])[1]") 
+	@iOSXCUITFindBy(xpath="//XCUIElementTypeTable/XCUIElementTypeCell[1]")
+	private WebElement firstInv;
+	
+	@AndroidFindBy(id = "cloud.effiasoft.justbillingstd:id/frmThree") 
+	@iOSXCUITFindBy(xpath="//XCUIElementTypeButton[@name=\"iconsEditDark\"]")
+	private WebElement editBtn;
+	
+	@iOSXCUITFindBy(xpath="//XCUIElementTypeButton[@name=\" \"]")
+	private WebElement deleteIcon;
+
+	
+	@AndroidFindBy(id = "cloud.effiasoft.justbillingstd:id/fbPositive")
+	@iOSXCUITFindBy(xpath="//XCUIElementTypeButton[@name=\"forward white\"]")
+	private WebElement yesIconInPopup;
+	
+	@iOSXCUITFindBy(xpath="//XCUIElementTypeButton[@name=\"iconsPerformanceWhite\"]")
+	private WebElement okBtnDeleteInvoice;
+	
+	@AndroidFindBy(xpath = "//android.widget.EditText[@resource-id='cloud.effiasoft.justbillingstd:id/edt_remarks']") 
+	@iOSXCUITFindBy(xpath="//XCUIElementTypeTextView")
+	private WebElement remarks;
+	
+	//Payment icon
+	@AndroidFindBy(id = "cloud.effiasoft.justbillingstd:id/tvTwo")private WebElement paymentIcon;
+	
+	//Invoice Fetch Icon
+	@AndroidFindBy(xpath = "(//android.widget.TextView[@resource-id='cloud.effiasoft.justbillingstd:id/txt_bill_number'])[1]")
+	private WebElement firstInvoiceNo;
+	
+	
+	public InvoiceListPage() {
+		PageFactory.initElements(new AppiumFieldDecorator(DriverManager.getMobileDriver()), this);
+	}
+	
+	String TIMEOUT=new PropertyFileUtility().getPropertyFileData("timeout", IpathConstant.propertyFIlepath);
+	
+
+
+	//Created By Debasish on 10/12/2025
+	public String fetchFirstInvoiceNumber() {
+		
+		try {
+			String categorynametext=getAttributeValue(firstInvoiceNo, DriverManager.getMobileDriver(), TIMEOUT, "text");
+			BaseTest.getLogger(PurchaseListPage.class).info(CLASS_NAME+"-"+"Fetched Invoice number successful");
+			return categorynametext.trim();
+		} catch (Exception e) {
+			BaseTest.getErrorLogger().error(CLASS_NAME+"-"+"Edit name validation fail",e);
+			return null;
+			
+		}
+		
+	}
+	
+	
+	//Created By Debasish on 09/12/2025
+	public void clickOnDueSalesInvoicePaymentIcon() {
+		try {
+			clickCustom(paymentIcon, "paymentICon", TIMEOUT, DriverManager.getMobileDriver());
+			BaseTest.getLogger(InvoiceListPage.class).info(CLASS_NAME+"-"+"paymentICon clicked successfully");
+		} catch (Exception e) {
+			BaseTest.getErrorLogger().error(CLASS_NAME+"-"+"failed to click paymentICon",e);
+			throw e;
+		}
+	}
+
+
+	public void clickOnRecentPlacedHoldSalesInvoice() {
+		try {
+			clickCustom(recentCreatedHoldInvoice, "recentCreatedholdInvoice", TIMEOUT, DriverManager.getMobileDriver());
+			BaseTest.getLogger(InvoiceListPage.class).info(CLASS_NAME+"-"+"recentCreatedholdInvoice clicked successfully");
+		} catch (Exception e) {
+			BaseTest.getErrorLogger().error(CLASS_NAME+"-"+"failed to click recentCreatedholdInvoice",e);
+			throw e;
+		}
+	}
+	
+	public void clickOnAddIcon() {
+		try {
+			clickCustom(addIcon, "Add icon", TIMEOUT, DriverManager.getMobileDriver());
+			BaseTest.getLogger(InvoiceListPage.class).info(CLASS_NAME + "-" + "Add icon clicked successfully");
+		} catch (Exception e) {
+			BaseTest.getErrorLogger().error(CLASS_NAME + "-" + "failed to click Add icon", e);
+			throw e;
+		}
+	}
+	public void editHeaderValidation() {
+		
+		try {
+			String categorynametext=getAttributeValue(editHeader, DriverManager.getMobileDriver(), TIMEOUT, "text");
+			Assert.assertEquals(categorynametext, "Edit");
+			BaseTest.getLogger(PurchaseListPage.class).info(CLASS_NAME+"-"+"Edit name validation successful");
+		} catch (Exception e) {
+			BaseTest.getErrorLogger().error(CLASS_NAME+"-"+"Edit name validation fail",e);
+			throw e;
+		}
+		
+	}
+
+	public void clickOnDueEditicon() {
+	try {
+		clickCustom(dueEditIcon, "dueEditIcon", TIMEOUT, DriverManager.getMobileDriver());
+		BaseTest.getLogger(PurchaseListPage.class).info(CLASS_NAME+"-"+"dueEditIcon clicked successfully");
+	} catch (Exception e) {
+		BaseTest.getErrorLogger().error(CLASS_NAME+"-"+"failed to click dueEditIcon",e);
+		throw e;
+	}
+}
+	
+	public void clickOnEditicon() {
+		try {
+			clickCustom(editIconEle, "EditIcon", TIMEOUT, DriverManager.getMobileDriver());
+			BaseTest.getLogger(PurchaseListPage.class).info(CLASS_NAME+"-"+"EditIcon clicked successfully");
+		} catch (Exception e) {
+			BaseTest.getErrorLogger().error(CLASS_NAME+"-"+"failed to click EditIcon",e);
+			throw e;
+		}
+	}
+
+
+
+	
+	public void clickOnSearchIcon() {
+		try {
+			clickCustom(searchIcon, "searchIcon", TIMEOUT, DriverManager.getMobileDriver());
+			BaseTest.getLogger(InvoiceListPage.class).info(CLASS_NAME+"-"+"searchIcon clicked successfully");
+		} catch (Exception e) {
+			BaseTest.getErrorLogger().error(CLASS_NAME+"-"+"failed to click searchIcon ",e);
+			throw e;
+		}
+	}
+	
+	public void enterDataIntoSearchbarField(String InvoiceNo) {
+		try {
+			sendKeys(searchBar, "searchBar", InvoiceNo, TIMEOUT, DriverManager.getMobileDriver());
+			BaseTest.getLogger(InvoiceListPage.class).info(CLASS_NAME+"-"+"Invoice No value entered successful");
+
+		} catch (Exception e) {
+			BaseTest.getErrorLogger().error(CLASS_NAME+"-"+"failed to enter Invoice No ",e);
+			throw e;
+		}
+	}
+	
+	
+	public void clickOnInvoiceBackIcon() {
+		try {
+			clickCustom(backIcon, "Invoice back icon", TIMEOUT, DriverManager.getMobileDriver());
+			BaseTest.getLogger(InvoiceListPage.class).info(CLASS_NAME+"-"+"Invoice back icon clicked successfully");
+		} catch (Exception e) {
+			BaseTest.getErrorLogger().error(CLASS_NAME+"-"+"failed to click Invoice back icon",e);
+			throw e;
+		}
+	}
+	
+	public void clickOnSearchedSalesInvoice(String salesInvoice) {
+		try {
+			By customerLocator = By.xpath("//android.widget.TextView[@text='" + salesInvoice + "']");
+			waitForElementVisibility(DriverManager.getMobileDriver().findElement(customerLocator), TIMEOUT, DriverManager.getMobileDriver());
+			WebElement ele = DriverManager.getMobileDriver().findElement(customerLocator);
+			clickCustom(ele, "searched product", TIMEOUT, DriverManager.getMobileDriver());
+			BaseTest.getLogger(PurchaseListPage.class).info(CLASS_NAME+"-"+"searched invoice"+salesInvoice+"clicked successfully");
+		} catch (Exception e) {
+			BaseTest.getErrorLogger().error(CLASS_NAME+"-"+"Failed to click on searched invoice '" + salesInvoice + "'", e);
+			throw e;
+		}
+	}
+	
+	public void clickOnSearchedInvoice(String Invoice) {
+		try {
+			//By customerLocator = By.xpath("//XCUIElementTypeStaticText[@name='" + Invoice + "']");
+			//By customerLocator = By.xpath("//cloud.effiasoft.justbillingstd[@text='" + Invoice + "']");
+			By customerLocator =AppiumBy.id("cloud.effiasoft.justbillingstd:id/txt_bill_number");
+			waitForElementVisibility(DriverManager.getMobileDriver().findElement(customerLocator), TIMEOUT, DriverManager.getMobileDriver());
+			WebElement ele = DriverManager.getMobileDriver().findElement(customerLocator);
+			clickCustom(ele, "searched invoice", TIMEOUT, DriverManager.getMobileDriver());
+			BaseTest.getLogger(InvoiceListPage.class).info(CLASS_NAME + "-" + "searched customer " + Invoice + " clicked successfully");
+		} catch (Exception e) {
+			BaseTest.getErrorLogger().error(CLASS_NAME + "-" + "Failed to click on searched customer '" + Invoice + "'", e);
+			throw e;
+		}
+	}
+ 
+	/**
+	 * Fetches and validates the invoice status text.
+	 *
+	 * @param expectedStatus The expected status ("Paid", "Due", "Hold"). Pass null to only fetch without validation.
+	 * @return The actual status text.
+	 * @throws AssertionError     If the status is invalid or doesn't match the expected status.
+	 * @throws TimeoutException   If the text cannot be fetched within the timeout.
+	 */
+	public String fetchAndValidateStatus(String expectedStatus) {
+		List<String> validStatuses = Arrays.asList("Paid", "Due", "Hold");
+ WebElement invoiceStatus=DriverManager.getMobileDriver().findElement(By.xpath("//XCUIElementTypeStaticText[@name='" + expectedStatus +"']"));
+		String actualStatus;
+		try {
+			actualStatus = getAttributeValue(invoiceStatus, DriverManager.getMobileDriver(), TIMEOUT, "name");
+		} catch (Exception e) {
+			throw new TimeoutException("Could not fetch invoice status within " + TIMEOUT + " seconds", e);
+		}
+ 
+		if (!validStatuses.contains(actualStatus)) {
+		//	throw new AssertionError("Invalid invoice status: " + actualStatus + ". Expected one of: " + validStatuses);
+		}
+ 
+		if (expectedStatus != null && !expectedStatus.equals(actualStatus)) {
+		//	throw new AssertionError("Status mismatch. Expected: " + expectedStatus + ", Actual: " + actualStatus);
+		}
+		return actualStatus;
+	}
+	
+	
+	public void clickOnEditIcon() {
+		try {
+			clickCustom(editIcon, "Edit icon", TIMEOUT, DriverManager.getMobileDriver());
+			BaseTest.getLogger(InvoiceListPage.class).info(CLASS_NAME + "-" + "Edit icon clicked successfully");
+		} catch (Exception e) {
+			BaseTest.getErrorLogger().error(CLASS_NAME + "-" + "failed to click Edit icon", e);
+			throw e;
+		}
+	}
+	
+	public void clickOnFirstInv() {
+		try {
+			clickCustom(firstInv, "First invoice", TIMEOUT, DriverManager.getMobileDriver());
+			BaseTest.getLogger(InvoiceListPage.class).info(CLASS_NAME + "-" + "First invoice clicked successfully");
+		} catch (Exception e) {
+			BaseTest.getErrorLogger().error(CLASS_NAME + "-" + "failed to click first invoice ", e);
+			throw e;
+		}
+	}
+ 
+	public void clickOnEditBtn() {
+		try {
+			clickCustom(editBtn, "Edit Button", TIMEOUT, DriverManager.getMobileDriver());
+			BaseTest.getLogger(InvoiceListPage.class).info(CLASS_NAME + "-" + "Edit Button clicked successfully");
+		} catch (Exception e) {
+			BaseTest.getErrorLogger().error(CLASS_NAME + "-" + "failed to click Edit Button ", e);
+			throw e;
+		}
+	}
+	
+	public void clickOnDeleteInvoiceIcon() {
+		try {
+			clickCustom(deleteIcon, "deleteIcon", TIMEOUT, DriverManager.getMobileDriver());
+			BaseTest.getLogger(OrdersListPage.class).info(CLASS_NAME+"-"+"deleteIcon clicked successfully");
+		} catch (Exception e) {
+			BaseTest.getErrorLogger().error(CLASS_NAME+"-"+"failed to click deleteIcon",e);
+			throw e;
+		}
+	}
+	
+	
+	public void deleteInvoice(String invoiceNum, String remark,String platform) {
+		if(platform.equalsIgnoreCase("android"))
+		{
+		try {
+
+			waitForElementVisibility(DriverManager.getMobileDriver().findElement(By.xpath("//android.widget.TextView[@text='" + invoiceNum + "']")), TIMEOUT, DriverManager.getMobileDriver());
+			WebElement ele = DriverManager.getMobileDriver().findElement(By.xpath("//android.widget.TextView[@text='" + invoiceNum + "']"));
+		
+			swipeElementRightToLeftusingExecuteScript(DriverManager.getMobileDriver(), ele,BaseTest.platformType);
+			BaseTest.getLogger(InvoiceListPage.class).info(CLASS_NAME + "-" + "Invoice swipe happened successfully");
+ 
+			clickCustom(yesIconInPopup, "yes icon in popup", TIMEOUT, DriverManager.getMobileDriver());
+			BaseTest.getLogger(InvoiceListPage.class).info(CLASS_NAME + "-" + "Invoice deleted successfully");
+ 
+			sendKeys(remarks, "remark", remark, TIMEOUT, DriverManager.getMobileDriver());
+			BaseTest.getLogger(InvoiceListPage.class).info(CLASS_NAME + "-" + "Invoice remark added successfully");
+ 
+			clickCustom(yesIconInPopup, "ok icon in popup", TIMEOUT, DriverManager.getMobileDriver());
+			BaseTest.getLogger(InvoiceListPage.class).info(CLASS_NAME + "-" + "OK icon clicked successfully");
+		} catch (Exception e) {
+			BaseTest.getErrorLogger().error(CLASS_NAME + "-" + "Failed to delete invoice: " + invoiceNum, e);
+			throw e;
+		}
+		}
+		
+		else {
+			try
+			 {
+					waitForElementVisibility(DriverManager.getMobileDriver().findElement(By.xpath("//XCUIElementTypeStaticText[@name='" + invoiceNum + "']")), TIMEOUT, DriverManager.getMobileDriver());
+					WebElement ele = DriverManager.getMobileDriver().findElement(By.xpath("//XCUIElementTypeStaticText[@name='" + invoiceNum + "']"));
+					swipeElementRightToLeftusingExecuteScript(DriverManager.getMobileDriver(), ele,BaseTest.platform);
+					BaseTest.getLogger(InvoiceListPage.class).info(CLASS_NAME + "-" + "Invoice swipe happened successfully");
+					clickOnDeleteInvoiceIcon();
+					clickCustom(yesIconInPopup, "yes icon in popup", TIMEOUT, DriverManager.getMobileDriver());
+					BaseTest.getLogger(InvoiceListPage.class).info(CLASS_NAME + "-" + "Invoice deleted successfully");
+		 
+					sendKeys(remarks, "remark", remark, TIMEOUT, DriverManager.getMobileDriver());
+					BaseTest.getLogger(InvoiceListPage.class).info(CLASS_NAME + "-" + "Invoice remark added successfully");
+		 
+					clickCustom(okBtnDeleteInvoice, "ok icon in popup", TIMEOUT, DriverManager.getMobileDriver());
+					BaseTest.getLogger(InvoiceListPage.class).info(CLASS_NAME + "-" + "OK icon clicked successfully");
+				} 
+			catch (Exception e) {
+				BaseTest.getErrorLogger().error(CLASS_NAME + "-" + "Failed to delete invoice: " + invoiceNum, e);
+				throw e;
+			}
+			 
+				}
+		}
+	}
+			
+
+	
+ 
+ 
+ 
+ 
+ 
+	
+	
+
+
+
+

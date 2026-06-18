@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+<suite name="Suite">
+	<listeners>
+		<listener class-name="reusableComponents.ListnerImplementation"/>
+	</listeners>
+  <test thread-count="5" name="Test">
+	   <parameter name="platform" value="web"></parameter>
+    <classes>
+      <class name="JBBackOffice_Masters.BackOffice_AdjustmentsTypes_UnitTest">
+		  <methods>
+			  <include name="fn_Check_AdjustmentsTypes_Page_Elements_Display_Status"></include>
+			  <include name="fn_Check_AdjustmentsTypes_Page_Elements_Enable_Status"></include>
+			  <include name="fn_Verify_AdjustmentsTypes_Creation"></include>
+			  <include name="fn_Verify_Multiple_AdjustmentTypes_Creation"></include>
+			  <include name="fn_Verify_Export_Master_Records"></include>
+			  <include name="fn_Verify_AdjustmentTypes_Delete_Process"></include>
+		  </methods>
+      </class>
+    </classes>
+  </test> <!-- Test -->
+</suite> <!-- Suite -->

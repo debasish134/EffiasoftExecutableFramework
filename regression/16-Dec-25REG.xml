@@ -1,0 +1,110 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+<suite name="Suite">
+	<listeners>
+		<listener class-name="reusableComponents.ListnerImplementation"></listener>
+	</listeners>
+	<test thread-count="5" name="Test">
+		<parameter name="platform" value="mobile"></parameter>
+		<parameter name="udid" value="OVFYJFJRROW4PFZ5" />
+		<parameter name="platformType" value="android" />
+		<classes>
+			
+			<!-- Product price catalogue-->
+			<class name="mobileTests.Master.PriceCatalog.POS_PriceCatalogTest" />
+			
+			<!-- Products feature-->
+			<class name="mobileTests.Master.Products.POS_ProductsTest">
+				<methods>
+					<include
+						name="createProductWithMandatoryDetails_SearchValidationTest"></include>
+					<include
+						name="createProductWithAllDetails_SearchValidationTest"></include>
+					<include
+						name="editProduct_ModifyFields_ValidateSearch_ValidateNonClickableFields"></include>
+					<include name="deleteProduct_SearchValidationTest"></include>
+					<include
+						name="createBatchProduct_ValidateAllowNegativeStockNotChecked"></include>
+					<include
+						name="createNonAllowNegativeStockProductCreation_ValidationTest"></include>
+					<include
+						name="createSerialProductAndVerifyAllowNegativeStockIsUncheckedTest"></include>
+					<include
+						name="createRawMaterialProduct_WithMandatoryDetailsTest"></include>
+					<include
+						name="createFixedPriceProduct_WithMandatoryDetailsTest"></include>
+					<include
+						name="verifyErrorOnDuplicateProductCodeCreationTest"></include>
+					<include
+						name="verifyUnitPriceAndMRPValidations_AgainstMSPTest"></include>
+					<include
+						name="verifySalesPriceCatalogHidden_ForPurchasePriceOnlyProductTest"></include>
+					<include
+						name="verifyPurchasePriceCatalogHidden_ForSalesPricePriceOnlyProductTest"></include>
+					<include
+						name="createReturnableProductWithMandatoryDetails_SearchValidationTest"></include>
+					<include
+						name="createFractionalProductWithMandatoryDetails_SearchValidationTest"></include>
+					<include
+						name="createTaxInclusiveProductWithMandatoryDetails_SearchValidationTest"></include>
+					<include
+						name="createProductWithImageEditThenRemoveImage_SearchValidationTest"></include>
+					<include
+						name="createMakeProduct_ValidatePurchaseItemRadioDisabled_AndPurchasePriceCatalogHiddenTest"></include>
+					<include
+						name="verifyValidationMessage_ForUnitPriceGreaterThanMSP_WithDiscountTest"></include>
+					<include
+						name="createInActiveProductWithMandatoryDetails_SearchValidationTest"></include>
+					<include name="mandatoryFieldValidationTest"></include>
+					<include
+						name="createModifierProductWithModifierMapping_SearchValidationTest"></include>
+					<include
+						name="createServiceItemProduct_WithMandatoryDetailsTest"></include>
+					<include
+						name="createChildProductWithParentProductMapping_SearchValidationTest"></include>
+					<include
+						name="createGSTexemptedProductWithMandatoryDetails_SearchValidationTest"></include>
+					<include name="verifyProductsSortingFunctionalityBynameTest"></include>
+					<include
+						name="verifyProductsSortingFunctionalityByAmountTest"></include>
+					<exclude
+						name="createAMetricProductAndMapPriceToVariantsTest"></exclude>
+					<exclude
+						name="verifyMetricProductVariantMappingAndUnmappingFlowTest"></exclude>
+					<exclude
+						name="validateMetricProductVariantAddUnmapAndPreviewTest"></exclude>
+				</methods>
+			</class>
+			
+			<!-- Tables feature-->
+			<class name="mobileTests.Master.Tables.POS_TablesTest" />
+			
+			<!-- Product Unit feature-->
+			<class name="mobileTests.Master.Units.POS_UnitsTest" />
+			
+			<!-- Product category feature-->
+			<class
+				name="mobileTests.Master.ProductCategories.POS_ProductCategoryTest" />
+				
+			<!-- Customer feature-->	
+			<class name="mobileTests.Master.Customer.POS_CustomerTest" />
+			
+			<!-- Product Brand feature-->
+			<class name="mobileTests.Master.ProductBrands.POS_ProductBrandsTest"></class>
+			
+			<!-- Sales Invoice feature-->
+			<class name="mobileTests.Transaction.Invoices.POS_SalesInvoiceTest"></class>
+			
+			<!-- Sales orders feature-->
+			<class name="mobileTests.Transaction.Orders.Pos_SalesOrderTest"></class>
+			
+			<!--Purchase invoice feature-->
+			<class name="mobileTests.Transaction.Purchases.POS_PurchaseInvoiceTest"></class>
+			
+			<!-- Supplier feature-->
+			<class name="mobileTests.Master.Suppliers.POS_SuppliersTest"></class>
+		</classes>
+	</test> <!--
+	Test -->
+</suite> <!--
+Suite -->

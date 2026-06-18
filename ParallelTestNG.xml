@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE suite SYSTEM "testng-1.0.dtd">
+<suite thread-count="2" parallel="tests" name="Suite">
+	<listeners>
+		<listener class-name="reusableComponents.ListnerImplementation"/>
+	</listeners>
+  <test thread-count="2" parallel="tests" name="webTest">
+	  	  <parameter name="platform" value="web"></parameter>
+    <classes>
+      <class name="webTests.SalesManagement.VerifyConsumerCustomerCreationTest"/>
+      
+    </classes>
+  </test> <!-- Test -->
+  
+  <test thread-count="2" parallel="tests" name="mobileTest">
+	    <parameter name="platform" value="ios"></parameter>
+	<parameter name="udid" value="00008140-000C2D860C30801C"/>
+    <classes>
+      
+      <class name="mobileTests.Transaction.VerifySalesInvoiceCreationTest"/>
+      <class name="mobileTests.Transaction.VerifyEstimationToInvoiceCreationTest"/>
+      <class name="mobileTests.Transaction.VerifyOrderToInvoiceCreationTest"/>
+      <class name="mobileTests.Transaction.VerifyExpensesCreationTest"/>
+
+    </classes>
+  </test> <!-- Test -->
+</suite> <!-- Suite -->

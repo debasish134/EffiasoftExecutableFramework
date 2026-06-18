@@ -1,0 +1,105 @@
+package mobilePages.Master.BinLocations;
+import org.openqa.selenium.By;
+import org.openqa.selenium.WebElement;
+import org.openqa.selenium.support.PageFactory;
+import org.testng.Assert;
+
+import io.appium.java_client.pagefactory.AndroidFindBy;
+import io.appium.java_client.pagefactory.AppiumFieldDecorator;
+import mobilePages.Master.Units.UnitsListPage;
+import reusableComponents.BaseTest;
+import reusableComponents.DriverManager;
+import reusableComponents.IpathConstant;
+import reusableComponents.PropertyFileUtility;
+import reusableComponents.WebDriverUtility;
+
+public class BinLocationListPage extends WebDriverUtility{
+	String className = Thread.currentThread().getStackTrace()[1].getClassName();
+	@AndroidFindBy(id = "cloud.effiasoft.justbillingstd:id/btn_add_bin_location") 
+	private WebElement addicon;
+
+	@AndroidFindBy(id = "cloud.effiasoft.justbillingstd:id/action_search")private WebElement searchIocn;
+	@AndroidFindBy(id = "cloud.effiasoft.justbillingstd:id/etSearchView")private WebElement searchbar;
+	@AndroidFindBy(accessibility = "Navigate up")
+	private WebElement backIcon;
+	
+	
+	public BinLocationListPage() {
+		PageFactory.initElements(new AppiumFieldDecorator(DriverManager.getMobileDriver()), this);
+	}
+	String timeout=new PropertyFileUtility().getPropertyFileData("timeout", IpathConstant.propertyFIlepath);
+	
+	public void clickOnBinLocationAddIcon() {
+		try {
+			clickCustom(addicon, "New BinLocation creation Add icon", timeout, DriverManager.getMobileDriver());
+			BaseTest.getLogger(UnitsListPage.class).info(className+"-"+"New BinLocation creation Add icon clicked successfully");
+		} catch (Exception e) {
+			BaseTest.getErrorLogger().error(className+"-"+"failed to click BinLocation creation add icon",e);
+			throw e;
+		}
+	}
+	
+	public void clickOnBinLocationSearchIcon() {
+  		try {
+  			clickCustom(searchIocn, "unit search icon", timeout, DriverManager.getMobileDriver());
+  			BaseTest.getLogger(BinLocationListPage.class).info(className+"-"+"Bin Location search icon clicked successfully");
+  		} catch (Exception e) {
+  			BaseTest.getErrorLogger().error(className+"-"+"failed to click Bin Location search icon",e);
+  			throw e;
+  		}
+  	}
+	
+	public void enterDataIntoBinLocationSearchField(String BinLocation) {
+		try {
+			sendKeys(searchbar, "unit searchbar", BinLocation, timeout, DriverManager.getMobileDriver());
+			BaseTest.getLogger(BinLocationListPage.class).info(className+"-"+"BinLocation value entered successful");
+		} catch (Exception e) {
+			BaseTest.getErrorLogger().error(className+"-"+" failed to enter BinLocation",e);
+			throw e;
+		}
+	}
+	
+	public void clickOnBinLocationBackIcon() {
+		try {
+			clickCustom(backIcon, "BinLocation back icon", timeout, DriverManager.getMobileDriver());
+			BaseTest.getLogger(BinLocationListPage.class).info(className+"-"+"Binlocation back icon clicked successfully");
+		} catch (Exception e) {
+			BaseTest.getErrorLogger().error(className+"-"+"failed to click Bin Location back icon",e);
+			throw e;
+		}
+	}
+	
+	public void selectBinLocation(String BinLocation, String platform) {
+		if(platform.equalsIgnoreCase("android"))
+		{
+		
+		try {
+			//scrollToElementByText(paymentMode, DriverManager.getMobileDriver());
+			//scrollToElementByXPath("//android.widget.TextView[@text='" + paymentMode + "']", DriverManager.getMobileDriver());
+			threadSleep(new PropertyFileUtility().getPropertyFileData("payment", IpathConstant.propertyFIlepath));
+			
+			
+			By BinLocationLocator =By.xpath("//android.widget.TextView[@text='" + BinLocation + "']");
+			waitForElementVisibility(DriverManager.getMobileDriver().findElement(BinLocationLocator), timeout,DriverManager.getMobileDriver());
+			WebElement ele = DriverManager.getMobileDriver().findElement(BinLocationLocator);
+			//clickCustom(ele, "payment mode selected", timeout, DriverManager.getMobileDriver());
+			String BinLocationtext=getAttributeValue(ele, DriverManager.getMobileDriver(), timeout, "name");
+			Assert.assertEquals(BinLocationtext, BinLocationtext);
+
+			BaseTest.getLogger(BinLocationListPage.class)
+					.info(className + "-" + "Bin Location" + BinLocation + "clicked successfully");
+
+		} catch (Exception e) {
+			BaseTest.getErrorLogger().error(className + "-" + "Failed to click on Bin Location '" + BinLocation + "'",
+					e);
+			throw e;
+		}
+		}
+		
+		else {
+			
+		}
+	}
+	
+
+}

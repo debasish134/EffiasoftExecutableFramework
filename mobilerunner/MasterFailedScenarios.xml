@@ -1,0 +1,99 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+<suite name="Suite">
+	<listeners>
+		<listener class-name="reusableComponents.ListnerImplementation"></listener>
+	</listeners>
+	<test thread-count="5" name="Test">
+		<parameter name="platform" value="mobile"></parameter>
+		<parameter name="udid" value="RZ8M840PWTK" />
+		<parameter name="platformType" value="android" />
+
+		<classes>
+			<class name="mobileTests.Master.Products.POS_ProductsTest">
+				<methods>
+					<include
+						name="createMakeProduct_ValidatePurchaseItemRadioDisabled_AndPurchasePriceCatalogHiddenTest"></include>
+					<include
+						name="verifyPurchasePriceCatalogHidden_ForSalesPricePriceOnlyProductTest"></include>
+					<include
+						name="verifyProductsSortingFunctionalityByAmountTest"></include>
+					<include name="verifyProductsSortingFunctionalityBynameTest"></include>
+
+				</methods>
+			</class>
+			<class name="mobileTests.Master.Units.POS_UnitsTest">
+				<methods>
+					<include
+						name="createUnitWithMandatoryDetails_SearchValidationTest"></include>
+
+				</methods>
+			</class>
+			<class name="mobileTests.Master.Suppliers.POS_SuppliersTest">
+				<methods>
+
+					<include
+						name="deleteAdvacePaidRecordand_SearchValidationTest"></include>
+					<include
+						name="createAdvacePaidRecordand_SearchValidationTest"></include>
+					<include
+						name="createAdvacePaidRecord_forSupplierWithoutPayment_EditandDoPayment_andValidateSearch"></include>
+					<include
+						name="Map_a_ProductToSupplierAnd_DeleteMappedProductAnd_SearchValidationTest"></include>
+					<include
+						name="Map_a_ProductToSupplierAnd_EditMappedProductAnd_SearchValidationTest"></include>
+				</methods>
+			</class>
+			<class name="mobileTests.Master.Customer.POS_CustomerTest">
+				<methods>
+
+					<include
+						name="verifyCreatingCustomerWithSynchronzeContact_SearchValidation"></include>
+					<include
+						name="delete_Inactive_B2B_Business_andValidateSearch"></include>
+					<include name="editB2B_Business_AndValidateSearch"></include>
+					<include
+						name="createB2B_Business_withAllDetails_andValidateSearch"></include>
+					<include
+						name="Map_a_ProductToB2C_Customer_With_Discount_AndEditMappedProduct_andValidateErrorMessage"></include>
+
+				</methods>
+			</class>
+
+			<class name="mobileTests.Master.Discount.POS_DiscountTest">
+
+				<methods>
+
+					<include
+						name="validateErrorMessageFor_MandatoryFields_ItemLevelDiscount"></include>
+					<include
+						name="validateErrorMessageFor_MandatoryFields_InvoiceLevelDiscount"></include>
+				</methods>
+
+			</class>
+
+			<class name="mobileTests.Master.ProductBrands.POS_ProductBrandsTest">
+				<methods>
+					<include
+						name="verifyProductMappingCountIncrementSearchValidationTest"></include>
+					<include
+						name="delete_ProductBrand_WhichisMappedToProduct_ValidateErrorMessage"></include>
+					<include name="delete_ProductBrand_andValidateSearch"></include>
+					<include name="CreateNew_ProductBrand_andValidateSearch"></include>
+				</methods>
+
+			</class>
+			<class name="mobileTests.Master.ProductCategories.POS_ProductCategoryTest">
+		  <methods>
+			  <include name="deleteCategoryWithImage_ValidationTest"></include>
+			  <include name="deleteCategory_MappedToProductSearchValidationTest"></include>
+			  <include name="deleteParentCategoryMappedToChildCategory_ValidationTest"></include>			  
+			  <exclude name="deleteUnmappedCategory_SearchValidationTest"></exclude>
+		  </methods>
+		  
+      </class>
+		</classes>
+	</test> <!--
+	Test -->
+</suite> <!--
+Suite -->

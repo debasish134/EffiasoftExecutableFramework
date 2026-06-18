@@ -1,0 +1,190 @@
+16:31:49.325 [main] INFO  appiumLogger - No locale configured. Using system default: English (India)
+16:31:49.328 [main] INFO  appiumLogger - No timezone configured. Using system default: India Standard Time
+16:31:49.328 [main] INFO  appiumLogger - Starting Appium server...
+16:31:49.329 [main] INFO  appiumLogger - Starting Appium server...
+16:31:49.429 [main] INFO  appiumLogger - Appium server started successfully on port: http://127.0.0.1:4723/
+16:31:49.429 [main] INFO  appiumLogger - Appium server started.
+16:31:49.429 [main] INFO  appiumLogger - Initializing AppiumDriver...
+16:31:49.430 [main] INFO  appiumLogger - Initializing Android Driver...
+16:31:49.448 [main] INFO  appiumLogger - Using real Android device with UDID from testng.xml: OVFYJFJRROW4PFZ5
+16:31:58.490 [main] INFO  appiumLogger - android driver initialized successfully.
+16:31:58.490 [main] INFO  appiumLogger - AppiumDriver instance set for the current thread.
+16:31:58.490 [main] INFO  appiumLogger - AppiumDriver initialized.
+16:31:58.491 [main] INFO  appiumLogger - AppiumDriver instance fetched.
+16:31:58.500 [main] INFO  appiumLogger - AppiumDriver instance fetched.
+16:31:58.708 [main] INFO  appiumLogger - AppiumDriver instance fetched.
+16:31:59.055 [main] INFO  appiumLogger - AppiumDriver instance fetched.
+16:31:59.063 [main] INFO  appiumLogger - AppiumDriver instance fetched.
+16:31:59.145 [main] INFO  appiumLogger - AppiumDriver instance fetched.
+16:31:59.195 [main] INFO  appiumLogger - AppiumDriver instance fetched.
+16:31:59.198 [main] INFO  appiumLogger - AppiumDriver instance fetched.
+16:31:59.202 [main] INFO  appiumLogger - AppiumDriver instance fetched.
+16:31:59.204 [main] INFO  appiumLogger - AppiumDriver instance fetched.
+16:31:59.208 [main] INFO  appiumLogger - AppiumDriver instance fetched.
+16:31:59.219 [main] INFO  appiumLogger - AppiumDriver instance fetched.
+16:31:59.224 [main] INFO  appiumLogger - AppiumDriver instance fetched.
+16:31:59.234 [main] INFO  appiumLogger - AppiumDriver instance fetched.
+16:31:59.250 [main] INFO  appiumLogger - AppiumDriver instance fetched.
+16:31:59.260 [main] INFO  appiumLogger - AppiumDriver instance fetched.
+16:31:59.263 [main] INFO  appiumLogger - AppiumDriver instance fetched.
+16:31:59.266 [main] INFO  appiumLogger - AppiumDriver instance fetched.
+16:31:59.279 [main] INFO  appiumLogger - mobileTests.Transaction.Invoices.POS_SalesInvoiceTest clearCartFunctionalityTest-----> Test script execution started
+16:31:59.280 [main] INFO  appiumLogger - AppiumDriver instance fetched.
+16:32:01.226 [main] INFO  appiumLogger - Element is visible on the page: Located by By.chained({AppiumBy.id: cloud.effiasoft.justbillingstd:id/ll_next})
+16:32:02.141 [main] INFO  appiumLogger - ==> Clicked successfully on field: signinbtn
+16:32:02.141 [main] INFO  appiumLogger - Sign in button clicked 
+16:32:02.142 [main] INFO  appiumLogger - AppiumDriver instance fetched.
+16:32:05.680 [main] INFO  appiumLogger - Element is visible on the page: Located by By.chained({AppiumBy.id: cloud.effiasoft.justbillingstd:id/imgLeftMenu})
+16:32:05.799 [main] INFO  appiumLogger - ==> Clicked successfully on field: menu icon
+16:32:05.800 [main] INFO  appiumLogger - mobilePages.Dashboard.DashboardPage-successfully clicked menu icon
+16:32:05.800 [main] INFO  appiumLogger - AppiumDriver instance fetched.
+16:32:05.800 [main] INFO  appiumLogger - Scrolling to element with text: Products
+16:32:10.531 [main] INFO  appiumLogger - Element found: Products
+16:32:10.532 [main] INFO  appiumLogger - scroll to product feature
+16:32:10.532 [main] INFO  appiumLogger - AppiumDriver instance fetched.
+16:32:12.058 [main] INFO  appiumLogger - Element is visible on the page: Located by By.chained({By.xpath: //android.widget.TextView[@text='Products']})
+16:32:13.579 [main] INFO  appiumLogger - ==> Clicked successfully on field: products
+16:32:13.579 [main] INFO  appiumLogger - mobilePages.Dashboard.DashboardPage-product feature clicked successfully
+16:32:13.580 [main] INFO  appiumLogger - Generated random number: 836
+16:32:13.581 [main] INFO  appiumLogger - Report folder already exists at: D:\Commit_Folder\JBAutomationForMobile\Dev\TestData
+16:32:13.617 [main] INFO  appiumLogger - JSON updated: productCode = 836tu
+16:32:13.837 [main] INFO  appiumLogger - AppiumDriver instance fetched.
+16:32:14.290 [main] INFO  appiumLogger - Element is visible on the page: Located by By.chained({AppiumBy.id: cloud.effiasoft.justbillingstd:id/action_add})
+16:32:14.484 [main] INFO  appiumLogger - ==> Clicked successfully on field: Add icon
+16:32:14.485 [main] INFO  appiumLogger - mobilePages.Master.Products.ProductcreationPage-product add icon clicked successfully
+16:32:14.486 [main] INFO  appiumLogger - AppiumDriver instance fetched.
+16:32:15.702 [main] INFO  appiumLogger - Element is visible on the page: Located by By.chained({By.xpath: //android.widget.TextView[@text='Product Name']})
+16:32:16.162 [main] INFO  appiumLogger - Attribute 'text' fetched successfully: Product Name
+16:32:16.166 [main] INFO  appiumLogger - mobilePages.Master.Products.ProductcreationPage-product name validation happen successfully
+16:32:16.166 [main] INFO  appiumLogger - AppiumDriver instance fetched.
+16:32:16.585 [main] INFO  appiumLogger - Element is visible on the page: Located by By.chained({By.xpath: //android.widget.EditText[@resource-id='cloud.effiasoft.justbillingstd:id/edt_product_name']})
+16:32:17.177 [main] INFO  appiumLogger - Successfully entered value 'bananatu' in field: productname field
+16:32:17.177 [main] INFO  appiumLogger - mobilePages.Master.Products.ProductcreationPage-product name entered into  product name text field
+16:32:17.177 [main] INFO  appiumLogger - AppiumDriver instance fetched.
+16:32:17.785 [main] INFO  appiumLogger - Element is visible on the page: Located by By.chained({By.xpath: //android.widget.TextView[@resource-id="cloud.effiasoft.justbillingstd:id/headerTxtView" and @text="Product Code"]})
+16:32:18.073 [main] INFO  appiumLogger - Attribute 'text' fetched successfully: Product Code
+16:32:18.074 [main] INFO  appiumLogger - mobilePages.Master.Products.ProductcreationPage-product name validation happen successfully
+16:32:18.074 [main] INFO  appiumLogger - AppiumDriver instance fetched.
+16:32:18.205 [main] INFO  appiumLogger - Element is visible on the page: Located by By.chained({AppiumBy.id: cloud.effiasoft.justbillingstd:id/edt_product_code})
+16:32:18.353 [main] INFO  appiumLogger - Successfully entered value '836tu' in field: productcode field
+16:32:18.354 [main] INFO  appiumLogger - mobilePages.Master.Products.ProductcreationPage-product code entered into  product code text field
+16:32:18.354 [main] INFO  appiumLogger - AppiumDriver instance fetched.
+16:32:19.293 [main] INFO  appiumLogger - Element is visible on the page: Located by By.chained({By.xpath: //android.widget.Spinner[@content-desc='Category']/child::android.widget.RelativeLayout[@resource-id='cloud.effiasoft.justbillingstd:id/rootView']})
+16:32:19.721 [main] INFO  appiumLogger - ==> Clicked successfully on field: Category Dropdown
+16:32:19.722 [main] INFO  appiumLogger - mobilePages.Master.Products.ProductcreationPage-Category Dropdown clicked successfully
+16:32:19.722 [main] INFO  appiumLogger - AppiumDriver instance fetched.
+16:32:20.827 [main] INFO  appiumLogger - Element is visible on the page: Located by By.chained({AppiumBy.id: cloud.effiasoft.justbillingstd:id/search_box})
+16:32:21.947 [main] INFO  appiumLogger - Successfully entered value 'Default' in field: searchbar
+16:32:21.947 [main] INFO  appiumLogger - mobilePages.Master.Products.ProductcreationPage-pricecatalogName value entered successful
+16:32:21.948 [main] INFO  appiumLogger - AppiumDriver instance fetched.
+16:32:22.980 [main] INFO  appiumLogger - Element is visible on the page: Located by By.chained({AppiumBy.id: cloud.effiasoft.justbillingstd:id/tvTitle})
+16:32:23.803 [main] INFO  appiumLogger - ==> Clicked successfully on field: pricecatalog
+16:32:23.804 [main] INFO  appiumLogger - mobilePages.Master.Products.ProductcreationPage-pricecatalog Selected from the dropdown successfully
+16:32:23.804 [main] INFO  appiumLogger - AppiumDriver instance fetched.
+16:32:24.011 [main] INFO  appiumLogger - Element is visible on the page: Located by By.chained({AppiumBy.id: cloud.effiasoft.justbillingstd:id/tv_Pricing_Info})
+16:32:24.837 [main] INFO  appiumLogger - ==> Clicked successfully on field: pricing section
+16:32:24.838 [main] INFO  appiumLogger - mobilePages.Master.Products.ProductcreationPage-pricing section clicked successfully
+16:32:25.292 [main] INFO  appiumLogger - AppiumDriver instance fetched.
+16:32:25.939 [main] INFO  appiumLogger - Element is visible on the page: Located by By.chained({By.xpath: //android.widget.EditText[@resource-id='cloud.effiasoft.justbillingstd:id/et_product_price']})
+16:32:26.209 [main] INFO  appiumLogger - Successfully entered value '836' in field: unitprice field
+16:32:26.209 [main] INFO  appiumLogger - mobilePages.Master.Products.ProductcreationPage-unit price entered into  unit price text field
+16:32:26.209 [main] INFO  appiumLogger - AppiumDriver instance fetched.
+16:32:26.833 [main] INFO  appiumLogger - Element is visible on the page: Located by By.chained({AppiumBy.id: cloud.effiasoft.justbillingstd:id/action_save_icon})
+16:32:27.030 [main] INFO  appiumLogger - ==> Clicked successfully on field: save icon
+16:32:27.030 [main] INFO  appiumLogger - mobilePages.Master.Products.ProductcreationPage-save icon clicked successfully
+16:32:27.031 [main] INFO  appiumLogger - AppiumDriver instance fetched.
+16:32:28.596 [main] INFO  appiumLogger - Element is visible on the page: Located by By.chained({AppiumBy.id: cloud.effiasoft.justbillingstd:id/edt_product_code})
+16:32:28.811 [main] INFO  appiumLogger - Attribute 'text' fetched successfully: 836tu
+16:32:28.811 [main] INFO  appiumLogger - AppiumDriver instance fetched.
+16:32:29.021 [main] INFO  appiumLogger - Element is visible on the page: Located by By.chained({AppiumBy.id: cloud.effiasoft.justbillingstd:id/tvTitle})
+16:32:29.226 [main] INFO  appiumLogger - Attribute 'text' fetched successfully: Default
+16:32:29.227 [main] INFO  appiumLogger - AppiumDriver instance fetched.
+16:32:29.227 [main] INFO  appiumLogger - Scrolling to element with text: Unit Price
+16:32:32.485 [main] INFO  appiumLogger - Element found: Unit Price
+16:32:32.485 [main] INFO  appiumLogger - AppiumDriver instance fetched.
+16:32:32.807 [main] INFO  appiumLogger - Element is visible on the page: Located by By.chained({By.xpath: //android.widget.EditText[@resource-id='cloud.effiasoft.justbillingstd:id/et_product_price']})
+16:32:33.077 [main] INFO  appiumLogger - Attribute 'text' fetched successfully: 836.00
+16:32:33.078 [main] INFO  appiumLogger - mobilePages.Master.Products.ProductcreationPage-PurchaseInvoice price fetched successfully: 836.00
+16:32:33.079 [main] INFO  appiumLogger - AppiumDriver instance fetched.
+16:32:33.144 [main] INFO  appiumLogger - Element is visible on the page: Located by By.chained({AppiumBy.accessibilityId: Navigate up})
+16:32:33.279 [main] INFO  appiumLogger - ==> Clicked successfully on field: back icon
+16:32:33.280 [main] INFO  appiumLogger - mobilePages.Master.Products.ProductcreationPage-back icon clicked successfully
+16:32:33.280 [main] INFO  appiumLogger - AppiumDriver instance fetched.
+16:32:34.692 [main] INFO  appiumLogger - Element is visible on the page: Located by By.chained({AppiumBy.accessibilityId: Navigate up})
+16:32:34.845 [main] INFO  appiumLogger - ==> Clicked successfully on field: product back icon
+16:32:34.846 [main] INFO  appiumLogger - mobilePages.Master.Products.ProductListPage-product back icon clicked successfully
+16:32:34.846 [main] INFO  appiumLogger - AppiumDriver instance fetched.
+16:32:36.577 [main] INFO  appiumLogger - Element is visible on the page: Located by By.chained({By.xpath: //android.widget.TextView[@text='Invoice']})
+16:32:36.959 [main] INFO  appiumLogger - ==> Clicked successfully on field: Invoice icon
+16:32:36.960 [main] INFO  appiumLogger - mobilePages.Dashboard.DashboardPage-successfully clicked Invoice icon
+16:32:36.960 [main] INFO  appiumLogger - AppiumDriver instance fetched.
+16:32:39.011 [main] INFO  appiumLogger - Element is visible on the page: Located by By.chained({AppiumBy.id: cloud.effiasoft.justbillingstd:id/imgSearch})
+16:32:40.562 [main] INFO  appiumLogger - ==> Clicked successfully on field: searchIcon
+16:32:40.563 [main] INFO  appiumLogger - mobilePages.Transaction.Invoices.InvoiceBillingPage-searchIcon clicked successfully
+16:32:40.563 [main] INFO  appiumLogger - AppiumDriver instance fetched.
+16:32:41.012 [main] INFO  appiumLogger - Element is visible on the page: Located by By.chained({By.xpath: //android.widget.EditText[@resource-id='cloud.effiasoft.justbillingstd:id/etSearchView']})
+16:32:42.260 [main] INFO  appiumLogger - Successfully entered value '836tu' in field: searchBar
+16:32:42.260 [main] INFO  appiumLogger - mobilePages.Transaction.Invoices.InvoiceBillingPage-customername value entered successful
+16:32:42.260 [main] INFO  appiumLogger - AppiumDriver instance fetched.
+16:32:42.260 [main] INFO  appiumLogger - Scrolling to element with text: bananatu
+16:32:43.487 [main] INFO  appiumLogger - Element found: bananatu
+16:32:43.488 [main] INFO  appiumLogger - AppiumDriver instance fetched.
+16:32:43.647 [main] INFO  appiumLogger - AppiumDriver instance fetched.
+16:32:43.667 [main] INFO  appiumLogger - Element is visible on the page: [[AndroidDriver:  on ANDROID (25ac8fcc-3f77-4443-8a6e-f854cd4e61a1)] -> xpath: //android.widget.TextView[@text='bananatu']]
+16:32:43.668 [main] INFO  appiumLogger - AppiumDriver instance fetched.
+16:32:43.770 [main] INFO  appiumLogger - AppiumDriver instance fetched.
+16:32:43.793 [main] INFO  appiumLogger - Element is visible on the page: [[AndroidDriver:  on ANDROID (25ac8fcc-3f77-4443-8a6e-f854cd4e61a1)] -> xpath: //android.widget.TextView[@text='bananatu']]
+16:32:44.843 [main] INFO  appiumLogger - ==> Clicked successfully on field: product
+16:32:44.843 [main] INFO  appiumLogger - mobilePages.Transaction.Invoices.InvoiceBillingPage-product added into cart successfully
+16:32:44.844 [main] INFO  appiumLogger - AppiumDriver instance fetched.
+16:32:44.844 [main] INFO  appiumLogger - Scrolling to element with text: bananatu
+16:32:45.026 [main] INFO  appiumLogger - Element found: bananatu
+16:32:45.027 [main] INFO  appiumLogger - AppiumDriver instance fetched.
+16:32:45.437 [main] INFO  appiumLogger - AppiumDriver instance fetched.
+16:32:45.467 [main] INFO  appiumLogger - Element is visible on the page: [[AndroidDriver:  on ANDROID (25ac8fcc-3f77-4443-8a6e-f854cd4e61a1)] -> xpath: //android.widget.TextView[@text='bananatu']]
+16:32:45.467 [main] INFO  appiumLogger - AppiumDriver instance fetched.
+16:32:45.717 [main] INFO  appiumLogger - AppiumDriver instance fetched.
+16:32:45.743 [main] INFO  appiumLogger - Element is visible on the page: [[AndroidDriver:  on ANDROID (25ac8fcc-3f77-4443-8a6e-f854cd4e61a1)] -> xpath: //android.widget.TextView[@text='bananatu']]
+16:32:45.807 [main] INFO  appiumLogger - ==> Clicked successfully on field: product
+16:32:45.808 [main] INFO  appiumLogger - mobilePages.Transaction.Invoices.InvoiceBillingPage-product added into cart successfully
+16:32:45.808 [main] INFO  appiumLogger - AppiumDriver instance fetched.
+16:32:45.808 [main] INFO  appiumLogger - Scrolling to element with text: bananatu
+16:32:46.778 [main] INFO  appiumLogger - Element found: bananatu
+16:32:46.778 [main] INFO  appiumLogger - AppiumDriver instance fetched.
+16:32:47.139 [main] INFO  appiumLogger - AppiumDriver instance fetched.
+16:32:47.174 [main] INFO  appiumLogger - Element is visible on the page: [[AndroidDriver:  on ANDROID (25ac8fcc-3f77-4443-8a6e-f854cd4e61a1)] -> xpath: //android.widget.TextView[@text='bananatu']]
+16:32:47.174 [main] INFO  appiumLogger - AppiumDriver instance fetched.
+16:32:47.494 [main] INFO  appiumLogger - AppiumDriver instance fetched.
+16:32:47.528 [main] INFO  appiumLogger - Element is visible on the page: [[AndroidDriver:  on ANDROID (25ac8fcc-3f77-4443-8a6e-f854cd4e61a1)] -> xpath: //android.widget.TextView[@text='bananatu']]
+16:32:47.611 [main] INFO  appiumLogger - ==> Clicked successfully on field: product
+16:32:47.611 [main] INFO  appiumLogger - mobilePages.Transaction.Invoices.InvoiceBillingPage-product added into cart successfully
+16:32:47.612 [main] INFO  appiumLogger - AppiumDriver instance fetched.
+16:32:48.480 [main] INFO  appiumLogger - Element is visible on the page: Located by By.chained({AppiumBy.id: cloud.effiasoft.justbillingstd:id/txt_total_amount})
+16:32:48.755 [main] INFO  appiumLogger - Attribute 'text' fetched successfully: ₹2,508.00
+16:32:48.756 [main] INFO  appiumLogger - mobilePages.Transaction.Invoices.InvoiceBillingPage-PurchaseInvoice price fetched successfully: 2508
+16:32:48.757 [main] INFO  appiumLogger - mobileTests.Transaction.Invoices.POS_SalesInvoiceTest-Product price and Sales invoice price matching
+16:32:48.759 [main] INFO  appiumLogger - AppiumDriver instance fetched.
+16:32:49.029 [main] INFO  appiumLogger - Element is visible on the page: Located by By.chained({AppiumBy.id: cloud.effiasoft.justbillingstd:id/llClearCart})
+16:32:49.356 [main] INFO  appiumLogger - ==> Clicked successfully on field: clearCart
+16:32:49.356 [main] INFO  appiumLogger - mobilePages.Transaction.Invoices.InvoiceBillingPage-clearCart clicked successfully: 
+16:32:49.356 [main] INFO  appiumLogger - AppiumDriver instance fetched.
+16:32:50.400 [main] INFO  appiumLogger - Element is visible on the page: Located by By.chained({AppiumBy.id: cloud.effiasoft.justbillingstd:id/btnPositive})
+16:32:50.590 [main] INFO  appiumLogger - ==> Clicked successfully on field: clearCartBtn
+16:32:50.590 [main] INFO  appiumLogger - mobilePages.Transaction.Invoices.InvoiceBillingPage-clearCartBtn clicked successfully: 
+16:32:50.592 [main] INFO  appiumLogger - AppiumDriver instance fetched.
+16:32:52.840 [main] INFO  appiumLogger - Element is visible on the page: Located by By.chained({AppiumBy.id: cloud.effiasoft.justbillingstd:id/imgBack})
+16:32:53.024 [main] INFO  appiumLogger - ==> Clicked successfully on field: Invoice back icon
+16:32:53.025 [main] INFO  appiumLogger - mobilePages.Transaction.Invoices.InvoiceBillingPage-Invoice back icon clicked successfully
+16:32:53.025 [main] INFO  appiumLogger - AppiumDriver instance fetched.
+16:32:54.380 [main] INFO  appiumLogger - Element is visible on the page: Located by By.chained({AppiumBy.id: cloud.effiasoft.justbillingstd:id/imgLeftMenu})
+16:32:55.446 [main] INFO  appiumLogger - ==> Clicked successfully on field: menu icon
+16:32:55.447 [main] INFO  appiumLogger - mobilePages.Dashboard.DashboardPage-successfully clicked menu icon
+16:32:55.447 [main] INFO  appiumLogger - AppiumDriver instance fetched.
+16:32:55.905 [main] INFO  appiumLogger - Element is visible on the page: Located by By.chained({AppiumBy.id: cloud.effiasoft.justbillingstd:id/tvLogout})
+16:32:56.576 [main] INFO  appiumLogger - ==> Clicked successfully on field: logoutBtn
+16:32:56.576 [main] INFO  appiumLogger - AppiumDriver instance fetched.
+16:32:57.501 [main] INFO  appiumLogger - Element is visible on the page: Located by By.chained({AppiumBy.id: cloud.effiasoft.justbillingstd:id/fbPositive})
+16:32:57.676 [main] INFO  appiumLogger - ==> Clicked successfully on field: popupYesBtn
+16:32:57.676 [main] INFO  appiumLogger - mobilePages.Dashboard.DashboardPage-logoutBtn clicked successfully
+16:32:57.680 [main] INFO  appiumLogger - mobileTests.Transaction.Invoices.POS_SalesInvoiceTest clearCartFunctionalityTest -----> Test script execution success
+16:32:58.605 [main] INFO  appiumLogger - Test Suite finished with summary: Total=1, Passed=1, Failed=0, Skipped=0, Pass %=100.0

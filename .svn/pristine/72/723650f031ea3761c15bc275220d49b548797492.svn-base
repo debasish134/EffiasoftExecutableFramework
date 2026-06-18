@@ -1,0 +1,119 @@
+package mobilePages.Master.BinLocations;
+
+import org.openqa.selenium.WebElement;
+import org.openqa.selenium.support.PageFactory;
+import org.testng.Assert;
+
+import io.appium.java_client.pagefactory.AndroidFindBy;
+import io.appium.java_client.pagefactory.AppiumFieldDecorator;
+import reusableComponents.BaseTest;
+import reusableComponents.DriverManager;
+import reusableComponents.IpathConstant;
+import reusableComponents.PropertyFileUtility;
+import reusableComponents.WebDriverUtility;
+
+public class BinLocationCreationPage extends WebDriverUtility {
+	
+	String className = Thread.currentThread().getStackTrace()[1].getClassName();
+	
+	@AndroidFindBy(xpath = "//android.widget.TextView[@text='Bin Location']")
+	private WebElement BinLocationHeader;
+	
+	@AndroidFindBy(xpath = "//android.widget.EditText[@resource-id=\"cloud.effiasoft.justbillingstd:id/edt_bin_location\"]")
+	private WebElement BinLocationtextField;
+	
+	@AndroidFindBy(id = "cloud.effiasoft.justbillingstd:id/action_product_brand_save")
+	private WebElement saveiocn;
+	
+	@AndroidFindBy(id = "cloud.effiasoft.justbillingstd:id/chk_bin_location_active")
+	private WebElement activeRadioButton;
+
+	public BinLocationCreationPage() {
+		PageFactory.initElements(new AppiumFieldDecorator(DriverManager.getMobileDriver()), this);
+	}
+	String timeout=new PropertyFileUtility().getPropertyFileData("timeout", IpathConstant.propertyFIlepath);
+	
+      public void BinLocationHeaderValidation() {
+		
+		try {
+			String unitcodetext=getAttributeValue(BinLocationHeader, DriverManager.getMobileDriver(), timeout, "text");
+			Assert.assertEquals(unitcodetext, "Bin Location");
+			BaseTest.getLogger(BinLocationCreationPage.class).info(className+"-"+"Bin Location validation successful");
+		} catch (Exception e) {
+			BaseTest.getErrorLogger().error(className+"-"+"Bin Location validation fail",e);
+			throw e;
+		}
+		
+	}
+      
+      public void enterDataIntoBinLocationField(String BinLocation) {
+			try {
+				sendKeys(BinLocationtextField, "BinLocation", BinLocation, timeout, DriverManager.getMobileDriver());
+				BaseTest.getLogger(BinLocationCreationPage.class).info(className+"-"+"Bin location value entered successful");
+
+			} catch (Exception e) {
+				BaseTest.getErrorLogger().error(className+"-"+"failed to enter bin location value",e);
+				throw e;
+			}
+		}
+      
+      public void clickBinLocationSaveIcon() {
+			try {
+				clickCustom(saveiocn, "save icon", timeout, DriverManager.getMobileDriver());
+				BaseTest.getLogger(BinLocationCreationPage.class).info(className+"-"+"Bin location save icon clicked successfully");
+			} catch (Exception e) {
+				BaseTest.getErrorLogger().error(className+"-"+"failed to click Bin location save icon",e);
+				throw e;
+			}
+		}
+      
+      
+      public void clickOnActiveRadioButton() {
+			try {
+				clickCustom(activeRadioButton, "active Radio button", timeout, DriverManager.getMobileDriver());
+				BaseTest.getLogger(BinLocationCreationPage.class).info(className+"-"+"Bin location Active button clicked successfully");
+			} catch (Exception e) {
+				BaseTest.getErrorLogger().error(className+"-"+"failed to click Bin location active button ",e);
+				throw e;
+			}
+		}
+      
+      public void clickOnDefaultRadioButton() {
+			try {
+				clickCustom(activeRadioButton, "active Radio button", timeout, DriverManager.getMobileDriver());
+				BaseTest.getLogger(BinLocationCreationPage.class).info(className+"-"+"Bin location Active button clicked successfully");
+			} catch (Exception e) {
+				BaseTest.getErrorLogger().error(className+"-"+"failed to click Bin location active button ",e);
+				throw e;
+			}
+		}
+      
+	
+	public void BinLocationCreationwitAllDetails(String BinLocation )
+	{
+				
+		BinLocationHeaderValidation();
+		enterDataIntoBinLocationField(BinLocation);
+		clickBinLocationSaveIcon();
+	}
+	
+	
+	public void InActiveBinLocationCreationwitAllDetails(String BinLocation )
+	{
+				
+		BinLocationHeaderValidation();
+		enterDataIntoBinLocationField(BinLocation);
+		clickOnActiveRadioButton();
+		clickBinLocationSaveIcon();
+	}
+	
+	
+	public void DefaultBinLocationCreationwitAllDetails(String BinLocation )
+	{
+				
+		BinLocationHeaderValidation();
+		enterDataIntoBinLocationField(BinLocation);
+		clickBinLocationSaveIcon();
+	}
+
+}

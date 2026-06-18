@@ -1,0 +1,201 @@
+package webPages.Master.Supplier;
+
+import org.openqa.selenium.WebElement;
+import org.openqa.selenium.support.FindBy;
+import org.openqa.selenium.support.PageFactory;
+
+import reusableComponents.BaseTest;
+import reusableComponents.DriverManager;
+import reusableComponents.IpathConstant;
+import reusableComponents.PropertyFileUtility;
+import reusableComponents.WebDriverUtility;
+import webPages.Master.ProductBrand.BO_BrandListPage;
+
+
+//Created By Priyanka Z 11-03-2026
+public class BO_SupplierListPage extends WebDriverUtility {
+	
+	String CLASS_NAME = Thread.currentThread().getStackTrace()[1].getClassName();
+
+	//Created By Priyanka Z 11-03-2026
+	// Page object listing - App Grid objects
+	@FindBy(xpath = "//div[@id = 'body_ParentGrid_ctl00_btnAdd']")	WebElement btnAdd;
+	@FindBy(xpath = "//div[@id = 'body_ParentGrid_ctl00_btnEdit_CD']")	WebElement btnEdit;
+	@FindBy(xpath = "//div[@id = 'body_ParentGrid_ctl00_btn_Delete_CD']")	WebElement btnDelete;
+	@FindBy(xpath = "//div[@id = 'body_ParentGrid_ctl00_btnPrint_CD']")	WebElement btnPrint;
+	@FindBy(xpath = "//input[@id = 'body_ParentGrid_txt_CustomSearch_I']")	WebElement txtSearchBox;
+	@FindBy(xpath = "//td[@id = 'body_ParentGrid_txt_CustomSearch_B0']")	WebElement imgSearchCancelIcon;
+	@FindBy(xpath = "//td[@id = 'body_ParentGrid_txt_CustomSearch_B1']")	WebElement imgSearchIcon;
+	@FindBy(xpath = "//div[@id = 'body_ParentGrid_btnRefresh_CD']")	WebElement btnRefresh;
+	@FindBy(xpath = "//div[@id = 'body_ParentGrid_menuFilters_DXI0_T']")	WebElement btnFilter;
+	@FindBy(xpath = "//div[@id = 'body_ParentGrid_menuSettings_DXI0_T']")	WebElement btnSetting;
+	@FindBy(xpath = "//div[@id = 'body_ParentGrid_menuExport_DXI0_T']")	WebElement btnExport;
+	@FindBy(xpath = "//div[@id = 'body_ParentGrid_menuUtilities_DXI0_T']")	WebElement btnMisc;
+	@FindBy(xpath="//div[@id='body_ParentGrid_ctl00_btnPayment_CD']") WebElement paymentDistributionBtn;
+	@FindBy(xpath="//div[@id='body_ParentGrid_ctl00_btnAccntStmt_CD']") WebElement accountStatement;
+
+
+
+	public BO_SupplierListPage() {
+		PageFactory.initElements(DriverManager.getWebDriver(), this);
+	}
+
+	String TIMEOUT = new PropertyFileUtility().getPropertyFileData("timeout", IpathConstant.propertyFIlepath);
+
+	
+	
+	
+	
+	// Created By Priyanka Z 11-03-2026
+		public void Check_Element_Display() {
+			frameByIndex(3);
+			try {
+
+				waitForElementVisibility(btnAdd, TIMEOUT, DriverManager.getWebDriver());
+				BaseTest.getLogger(BO_SupplierListPage.class).info(CLASS_NAME + "-" + "Add Button is displaying ");
+
+			} catch (Exception e) {
+				BaseTest.getErrorLogger().error(CLASS_NAME + "-" + " Add Button is not displaying", e);
+				throw e;
+			}
+
+			try {
+
+				waitForElementVisibility(btnEdit, TIMEOUT, DriverManager.getWebDriver());
+				BaseTest.getLogger(BO_SupplierListPage.class).info(CLASS_NAME + "-" + "Edit Button is displaying ");
+
+			} catch (Exception e) {
+				BaseTest.getErrorLogger().error(CLASS_NAME + "-" + " Edit Button is not displaying", e);
+				throw e;
+			}
+			
+			try {
+
+				waitForElementVisibility(btnDelete, TIMEOUT, DriverManager.getWebDriver());
+				BaseTest.getLogger(BO_SupplierListPage.class).info(CLASS_NAME + "-" + "Delete Button is displaying ");
+
+			} catch (Exception e) {
+				BaseTest.getErrorLogger().error(CLASS_NAME + "-" + " Delete Button is not displaying", e);
+				throw e;
+			}
+			
+			try {
+
+				waitForElementVisibility(btnPrint, TIMEOUT, DriverManager.getWebDriver());
+				BaseTest.getLogger(BO_SupplierListPage.class).info(CLASS_NAME + "-" + "Print Button is displaying ");
+
+			} catch (Exception e) {
+				BaseTest.getErrorLogger().error(CLASS_NAME + "-" + " Print Button is not displaying", e);
+				throw e;
+			}
+			
+			try {
+
+				waitForElementVisibility(paymentDistributionBtn, TIMEOUT, DriverManager.getWebDriver());
+				BaseTest.getLogger(BO_SupplierListPage.class).info(CLASS_NAME + "-" + "Payment Distribution Button is displaying ");
+
+			} catch (Exception e) {
+				BaseTest.getErrorLogger().error(CLASS_NAME + "-" + " Payment Distribution Button is not displaying", e);
+				throw e;
+			}
+			
+			try {
+
+				waitForElementVisibility(accountStatement, TIMEOUT, DriverManager.getWebDriver());
+				BaseTest.getLogger(BO_SupplierListPage.class).info(CLASS_NAME + "-" + "Account Statement Button is displaying ");
+
+			} catch (Exception e) {
+				BaseTest.getErrorLogger().error(CLASS_NAME + "-" + " Account Statement Button is not displaying", e);
+				throw e;
+			}
+			try {
+
+				waitForElementVisibility(txtSearchBox, TIMEOUT, DriverManager.getWebDriver());
+				BaseTest.getLogger(BO_SupplierListPage.class).info(CLASS_NAME + "-" + "SearchBox Button is displaying ");
+
+			} catch (Exception e) {
+				BaseTest.getErrorLogger().error(CLASS_NAME + "-" + " SearchBoxis not displaying", e);
+				throw e;
+			}
+
+			try {
+
+				waitForElementVisibility(imgSearchIcon, TIMEOUT, DriverManager.getWebDriver());
+				BaseTest.getLogger(BO_SupplierListPage.class).info(CLASS_NAME + "-" + "SearchIcon Button is displaying ");
+
+			} catch (Exception e) {
+				BaseTest.getErrorLogger().error(CLASS_NAME + "-" + " Image Search Icon not displaying", e);
+				throw e;
+			}
+
+			try {
+
+				waitForElementVisibility(imgSearchCancelIcon, TIMEOUT, DriverManager.getWebDriver());
+				BaseTest.getLogger(BO_SupplierListPage.class)
+						.info(CLASS_NAME + "-" + "Image Search Cancel Icon  is displaying ");
+
+			} catch (Exception e) {
+				BaseTest.getErrorLogger().error(CLASS_NAME + "-" + " Image Search Cancel Icon not displaying", e);
+				throw e;
+			}
+
+			try {
+
+				waitForElementVisibility(btnRefresh, TIMEOUT, DriverManager.getWebDriver());
+				BaseTest.getLogger(BO_SupplierListPage.class).info(CLASS_NAME + "-" + "Refresh Button is displaying ");
+
+			} catch (Exception e) {
+				BaseTest.getErrorLogger().error(CLASS_NAME + "-" + " Refresh Button not displaying", e);
+				throw e;
+			}
+			try {
+
+				waitForElementVisibility(btnSetting, TIMEOUT, DriverManager.getWebDriver());
+				BaseTest.getLogger(BO_SupplierListPage.class).info(CLASS_NAME + "-" + "Setting Button is displaying ");
+
+			} catch (Exception e) {
+				BaseTest.getErrorLogger().error(CLASS_NAME + "-" + " Setting Button not displaying", e);
+				throw e;
+			}
+
+			try {
+
+				waitForElementVisibility(btnExport, TIMEOUT, DriverManager.getWebDriver());
+				BaseTest.getLogger(BO_SupplierListPage.class).info(CLASS_NAME + "-" + "Export Button is displaying ");
+
+			} catch (Exception e) {
+				BaseTest.getErrorLogger().error(CLASS_NAME + "-" + " Export Button not displaying", e);
+				throw e;
+			}
+
+			try {
+
+				waitForElementVisibility(btnMisc, TIMEOUT, DriverManager.getWebDriver());
+				BaseTest.getLogger(BO_SupplierListPage.class).info(CLASS_NAME + "-" + "Misc Button is displaying ");
+
+			} catch (Exception e) {
+				BaseTest.getErrorLogger().error(CLASS_NAME + "-" + " Misc Button not displaying", e);
+				throw e;
+			}
+		}
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+}

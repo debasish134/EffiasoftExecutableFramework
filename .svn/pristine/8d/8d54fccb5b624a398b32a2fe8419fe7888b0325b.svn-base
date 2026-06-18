@@ -1,0 +1,127 @@
+package webPages.Master.Supplier;
+
+import org.openqa.selenium.WebElement;
+import org.openqa.selenium.support.FindBy;
+import org.openqa.selenium.support.PageFactory;
+
+import reusableComponents.BaseTest;
+import reusableComponents.DriverManager;
+import reusableComponents.IpathConstant;
+import reusableComponents.PropertyFileUtility;
+import reusableComponents.WebDriverUtility;
+import webPages.Master.ProductBrand.BO_BrandCreationPage;
+
+public class BO_SupplierCreationPage extends WebDriverUtility{
+
+	String CLASS_NAME = Thread.currentThread().getStackTrace()[1].getClassName();
+	String TIMEOUT = new PropertyFileUtility().getPropertyFileData("timeout", IpathConstant.propertyFIlepath);
+
+	
+	//Add Entry page
+		@FindBy(xpath = "//input[@id = 'body_txt_Organization_I']") WebElement txtOrganization;
+		@FindBy(xpath = "//input[@id = 'body_txt_ShortName_I']")WebElement txtShortName;
+		@FindBy(xpath = "//input[@id = 'body_lookup_SegmentID_callbackFields_txt_TextField_I']") WebElement lookupSegment;
+		@FindBy(xpath = "//input[@id = 'body_lookup_OwnerOrgBranchID_callbackFields_txt_TextField_I']")WebElement lookupOwner;
+		@FindBy(xpath = "//input[@id = 'body_lookup_AccountManagerUserID_callbackFields_txt_TextField_I']")WebElement lookupAccountManager;
+		@FindBy(xpath = "//input[@id = 'body_lookup_Industry_callbackFields_txt_TextField_I']") WebElement lookupIndustry;
+		@FindBy(xpath = "//input[@id = 'body_lookup_Priority_callbackFields_txt_TextField_I']") WebElement lookupPriority;
+		@FindBy(xpath = "//input[@id = 'body_lookup_StatusCode_callbackFields_txt_TextField_I']") WebElement lookupStatus;
+		@FindBy(xpath = "//input[@id = 'body_txt_AnnualRevenue_I']")WebElement txtAnnualRevenue;
+		@FindBy(xpath = "//input[@id = 'body_lookup_PaymentTermsID_callbackFields_txt_TextField_I']") WebElement lookupPaymentTerms;
+		@FindBy(xpath = "//input[@id = 'body_txt_CreditLimit_I']")WebElement txtCreditLimit;
+		@FindBy(xpath = "//input[@id = 'body_txt_CreditDays_I']")WebElement txtCreditDays;
+		@FindBy(xpath = "//input[@id = 'body_txt_InitialOutstanding_I']")WebElement txtInitialOutstandingAmount;
+		//Contact Details-Section
+		@FindBy(xpath = "//input[@id = 'body_cpMobile_txt_Phone_I']")WebElement txtPhone;
+		@FindBy(xpath = "//input[@id = 'body_cpMobile_txt_OtherPhone_I']") WebElement txtAnotherPhone;
+		@FindBy(xpath = "//input[@id = 'body_txt_Fax_I']")WebElement txtFax;
+		@FindBy(xpath = "//input[@id = 'body_txt_Email_I']")WebElement txtEmail;
+		@FindBy(xpath = "//input[@id = 'body_txt_OtherEmail_I']")WebElement txtAlternateEmail;
+		@FindBy(xpath = "//input[@id = 'body_txt_Website_I']")WebElement txtWebsite;
+		@FindBy(xpath = "//input[@id = 'body_txt_FaceBook_I']")WebElement txtFacebook;
+		@FindBy(xpath = "//input[@id = 'body_txt_Twitter_I']")WebElement txtTwitter;
+		@FindBy(xpath = "//input[@id = 'body_txt_LinkedIn_I']")WebElement txtLinkedln;
+		@FindBy(xpath = "//textarea[@id = 'body_txt_Remarks_I']")WebElement memoRemarks;
+		//Address Details-Section
+		@FindBy(xpath = "//input[@id = 'body_lookup_CountryCode_callbackFields_txt_TextField_I']")WebElement lookupCountry;
+		@FindBy(xpath = "//input[@id = 'body_lookup_State_I']")WebElement lookupState;
+		@FindBy(xpath = "//input[@id = 'body_lookup_City_I']")WebElement lookupCity;
+		@FindBy(xpath = "//input[@id = 'body_txt_Area_I']")WebElement txtArea;
+		@FindBy(xpath = "//input[@id = 'body_txt_ZipCode_I']") WebElement txtZipCode;
+		@FindBy(xpath = "//input[@id = 'body_txt_StreetName_I']")WebElement txtStreetName;
+		@FindBy(xpath = "//input[@id = 'body_txt_DoorNo_I']")WebElement txtDoorNo;
+		@FindBy(xpath = "//textarea[@id = 'body_txt_Address_I']")WebElement memoAddress;
+		//Registration Details-Section
+		@FindBy(xpath = "//input[@id = 'body_txt_RegistrationNo_I']")WebElement txtRegistrationNo;
+		@FindBy(xpath = "//input[@id = 'body_txt_LicenseNo_I']")WebElement txtLicenseNo;
+		@FindBy(xpath = "//input[@id = 'body_txt_TINNo_I']")WebElement txtTINNo;
+		@FindBy(xpath = "//input[@id = 'body_txt_CSTNo_I']")WebElement txtCSTNo;
+		@FindBy(xpath = "//input[@id = 'body_txt_PAN_I']") WebElement txtPANNo;
+		@FindBy(xpath = "//input[@id = 'body_txt_VATNo_I']")WebElement txtVATNo;
+		@FindBy(xpath = "//input[@id = 'body_txt_GSTNo_I']")WebElement txtGSTNo;
+		
+		
+		// Entry Page bottom bar buttons
+		@FindBy(xpath = "//div[@id = 'body_btnClose_CD']")	WebElement btnClose;
+		@FindBy(xpath = "//div[@id = 'body_btnSave_CD']")	WebElement btnSave;
+
+		public BO_SupplierCreationPage() {
+			PageFactory.initElements(DriverManager.getWebDriver(), this);
+		}
+
+		
+
+		//Created By Priyanka Z 10-03-2026
+		public void clickOnSaveButton() {
+			try {
+				clickCustom(btnSave, "Save Button", TIMEOUT, DriverManager.getWebDriver());
+				BaseTest.getLogger(BO_SupplierCreationPage.class).info(CLASS_NAME+"-"+"Save Button clicked successfully");
+			} catch (Exception e) {
+				BaseTest.getErrorLogger().error(CLASS_NAME+"-"+"failed to click Save Button ",e);
+				throw e;
+			}
+		}
+		
+		
+		
+		public void createSupplierWithMandatoryDetails(String organizationName)
+		{
+        try {
+				
+				sendKeys(txtOrganization, "Brandname", organizationName, TIMEOUT, DriverManager.getWebDriver());
+				BaseTest.getLogger(BO_SupplierCreationPage.class).info(CLASS_NAME+"-"+" organization Namevalue entered successful");
+
+			} catch (Exception e) {
+				BaseTest.getErrorLogger().error(CLASS_NAME+"-"+"failed to enter organization Name",e);
+				throw e;
+			}
+          clickOnSaveButton();
+			
+		}
+		
+		
+		
+		public void createSupplierAllDetails(String organizationName)
+		{
+        try {
+				
+				sendKeys(txtOrganization, "Brandname", organizationName, TIMEOUT, DriverManager.getWebDriver());
+				BaseTest.getLogger(BO_SupplierCreationPage.class).info(CLASS_NAME+"-"+" organization Namevalue entered successful");
+
+			} catch (Exception e) {
+				BaseTest.getErrorLogger().error(CLASS_NAME+"-"+"failed to enter organization Name",e);
+				throw e;
+			}
+          clickOnSaveButton();
+			
+		}
+		
+		
+		
+	
+		
+		
+		
+		
+		
+}

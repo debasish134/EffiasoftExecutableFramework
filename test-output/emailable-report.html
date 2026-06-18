@@ -1,0 +1,607 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.1//EN" "https://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd">
+<html xmlns="https://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="content-type" content="text/html; charset=UTF-8"/>
+<title>TestNG Report</title>
+<style type="text/css">table {margin-bottom:10px;border-collapse:collapse;empty-cells:show}th,td {border:1px solid #009;padding:.25em .5em}th {vertical-align:bottom}td {vertical-align:top}table a {font-weight:bold}.stripe td {background-color: #E6EBF9}.num {text-align:right}.passedodd td {background-color: #3F3}.passedeven td {background-color: #0A0}.skippedodd td {background-color: #DDD}.skippedeven td {background-color: #CCC}.failedodd td,.attn {background-color: #F33}.failedeven td,.stripe .attn {background-color: #D00}.stacktrace {white-space:pre;font-family:monospace}.totop {font-size:85%;text-align:center;border-bottom:2px solid #000}.invisible {display:none}</style>
+</head>
+<body>
+<table>
+<tr><th>Test</th><th># Passed</th><th># Skipped</th><th># Retried</th><th># Failed</th><th>Time (ms)</th><th>Included Groups</th><th>Excluded Groups</th></tr>
+<tr><th colspan="8">Suite</th></tr>
+<tr><td><a href="#t0">Test</a></td><td class="num">0</td><td class="num attn">9</td><td class="num">0</td><td class="num">0</td><td class="num">7,710</td><td></td><td></td></tr>
+</table>
+<table id='summary'><thead><tr><th>Class</th><th>Method</th><th>Start</th><th>Time (ms)</th></tr></thead><tbody><tr><th colspan="4">Suite</th></tr></tbody><tbody id="t0"><tr><th colspan="4">Test &#8212; failed (configuration methods)</th></tr><tr class="failedeven"><td rowspan="10">mobileTests.Transaction.Expenses.POS_ExpensesTest</td><td><a href="#m0">setThreadContextForTest</a></td><td rowspan="9">1775726376346</td><td rowspan="9">432</td></tr><tr class="failedeven"><td><a href="#m1">setThreadContextForTest</a></td></tr><tr class="failedeven"><td><a href="#m2">setThreadContextForTest</a></td></tr><tr class="failedeven"><td><a href="#m3">setThreadContextForTest</a></td></tr><tr class="failedeven"><td><a href="#m4">setThreadContextForTest</a></td></tr><tr class="failedeven"><td><a href="#m5">setThreadContextForTest</a></td></tr><tr class="failedeven"><td><a href="#m6">setThreadContextForTest</a></td></tr><tr class="failedeven"><td><a href="#m7">setThreadContextForTest</a></td></tr><tr class="failedeven"><td><a href="#m8">setThreadContextForTest</a></td></tr><tr class="failedeven"><td><a href="#m9">setupDrivers</a></td><td rowspan="1">1775726369665</td><td rowspan="1">2697</td></tr><tr><th colspan="4">Test &#8212; skipped (configuration methods)</th></tr><tr class="skippedeven"><td rowspan="9">mobileTests.Transaction.Expenses.POS_ExpensesTest</td><td><a href="#m10">before</a></td><td rowspan="9">1775726375019</td><td rowspan="9">0</td></tr><tr class="skippedeven"><td><a href="#m11">before</a></td></tr><tr class="skippedeven"><td><a href="#m12">before</a></td></tr><tr class="skippedeven"><td><a href="#m13">before</a></td></tr><tr class="skippedeven"><td><a href="#m14">before</a></td></tr><tr class="skippedeven"><td><a href="#m15">before</a></td></tr><tr class="skippedeven"><td><a href="#m16">before</a></td></tr><tr class="skippedeven"><td><a href="#m17">before</a></td></tr><tr class="skippedeven"><td><a href="#m18">before</a></td></tr><tr><th colspan="4">Test &#8212; skipped</th></tr><tr class="skippedeven"><td rowspan="9">mobileTests.Transaction.Expenses.POS_ExpensesTest</td><td><a href="#m19">ExpensecreationwithTDS</a></td><td rowspan="1">1775726372523</td><td rowspan="1">0</td></tr><tr class="skippedeven"><td><a href="#m20">editexpenserecordwithAllDetails</a></td><td rowspan="1">1775726372719</td><td rowspan="1">0</td></tr><tr class="skippedeven"><td><a href="#m21">editexpenserecordwithMandatoryDetails</a></td><td rowspan="1">1775726373027</td><td rowspan="1">0</td></tr><tr class="skippedeven"><td><a href="#m22">expensesCreationFromDashboardValidationTest</a></td><td rowspan="1">1775726376781</td><td rowspan="1">0</td></tr><tr class="skippedeven"><td><a href="#m23">expensesCreationWithPastDateValidationTest</a></td><td rowspan="1">1775726373454</td><td rowspan="1">0</td></tr><tr class="skippedeven"><td><a href="#m24">expensesCreationwithMandatoryDetails</a></td><td rowspan="1">1775726374048</td><td rowspan="1">0</td></tr><tr class="skippedeven"><td><a href="#m25">expensesDeletionValidationTest</a></td><td rowspan="1">1775726375023</td><td rowspan="1">0</td></tr><tr class="skippedeven"><td><a href="#m26">expensesFilterValidationTest</a></td><td rowspan="1">1775726375662</td><td rowspan="1">0</td></tr><tr class="skippedeven"><td><a href="#m27">expensesSearchBarValidationTest</a></td><td rowspan="1">1775726376340</td><td rowspan="1">0</td></tr></tbody>
+</table>
+<h2>Test</h2><h3 id="m0">mobileTests.Transaction.Expenses.POS_ExpensesTest#setThreadContextForTest</h3><table class="result"><tr><th>Exception</th></tr><tr><td><div class="stacktrace">java.lang.RuntimeException: Driver recovery failed
+	at reusableComponents.BaseTest.recoverMobileDriver(BaseTest.java:321)
+	at reusableComponents.BaseTest.safeRestartApp(BaseTest.java:343)
+	at reusableComponents.BaseTest.setThreadContextForTest(BaseTest.java:169)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1511)
+Caused by: java.lang.RuntimeException: Driver setup failed
+	at appiumComponents.DriverSetup.initializeDriver(DriverSetup.java:131)
+	at reusableComponents.BaseTest.initMobileDriver(BaseTest.java:238)
+	at reusableComponents.BaseTest.recoverMobileDriver(BaseTest.java:313)
+	... 34 more
+Caused by: org.openqa.selenium.SessionNotCreatedException: Could not start a new session. Response code 500. Message: An unknown server-side error occurred while processing the command. Original error: Device OVFYJFJRROW4PFZ5 was not in the list of connected devices 
+Host info: host: &apos;DEBASISH-PANDA-&apos;, ip: &apos;192.168.1.177&apos;
+Build info: version: &apos;4.30.0&apos;, revision: &apos;509c7f17cc*&apos;
+System info: os.name: &apos;Windows 11&apos;, os.arch: &apos;amd64&apos;, os.version: &apos;10.0&apos;, java.version: &apos;17.0.9&apos;
+Driver info: io.appium.java_client.android.AndroidDriver
+Command: [null, newSession {capabilities=[Capabilities {appium:appActivity: com.effiasoft.justbilling.h..., appium:appPackage: cloud.effiasoft.justbillingstd, appium:automationName: UIAutomator2, appium:newCommandTimeout: 2000, appium:noReset: true, appium:udid: OVFYJFJRROW4PFZ5, appium:unlockKey: 7878, appium:unlockType: pin, platformName: ANDROID}]}]
+Capabilities {appium:appActivity: com.effiasoft.justbilling.h..., appium:appPackage: cloud.effiasoft.justbillingstd, appium:automationName: UIAutomator2, appium:newCommandTimeout: 2000, appium:noReset: true, appium:udid: OVFYJFJRROW4PFZ5, appium:unlockKey: 7878, appium:unlockType: pin, platformName: ANDROID}
+	at org.openqa.selenium.remote.ProtocolHandshake.createSession(ProtocolHandshake.java:114)
+	at org.openqa.selenium.remote.ProtocolHandshake.createSession(ProtocolHandshake.java:75)
+	at org.openqa.selenium.remote.ProtocolHandshake.createSession(ProtocolHandshake.java:61)
+	at io.appium.java_client.remote.AppiumCommandExecutor.createSession(AppiumCommandExecutor.java:178)
+	at io.appium.java_client.remote.AppiumCommandExecutor.execute(AppiumCommandExecutor.java:243)
+	at org.openqa.selenium.remote.RemoteWebDriver.execute(RemoteWebDriver.java:545)
+	at io.appium.java_client.AppiumDriver.startSession(AppiumDriver.java:313)
+	at org.openqa.selenium.remote.RemoteWebDriver.&lt;init&gt;(RemoteWebDriver.java:174)
+	at io.appium.java_client.AppiumDriver.&lt;init&gt;(AppiumDriver.java:101)
+	at io.appium.java_client.AppiumDriver.&lt;init&gt;(AppiumDriver.java:113)
+	at io.appium.java_client.android.AndroidDriver.&lt;init&gt;(AndroidDriver.java:109)
+	at appiumComponents.DriverSetup.initializeDriver(DriverSetup.java:110)
+	... 36 more
+... Removed 31 stack frames</div></td></tr></table><p class="totop"><a href="#summary">back to summary</a></p>
+<h3 id="m1">mobileTests.Transaction.Expenses.POS_ExpensesTest#setThreadContextForTest</h3><table class="result"><tr><th>Exception</th></tr><tr><td><div class="stacktrace">java.lang.RuntimeException: Driver recovery failed
+	at reusableComponents.BaseTest.recoverMobileDriver(BaseTest.java:321)
+	at reusableComponents.BaseTest.safeRestartApp(BaseTest.java:343)
+	at reusableComponents.BaseTest.setThreadContextForTest(BaseTest.java:169)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1511)
+Caused by: java.lang.RuntimeException: Driver setup failed
+	at appiumComponents.DriverSetup.initializeDriver(DriverSetup.java:131)
+	at reusableComponents.BaseTest.initMobileDriver(BaseTest.java:238)
+	at reusableComponents.BaseTest.recoverMobileDriver(BaseTest.java:313)
+	... 34 more
+Caused by: org.openqa.selenium.SessionNotCreatedException: Could not start a new session. Response code 500. Message: An unknown server-side error occurred while processing the command. Original error: Device OVFYJFJRROW4PFZ5 was not in the list of connected devices 
+Host info: host: &apos;DEBASISH-PANDA-&apos;, ip: &apos;192.168.1.177&apos;
+Build info: version: &apos;4.30.0&apos;, revision: &apos;509c7f17cc*&apos;
+System info: os.name: &apos;Windows 11&apos;, os.arch: &apos;amd64&apos;, os.version: &apos;10.0&apos;, java.version: &apos;17.0.9&apos;
+Driver info: io.appium.java_client.android.AndroidDriver
+Command: [null, newSession {capabilities=[Capabilities {appium:appActivity: com.effiasoft.justbilling.h..., appium:appPackage: cloud.effiasoft.justbillingstd, appium:automationName: UIAutomator2, appium:newCommandTimeout: 2000, appium:noReset: true, appium:udid: OVFYJFJRROW4PFZ5, appium:unlockKey: 7878, appium:unlockType: pin, platformName: ANDROID}]}]
+Capabilities {appium:appActivity: com.effiasoft.justbilling.h..., appium:appPackage: cloud.effiasoft.justbillingstd, appium:automationName: UIAutomator2, appium:newCommandTimeout: 2000, appium:noReset: true, appium:udid: OVFYJFJRROW4PFZ5, appium:unlockKey: 7878, appium:unlockType: pin, platformName: ANDROID}
+	at org.openqa.selenium.remote.ProtocolHandshake.createSession(ProtocolHandshake.java:114)
+	at org.openqa.selenium.remote.ProtocolHandshake.createSession(ProtocolHandshake.java:75)
+	at org.openqa.selenium.remote.ProtocolHandshake.createSession(ProtocolHandshake.java:61)
+	at io.appium.java_client.remote.AppiumCommandExecutor.createSession(AppiumCommandExecutor.java:178)
+	at io.appium.java_client.remote.AppiumCommandExecutor.execute(AppiumCommandExecutor.java:243)
+	at org.openqa.selenium.remote.RemoteWebDriver.execute(RemoteWebDriver.java:545)
+	at io.appium.java_client.AppiumDriver.startSession(AppiumDriver.java:313)
+	at org.openqa.selenium.remote.RemoteWebDriver.&lt;init&gt;(RemoteWebDriver.java:174)
+	at io.appium.java_client.AppiumDriver.&lt;init&gt;(AppiumDriver.java:101)
+	at io.appium.java_client.AppiumDriver.&lt;init&gt;(AppiumDriver.java:113)
+	at io.appium.java_client.android.AndroidDriver.&lt;init&gt;(AndroidDriver.java:109)
+	at appiumComponents.DriverSetup.initializeDriver(DriverSetup.java:110)
+	... 36 more
+... Removed 31 stack frames</div></td></tr></table><p class="totop"><a href="#summary">back to summary</a></p>
+<h3 id="m2">mobileTests.Transaction.Expenses.POS_ExpensesTest#setThreadContextForTest</h3><table class="result"><tr><th>Exception</th></tr><tr><td><div class="stacktrace">java.lang.RuntimeException: Driver recovery failed
+	at reusableComponents.BaseTest.recoverMobileDriver(BaseTest.java:321)
+	at reusableComponents.BaseTest.safeRestartApp(BaseTest.java:343)
+	at reusableComponents.BaseTest.setThreadContextForTest(BaseTest.java:169)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1511)
+Caused by: java.lang.RuntimeException: Driver setup failed
+	at appiumComponents.DriverSetup.initializeDriver(DriverSetup.java:131)
+	at reusableComponents.BaseTest.initMobileDriver(BaseTest.java:238)
+	at reusableComponents.BaseTest.recoverMobileDriver(BaseTest.java:313)
+	... 34 more
+Caused by: org.openqa.selenium.SessionNotCreatedException: Could not start a new session. Response code 500. Message: An unknown server-side error occurred while processing the command. Original error: Device OVFYJFJRROW4PFZ5 was not in the list of connected devices 
+Host info: host: &apos;DEBASISH-PANDA-&apos;, ip: &apos;192.168.1.177&apos;
+Build info: version: &apos;4.30.0&apos;, revision: &apos;509c7f17cc*&apos;
+System info: os.name: &apos;Windows 11&apos;, os.arch: &apos;amd64&apos;, os.version: &apos;10.0&apos;, java.version: &apos;17.0.9&apos;
+Driver info: io.appium.java_client.android.AndroidDriver
+Command: [null, newSession {capabilities=[Capabilities {appium:appActivity: com.effiasoft.justbilling.h..., appium:appPackage: cloud.effiasoft.justbillingstd, appium:automationName: UIAutomator2, appium:newCommandTimeout: 2000, appium:noReset: true, appium:udid: OVFYJFJRROW4PFZ5, appium:unlockKey: 7878, appium:unlockType: pin, platformName: ANDROID}]}]
+Capabilities {appium:appActivity: com.effiasoft.justbilling.h..., appium:appPackage: cloud.effiasoft.justbillingstd, appium:automationName: UIAutomator2, appium:newCommandTimeout: 2000, appium:noReset: true, appium:udid: OVFYJFJRROW4PFZ5, appium:unlockKey: 7878, appium:unlockType: pin, platformName: ANDROID}
+	at org.openqa.selenium.remote.ProtocolHandshake.createSession(ProtocolHandshake.java:114)
+	at org.openqa.selenium.remote.ProtocolHandshake.createSession(ProtocolHandshake.java:75)
+	at org.openqa.selenium.remote.ProtocolHandshake.createSession(ProtocolHandshake.java:61)
+	at io.appium.java_client.remote.AppiumCommandExecutor.createSession(AppiumCommandExecutor.java:178)
+	at io.appium.java_client.remote.AppiumCommandExecutor.execute(AppiumCommandExecutor.java:243)
+	at org.openqa.selenium.remote.RemoteWebDriver.execute(RemoteWebDriver.java:545)
+	at io.appium.java_client.AppiumDriver.startSession(AppiumDriver.java:313)
+	at org.openqa.selenium.remote.RemoteWebDriver.&lt;init&gt;(RemoteWebDriver.java:174)
+	at io.appium.java_client.AppiumDriver.&lt;init&gt;(AppiumDriver.java:101)
+	at io.appium.java_client.AppiumDriver.&lt;init&gt;(AppiumDriver.java:113)
+	at io.appium.java_client.android.AndroidDriver.&lt;init&gt;(AndroidDriver.java:109)
+	at appiumComponents.DriverSetup.initializeDriver(DriverSetup.java:110)
+	... 36 more
+... Removed 31 stack frames</div></td></tr></table><p class="totop"><a href="#summary">back to summary</a></p>
+<h3 id="m3">mobileTests.Transaction.Expenses.POS_ExpensesTest#setThreadContextForTest</h3><table class="result"><tr><th>Exception</th></tr><tr><td><div class="stacktrace">java.lang.RuntimeException: Driver recovery failed
+	at reusableComponents.BaseTest.recoverMobileDriver(BaseTest.java:321)
+	at reusableComponents.BaseTest.safeRestartApp(BaseTest.java:343)
+	at reusableComponents.BaseTest.setThreadContextForTest(BaseTest.java:169)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1511)
+Caused by: java.lang.RuntimeException: Driver setup failed
+	at appiumComponents.DriverSetup.initializeDriver(DriverSetup.java:131)
+	at reusableComponents.BaseTest.initMobileDriver(BaseTest.java:238)
+	at reusableComponents.BaseTest.recoverMobileDriver(BaseTest.java:313)
+	... 34 more
+Caused by: org.openqa.selenium.SessionNotCreatedException: Could not start a new session. Response code 500. Message: An unknown server-side error occurred while processing the command. Original error: Device OVFYJFJRROW4PFZ5 was not in the list of connected devices 
+Host info: host: &apos;DEBASISH-PANDA-&apos;, ip: &apos;192.168.1.177&apos;
+Build info: version: &apos;4.30.0&apos;, revision: &apos;509c7f17cc*&apos;
+System info: os.name: &apos;Windows 11&apos;, os.arch: &apos;amd64&apos;, os.version: &apos;10.0&apos;, java.version: &apos;17.0.9&apos;
+Driver info: io.appium.java_client.android.AndroidDriver
+Command: [null, newSession {capabilities=[Capabilities {appium:appActivity: com.effiasoft.justbilling.h..., appium:appPackage: cloud.effiasoft.justbillingstd, appium:automationName: UIAutomator2, appium:newCommandTimeout: 2000, appium:noReset: true, appium:udid: OVFYJFJRROW4PFZ5, appium:unlockKey: 7878, appium:unlockType: pin, platformName: ANDROID}]}]
+Capabilities {appium:appActivity: com.effiasoft.justbilling.h..., appium:appPackage: cloud.effiasoft.justbillingstd, appium:automationName: UIAutomator2, appium:newCommandTimeout: 2000, appium:noReset: true, appium:udid: OVFYJFJRROW4PFZ5, appium:unlockKey: 7878, appium:unlockType: pin, platformName: ANDROID}
+	at org.openqa.selenium.remote.ProtocolHandshake.createSession(ProtocolHandshake.java:114)
+	at org.openqa.selenium.remote.ProtocolHandshake.createSession(ProtocolHandshake.java:75)
+	at org.openqa.selenium.remote.ProtocolHandshake.createSession(ProtocolHandshake.java:61)
+	at io.appium.java_client.remote.AppiumCommandExecutor.createSession(AppiumCommandExecutor.java:178)
+	at io.appium.java_client.remote.AppiumCommandExecutor.execute(AppiumCommandExecutor.java:243)
+	at org.openqa.selenium.remote.RemoteWebDriver.execute(RemoteWebDriver.java:545)
+	at io.appium.java_client.AppiumDriver.startSession(AppiumDriver.java:313)
+	at org.openqa.selenium.remote.RemoteWebDriver.&lt;init&gt;(RemoteWebDriver.java:174)
+	at io.appium.java_client.AppiumDriver.&lt;init&gt;(AppiumDriver.java:101)
+	at io.appium.java_client.AppiumDriver.&lt;init&gt;(AppiumDriver.java:113)
+	at io.appium.java_client.android.AndroidDriver.&lt;init&gt;(AndroidDriver.java:109)
+	at appiumComponents.DriverSetup.initializeDriver(DriverSetup.java:110)
+	... 36 more
+... Removed 31 stack frames</div></td></tr></table><p class="totop"><a href="#summary">back to summary</a></p>
+<h3 id="m4">mobileTests.Transaction.Expenses.POS_ExpensesTest#setThreadContextForTest</h3><table class="result"><tr><th>Exception</th></tr><tr><td><div class="stacktrace">java.lang.RuntimeException: Driver recovery failed
+	at reusableComponents.BaseTest.recoverMobileDriver(BaseTest.java:321)
+	at reusableComponents.BaseTest.safeRestartApp(BaseTest.java:343)
+	at reusableComponents.BaseTest.setThreadContextForTest(BaseTest.java:169)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1511)
+Caused by: java.lang.RuntimeException: Driver setup failed
+	at appiumComponents.DriverSetup.initializeDriver(DriverSetup.java:131)
+	at reusableComponents.BaseTest.initMobileDriver(BaseTest.java:238)
+	at reusableComponents.BaseTest.recoverMobileDriver(BaseTest.java:313)
+	... 34 more
+Caused by: org.openqa.selenium.SessionNotCreatedException: Could not start a new session. Response code 500. Message: An unknown server-side error occurred while processing the command. Original error: Device OVFYJFJRROW4PFZ5 was not in the list of connected devices 
+Host info: host: &apos;DEBASISH-PANDA-&apos;, ip: &apos;192.168.1.177&apos;
+Build info: version: &apos;4.30.0&apos;, revision: &apos;509c7f17cc*&apos;
+System info: os.name: &apos;Windows 11&apos;, os.arch: &apos;amd64&apos;, os.version: &apos;10.0&apos;, java.version: &apos;17.0.9&apos;
+Driver info: io.appium.java_client.android.AndroidDriver
+Command: [null, newSession {capabilities=[Capabilities {appium:appActivity: com.effiasoft.justbilling.h..., appium:appPackage: cloud.effiasoft.justbillingstd, appium:automationName: UIAutomator2, appium:newCommandTimeout: 2000, appium:noReset: true, appium:udid: OVFYJFJRROW4PFZ5, appium:unlockKey: 7878, appium:unlockType: pin, platformName: ANDROID}]}]
+Capabilities {appium:appActivity: com.effiasoft.justbilling.h..., appium:appPackage: cloud.effiasoft.justbillingstd, appium:automationName: UIAutomator2, appium:newCommandTimeout: 2000, appium:noReset: true, appium:udid: OVFYJFJRROW4PFZ5, appium:unlockKey: 7878, appium:unlockType: pin, platformName: ANDROID}
+	at org.openqa.selenium.remote.ProtocolHandshake.createSession(ProtocolHandshake.java:114)
+	at org.openqa.selenium.remote.ProtocolHandshake.createSession(ProtocolHandshake.java:75)
+	at org.openqa.selenium.remote.ProtocolHandshake.createSession(ProtocolHandshake.java:61)
+	at io.appium.java_client.remote.AppiumCommandExecutor.createSession(AppiumCommandExecutor.java:178)
+	at io.appium.java_client.remote.AppiumCommandExecutor.execute(AppiumCommandExecutor.java:243)
+	at org.openqa.selenium.remote.RemoteWebDriver.execute(RemoteWebDriver.java:545)
+	at io.appium.java_client.AppiumDriver.startSession(AppiumDriver.java:313)
+	at org.openqa.selenium.remote.RemoteWebDriver.&lt;init&gt;(RemoteWebDriver.java:174)
+	at io.appium.java_client.AppiumDriver.&lt;init&gt;(AppiumDriver.java:101)
+	at io.appium.java_client.AppiumDriver.&lt;init&gt;(AppiumDriver.java:113)
+	at io.appium.java_client.android.AndroidDriver.&lt;init&gt;(AndroidDriver.java:109)
+	at appiumComponents.DriverSetup.initializeDriver(DriverSetup.java:110)
+	... 36 more
+... Removed 31 stack frames</div></td></tr></table><p class="totop"><a href="#summary">back to summary</a></p>
+<h3 id="m5">mobileTests.Transaction.Expenses.POS_ExpensesTest#setThreadContextForTest</h3><table class="result"><tr><th>Exception</th></tr><tr><td><div class="stacktrace">java.lang.RuntimeException: Driver recovery failed
+	at reusableComponents.BaseTest.recoverMobileDriver(BaseTest.java:321)
+	at reusableComponents.BaseTest.safeRestartApp(BaseTest.java:343)
+	at reusableComponents.BaseTest.setThreadContextForTest(BaseTest.java:169)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1511)
+Caused by: java.lang.RuntimeException: Driver setup failed
+	at appiumComponents.DriverSetup.initializeDriver(DriverSetup.java:131)
+	at reusableComponents.BaseTest.initMobileDriver(BaseTest.java:238)
+	at reusableComponents.BaseTest.recoverMobileDriver(BaseTest.java:313)
+	... 34 more
+Caused by: org.openqa.selenium.SessionNotCreatedException: Could not start a new session. Response code 500. Message: An unknown server-side error occurred while processing the command. Original error: Device OVFYJFJRROW4PFZ5 was not in the list of connected devices 
+Host info: host: &apos;DEBASISH-PANDA-&apos;, ip: &apos;192.168.1.177&apos;
+Build info: version: &apos;4.30.0&apos;, revision: &apos;509c7f17cc*&apos;
+System info: os.name: &apos;Windows 11&apos;, os.arch: &apos;amd64&apos;, os.version: &apos;10.0&apos;, java.version: &apos;17.0.9&apos;
+Driver info: io.appium.java_client.android.AndroidDriver
+Command: [null, newSession {capabilities=[Capabilities {appium:appActivity: com.effiasoft.justbilling.h..., appium:appPackage: cloud.effiasoft.justbillingstd, appium:automationName: UIAutomator2, appium:newCommandTimeout: 2000, appium:noReset: true, appium:udid: OVFYJFJRROW4PFZ5, appium:unlockKey: 7878, appium:unlockType: pin, platformName: ANDROID}]}]
+Capabilities {appium:appActivity: com.effiasoft.justbilling.h..., appium:appPackage: cloud.effiasoft.justbillingstd, appium:automationName: UIAutomator2, appium:newCommandTimeout: 2000, appium:noReset: true, appium:udid: OVFYJFJRROW4PFZ5, appium:unlockKey: 7878, appium:unlockType: pin, platformName: ANDROID}
+	at org.openqa.selenium.remote.ProtocolHandshake.createSession(ProtocolHandshake.java:114)
+	at org.openqa.selenium.remote.ProtocolHandshake.createSession(ProtocolHandshake.java:75)
+	at org.openqa.selenium.remote.ProtocolHandshake.createSession(ProtocolHandshake.java:61)
+	at io.appium.java_client.remote.AppiumCommandExecutor.createSession(AppiumCommandExecutor.java:178)
+	at io.appium.java_client.remote.AppiumCommandExecutor.execute(AppiumCommandExecutor.java:243)
+	at org.openqa.selenium.remote.RemoteWebDriver.execute(RemoteWebDriver.java:545)
+	at io.appium.java_client.AppiumDriver.startSession(AppiumDriver.java:313)
+	at org.openqa.selenium.remote.RemoteWebDriver.&lt;init&gt;(RemoteWebDriver.java:174)
+	at io.appium.java_client.AppiumDriver.&lt;init&gt;(AppiumDriver.java:101)
+	at io.appium.java_client.AppiumDriver.&lt;init&gt;(AppiumDriver.java:113)
+	at io.appium.java_client.android.AndroidDriver.&lt;init&gt;(AndroidDriver.java:109)
+	at appiumComponents.DriverSetup.initializeDriver(DriverSetup.java:110)
+	... 36 more
+... Removed 31 stack frames</div></td></tr></table><p class="totop"><a href="#summary">back to summary</a></p>
+<h3 id="m6">mobileTests.Transaction.Expenses.POS_ExpensesTest#setThreadContextForTest</h3><table class="result"><tr><th>Exception</th></tr><tr><td><div class="stacktrace">java.lang.RuntimeException: Driver recovery failed
+	at reusableComponents.BaseTest.recoverMobileDriver(BaseTest.java:321)
+	at reusableComponents.BaseTest.safeRestartApp(BaseTest.java:343)
+	at reusableComponents.BaseTest.setThreadContextForTest(BaseTest.java:169)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1511)
+Caused by: java.lang.RuntimeException: Driver setup failed
+	at appiumComponents.DriverSetup.initializeDriver(DriverSetup.java:131)
+	at reusableComponents.BaseTest.initMobileDriver(BaseTest.java:238)
+	at reusableComponents.BaseTest.recoverMobileDriver(BaseTest.java:313)
+	... 34 more
+Caused by: org.openqa.selenium.SessionNotCreatedException: Could not start a new session. Response code 500. Message: An unknown server-side error occurred while processing the command. Original error: Device OVFYJFJRROW4PFZ5 was not in the list of connected devices 
+Host info: host: &apos;DEBASISH-PANDA-&apos;, ip: &apos;192.168.1.177&apos;
+Build info: version: &apos;4.30.0&apos;, revision: &apos;509c7f17cc*&apos;
+System info: os.name: &apos;Windows 11&apos;, os.arch: &apos;amd64&apos;, os.version: &apos;10.0&apos;, java.version: &apos;17.0.9&apos;
+Driver info: io.appium.java_client.android.AndroidDriver
+Command: [null, newSession {capabilities=[Capabilities {appium:appActivity: com.effiasoft.justbilling.h..., appium:appPackage: cloud.effiasoft.justbillingstd, appium:automationName: UIAutomator2, appium:newCommandTimeout: 2000, appium:noReset: true, appium:udid: OVFYJFJRROW4PFZ5, appium:unlockKey: 7878, appium:unlockType: pin, platformName: ANDROID}]}]
+Capabilities {appium:appActivity: com.effiasoft.justbilling.h..., appium:appPackage: cloud.effiasoft.justbillingstd, appium:automationName: UIAutomator2, appium:newCommandTimeout: 2000, appium:noReset: true, appium:udid: OVFYJFJRROW4PFZ5, appium:unlockKey: 7878, appium:unlockType: pin, platformName: ANDROID}
+	at org.openqa.selenium.remote.ProtocolHandshake.createSession(ProtocolHandshake.java:114)
+	at org.openqa.selenium.remote.ProtocolHandshake.createSession(ProtocolHandshake.java:75)
+	at org.openqa.selenium.remote.ProtocolHandshake.createSession(ProtocolHandshake.java:61)
+	at io.appium.java_client.remote.AppiumCommandExecutor.createSession(AppiumCommandExecutor.java:178)
+	at io.appium.java_client.remote.AppiumCommandExecutor.execute(AppiumCommandExecutor.java:243)
+	at org.openqa.selenium.remote.RemoteWebDriver.execute(RemoteWebDriver.java:545)
+	at io.appium.java_client.AppiumDriver.startSession(AppiumDriver.java:313)
+	at org.openqa.selenium.remote.RemoteWebDriver.&lt;init&gt;(RemoteWebDriver.java:174)
+	at io.appium.java_client.AppiumDriver.&lt;init&gt;(AppiumDriver.java:101)
+	at io.appium.java_client.AppiumDriver.&lt;init&gt;(AppiumDriver.java:113)
+	at io.appium.java_client.android.AndroidDriver.&lt;init&gt;(AndroidDriver.java:109)
+	at appiumComponents.DriverSetup.initializeDriver(DriverSetup.java:110)
+	... 36 more
+... Removed 31 stack frames</div></td></tr></table><p class="totop"><a href="#summary">back to summary</a></p>
+<h3 id="m7">mobileTests.Transaction.Expenses.POS_ExpensesTest#setThreadContextForTest</h3><table class="result"><tr><th>Exception</th></tr><tr><td><div class="stacktrace">java.lang.RuntimeException: Driver recovery failed
+	at reusableComponents.BaseTest.recoverMobileDriver(BaseTest.java:321)
+	at reusableComponents.BaseTest.safeRestartApp(BaseTest.java:343)
+	at reusableComponents.BaseTest.setThreadContextForTest(BaseTest.java:169)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1511)
+Caused by: java.lang.RuntimeException: Driver setup failed
+	at appiumComponents.DriverSetup.initializeDriver(DriverSetup.java:131)
+	at reusableComponents.BaseTest.initMobileDriver(BaseTest.java:238)
+	at reusableComponents.BaseTest.recoverMobileDriver(BaseTest.java:313)
+	... 34 more
+Caused by: org.openqa.selenium.SessionNotCreatedException: Could not start a new session. Response code 500. Message: An unknown server-side error occurred while processing the command. Original error: Device OVFYJFJRROW4PFZ5 was not in the list of connected devices 
+Host info: host: &apos;DEBASISH-PANDA-&apos;, ip: &apos;192.168.1.177&apos;
+Build info: version: &apos;4.30.0&apos;, revision: &apos;509c7f17cc*&apos;
+System info: os.name: &apos;Windows 11&apos;, os.arch: &apos;amd64&apos;, os.version: &apos;10.0&apos;, java.version: &apos;17.0.9&apos;
+Driver info: io.appium.java_client.android.AndroidDriver
+Command: [null, newSession {capabilities=[Capabilities {appium:appActivity: com.effiasoft.justbilling.h..., appium:appPackage: cloud.effiasoft.justbillingstd, appium:automationName: UIAutomator2, appium:newCommandTimeout: 2000, appium:noReset: true, appium:udid: OVFYJFJRROW4PFZ5, appium:unlockKey: 7878, appium:unlockType: pin, platformName: ANDROID}]}]
+Capabilities {appium:appActivity: com.effiasoft.justbilling.h..., appium:appPackage: cloud.effiasoft.justbillingstd, appium:automationName: UIAutomator2, appium:newCommandTimeout: 2000, appium:noReset: true, appium:udid: OVFYJFJRROW4PFZ5, appium:unlockKey: 7878, appium:unlockType: pin, platformName: ANDROID}
+	at org.openqa.selenium.remote.ProtocolHandshake.createSession(ProtocolHandshake.java:114)
+	at org.openqa.selenium.remote.ProtocolHandshake.createSession(ProtocolHandshake.java:75)
+	at org.openqa.selenium.remote.ProtocolHandshake.createSession(ProtocolHandshake.java:61)
+	at io.appium.java_client.remote.AppiumCommandExecutor.createSession(AppiumCommandExecutor.java:178)
+	at io.appium.java_client.remote.AppiumCommandExecutor.execute(AppiumCommandExecutor.java:243)
+	at org.openqa.selenium.remote.RemoteWebDriver.execute(RemoteWebDriver.java:545)
+	at io.appium.java_client.AppiumDriver.startSession(AppiumDriver.java:313)
+	at org.openqa.selenium.remote.RemoteWebDriver.&lt;init&gt;(RemoteWebDriver.java:174)
+	at io.appium.java_client.AppiumDriver.&lt;init&gt;(AppiumDriver.java:101)
+	at io.appium.java_client.AppiumDriver.&lt;init&gt;(AppiumDriver.java:113)
+	at io.appium.java_client.android.AndroidDriver.&lt;init&gt;(AndroidDriver.java:109)
+	at appiumComponents.DriverSetup.initializeDriver(DriverSetup.java:110)
+	... 36 more
+... Removed 31 stack frames</div></td></tr></table><p class="totop"><a href="#summary">back to summary</a></p>
+<h3 id="m8">mobileTests.Transaction.Expenses.POS_ExpensesTest#setThreadContextForTest</h3><table class="result"><tr><th>Exception</th></tr><tr><td><div class="stacktrace">java.lang.RuntimeException: Driver recovery failed
+	at reusableComponents.BaseTest.recoverMobileDriver(BaseTest.java:321)
+	at reusableComponents.BaseTest.safeRestartApp(BaseTest.java:343)
+	at reusableComponents.BaseTest.setThreadContextForTest(BaseTest.java:169)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1511)
+Caused by: java.lang.RuntimeException: Driver setup failed
+	at appiumComponents.DriverSetup.initializeDriver(DriverSetup.java:131)
+	at reusableComponents.BaseTest.initMobileDriver(BaseTest.java:238)
+	at reusableComponents.BaseTest.recoverMobileDriver(BaseTest.java:313)
+	... 34 more
+Caused by: org.openqa.selenium.SessionNotCreatedException: Could not start a new session. Response code 500. Message: An unknown server-side error occurred while processing the command. Original error: Device OVFYJFJRROW4PFZ5 was not in the list of connected devices 
+Host info: host: &apos;DEBASISH-PANDA-&apos;, ip: &apos;192.168.1.177&apos;
+Build info: version: &apos;4.30.0&apos;, revision: &apos;509c7f17cc*&apos;
+System info: os.name: &apos;Windows 11&apos;, os.arch: &apos;amd64&apos;, os.version: &apos;10.0&apos;, java.version: &apos;17.0.9&apos;
+Driver info: io.appium.java_client.android.AndroidDriver
+Command: [null, newSession {capabilities=[Capabilities {appium:appActivity: com.effiasoft.justbilling.h..., appium:appPackage: cloud.effiasoft.justbillingstd, appium:automationName: UIAutomator2, appium:newCommandTimeout: 2000, appium:noReset: true, appium:udid: OVFYJFJRROW4PFZ5, appium:unlockKey: 7878, appium:unlockType: pin, platformName: ANDROID}]}]
+Capabilities {appium:appActivity: com.effiasoft.justbilling.h..., appium:appPackage: cloud.effiasoft.justbillingstd, appium:automationName: UIAutomator2, appium:newCommandTimeout: 2000, appium:noReset: true, appium:udid: OVFYJFJRROW4PFZ5, appium:unlockKey: 7878, appium:unlockType: pin, platformName: ANDROID}
+	at org.openqa.selenium.remote.ProtocolHandshake.createSession(ProtocolHandshake.java:114)
+	at org.openqa.selenium.remote.ProtocolHandshake.createSession(ProtocolHandshake.java:75)
+	at org.openqa.selenium.remote.ProtocolHandshake.createSession(ProtocolHandshake.java:61)
+	at io.appium.java_client.remote.AppiumCommandExecutor.createSession(AppiumCommandExecutor.java:178)
+	at io.appium.java_client.remote.AppiumCommandExecutor.execute(AppiumCommandExecutor.java:243)
+	at org.openqa.selenium.remote.RemoteWebDriver.execute(RemoteWebDriver.java:545)
+	at io.appium.java_client.AppiumDriver.startSession(AppiumDriver.java:313)
+	at org.openqa.selenium.remote.RemoteWebDriver.&lt;init&gt;(RemoteWebDriver.java:174)
+	at io.appium.java_client.AppiumDriver.&lt;init&gt;(AppiumDriver.java:101)
+	at io.appium.java_client.AppiumDriver.&lt;init&gt;(AppiumDriver.java:113)
+	at io.appium.java_client.android.AndroidDriver.&lt;init&gt;(AndroidDriver.java:109)
+	at appiumComponents.DriverSetup.initializeDriver(DriverSetup.java:110)
+	... 36 more
+... Removed 31 stack frames</div></td></tr></table><p class="totop"><a href="#summary">back to summary</a></p>
+<h3 id="m9">mobileTests.Transaction.Expenses.POS_ExpensesTest#setupDrivers</h3><table class="result"><tr class="param"><th>Parameter #1</th><th>Parameter #2</th><th>Parameter #3</th><th>Parameter #4</th></tr><tr class="param stripe"><td>mobile</td><td>OVFYJFJRROW4PFZ5</td><td></td><td>android</td></tr><tr><th colspan="4">Exception</th></tr><tr><td colspan="4"><div class="stacktrace">java.lang.RuntimeException: Driver initialization failed
+	at reusableComponents.BaseTest.setupDrivers(BaseTest.java:155)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1511)
+Caused by: java.lang.RuntimeException: Driver setup failed
+	at appiumComponents.DriverSetup.initializeDriver(DriverSetup.java:131)
+	at reusableComponents.BaseTest.initMobileDriver(BaseTest.java:238)
+	at reusableComponents.BaseTest.setupDrivers(BaseTest.java:144)
+	... 26 more
+Caused by: org.openqa.selenium.SessionNotCreatedException: Could not start a new session. Response code 500. Message: An unknown server-side error occurred while processing the command. Original error: Device OVFYJFJRROW4PFZ5 was not in the list of connected devices 
+Host info: host: &apos;DEBASISH-PANDA-&apos;, ip: &apos;192.168.1.177&apos;
+Build info: version: &apos;4.30.0&apos;, revision: &apos;509c7f17cc*&apos;
+System info: os.name: &apos;Windows 11&apos;, os.arch: &apos;amd64&apos;, os.version: &apos;10.0&apos;, java.version: &apos;17.0.9&apos;
+Driver info: io.appium.java_client.android.AndroidDriver
+Command: [null, newSession {capabilities=[Capabilities {appium:appActivity: com.effiasoft.justbilling.h..., appium:appPackage: cloud.effiasoft.justbillingstd, appium:automationName: UIAutomator2, appium:newCommandTimeout: 2000, appium:noReset: true, appium:udid: OVFYJFJRROW4PFZ5, appium:unlockKey: 7878, appium:unlockType: pin, platformName: ANDROID}]}]
+Capabilities {appium:appActivity: com.effiasoft.justbilling.h..., appium:appPackage: cloud.effiasoft.justbillingstd, appium:automationName: UIAutomator2, appium:newCommandTimeout: 2000, appium:noReset: true, appium:udid: OVFYJFJRROW4PFZ5, appium:unlockKey: 7878, appium:unlockType: pin, platformName: ANDROID}
+	at org.openqa.selenium.remote.ProtocolHandshake.createSession(ProtocolHandshake.java:114)
+	at org.openqa.selenium.remote.ProtocolHandshake.createSession(ProtocolHandshake.java:75)
+	at org.openqa.selenium.remote.ProtocolHandshake.createSession(ProtocolHandshake.java:61)
+	at io.appium.java_client.remote.AppiumCommandExecutor.createSession(AppiumCommandExecutor.java:178)
+	at io.appium.java_client.remote.AppiumCommandExecutor.execute(AppiumCommandExecutor.java:243)
+	at org.openqa.selenium.remote.RemoteWebDriver.execute(RemoteWebDriver.java:545)
+	at io.appium.java_client.AppiumDriver.startSession(AppiumDriver.java:313)
+	at org.openqa.selenium.remote.RemoteWebDriver.&lt;init&gt;(RemoteWebDriver.java:174)
+	at io.appium.java_client.AppiumDriver.&lt;init&gt;(AppiumDriver.java:101)
+	at io.appium.java_client.AppiumDriver.&lt;init&gt;(AppiumDriver.java:113)
+	at io.appium.java_client.android.AndroidDriver.&lt;init&gt;(AndroidDriver.java:109)
+	at appiumComponents.DriverSetup.initializeDriver(DriverSetup.java:110)
+	... 28 more
+... Removed 25 stack frames</div></td></tr></table><p class="totop"><a href="#summary">back to summary</a></p>
+<h3 id="m10">mobileTests.Transaction.Expenses.POS_ExpensesTest#before</h3><table class="result"><tr><th class="invisible"/></tr></table><p class="totop"><a href="#summary">back to summary</a></p>
+<h3 id="m11">mobileTests.Transaction.Expenses.POS_ExpensesTest#before</h3><table class="result"><tr><th class="invisible"/></tr></table><p class="totop"><a href="#summary">back to summary</a></p>
+<h3 id="m12">mobileTests.Transaction.Expenses.POS_ExpensesTest#before</h3><table class="result"><tr><th class="invisible"/></tr></table><p class="totop"><a href="#summary">back to summary</a></p>
+<h3 id="m13">mobileTests.Transaction.Expenses.POS_ExpensesTest#before</h3><table class="result"><tr><th class="invisible"/></tr></table><p class="totop"><a href="#summary">back to summary</a></p>
+<h3 id="m14">mobileTests.Transaction.Expenses.POS_ExpensesTest#before</h3><table class="result"><tr><th class="invisible"/></tr></table><p class="totop"><a href="#summary">back to summary</a></p>
+<h3 id="m15">mobileTests.Transaction.Expenses.POS_ExpensesTest#before</h3><table class="result"><tr><th class="invisible"/></tr></table><p class="totop"><a href="#summary">back to summary</a></p>
+<h3 id="m16">mobileTests.Transaction.Expenses.POS_ExpensesTest#before</h3><table class="result"><tr><th class="invisible"/></tr></table><p class="totop"><a href="#summary">back to summary</a></p>
+<h3 id="m17">mobileTests.Transaction.Expenses.POS_ExpensesTest#before</h3><table class="result"><tr><th class="invisible"/></tr></table><p class="totop"><a href="#summary">back to summary</a></p>
+<h3 id="m18">mobileTests.Transaction.Expenses.POS_ExpensesTest#before</h3><table class="result"><tr><th class="invisible"/></tr></table><p class="totop"><a href="#summary">back to summary</a></p>
+<h3 id="m19">mobileTests.Transaction.Expenses.POS_ExpensesTest#ExpensecreationwithTDS</h3><table class="result"><tr><th>Exception</th></tr><tr><td><div class="stacktrace">java.lang.RuntimeException: Driver initialization failed
+	at reusableComponents.BaseTest.setupDrivers(BaseTest.java:155)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1511)
+Caused by: java.lang.RuntimeException: Driver setup failed
+	at appiumComponents.DriverSetup.initializeDriver(DriverSetup.java:131)
+	at reusableComponents.BaseTest.initMobileDriver(BaseTest.java:238)
+	at reusableComponents.BaseTest.setupDrivers(BaseTest.java:144)
+	... 26 more
+Caused by: org.openqa.selenium.SessionNotCreatedException: Could not start a new session. Response code 500. Message: An unknown server-side error occurred while processing the command. Original error: Device OVFYJFJRROW4PFZ5 was not in the list of connected devices 
+Host info: host: &apos;DEBASISH-PANDA-&apos;, ip: &apos;192.168.1.177&apos;
+Build info: version: &apos;4.30.0&apos;, revision: &apos;509c7f17cc*&apos;
+System info: os.name: &apos;Windows 11&apos;, os.arch: &apos;amd64&apos;, os.version: &apos;10.0&apos;, java.version: &apos;17.0.9&apos;
+Driver info: io.appium.java_client.android.AndroidDriver
+Command: [null, newSession {capabilities=[Capabilities {appium:appActivity: com.effiasoft.justbilling.h..., appium:appPackage: cloud.effiasoft.justbillingstd, appium:automationName: UIAutomator2, appium:newCommandTimeout: 2000, appium:noReset: true, appium:udid: OVFYJFJRROW4PFZ5, appium:unlockKey: 7878, appium:unlockType: pin, platformName: ANDROID}]}]
+Capabilities {appium:appActivity: com.effiasoft.justbilling.h..., appium:appPackage: cloud.effiasoft.justbillingstd, appium:automationName: UIAutomator2, appium:newCommandTimeout: 2000, appium:noReset: true, appium:udid: OVFYJFJRROW4PFZ5, appium:unlockKey: 7878, appium:unlockType: pin, platformName: ANDROID}
+	at org.openqa.selenium.remote.ProtocolHandshake.createSession(ProtocolHandshake.java:114)
+	at org.openqa.selenium.remote.ProtocolHandshake.createSession(ProtocolHandshake.java:75)
+	at org.openqa.selenium.remote.ProtocolHandshake.createSession(ProtocolHandshake.java:61)
+	at io.appium.java_client.remote.AppiumCommandExecutor.createSession(AppiumCommandExecutor.java:178)
+	at io.appium.java_client.remote.AppiumCommandExecutor.execute(AppiumCommandExecutor.java:243)
+	at org.openqa.selenium.remote.RemoteWebDriver.execute(RemoteWebDriver.java:545)
+	at io.appium.java_client.AppiumDriver.startSession(AppiumDriver.java:313)
+	at org.openqa.selenium.remote.RemoteWebDriver.&lt;init&gt;(RemoteWebDriver.java:174)
+	at io.appium.java_client.AppiumDriver.&lt;init&gt;(AppiumDriver.java:101)
+	at io.appium.java_client.AppiumDriver.&lt;init&gt;(AppiumDriver.java:113)
+	at io.appium.java_client.android.AndroidDriver.&lt;init&gt;(AndroidDriver.java:109)
+	at appiumComponents.DriverSetup.initializeDriver(DriverSetup.java:110)
+	... 28 more
+... Removed 25 stack frames</div></td></tr></table><p class="totop"><a href="#summary">back to summary</a></p>
+<h3 id="m20">mobileTests.Transaction.Expenses.POS_ExpensesTest#editexpenserecordwithAllDetails</h3><table class="result"><tr><th>Exception</th></tr><tr><td><div class="stacktrace">java.lang.RuntimeException: Driver initialization failed
+	at reusableComponents.BaseTest.setupDrivers(BaseTest.java:155)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1511)
+Caused by: java.lang.RuntimeException: Driver setup failed
+	at appiumComponents.DriverSetup.initializeDriver(DriverSetup.java:131)
+	at reusableComponents.BaseTest.initMobileDriver(BaseTest.java:238)
+	at reusableComponents.BaseTest.setupDrivers(BaseTest.java:144)
+	... 26 more
+Caused by: org.openqa.selenium.SessionNotCreatedException: Could not start a new session. Response code 500. Message: An unknown server-side error occurred while processing the command. Original error: Device OVFYJFJRROW4PFZ5 was not in the list of connected devices 
+Host info: host: &apos;DEBASISH-PANDA-&apos;, ip: &apos;192.168.1.177&apos;
+Build info: version: &apos;4.30.0&apos;, revision: &apos;509c7f17cc*&apos;
+System info: os.name: &apos;Windows 11&apos;, os.arch: &apos;amd64&apos;, os.version: &apos;10.0&apos;, java.version: &apos;17.0.9&apos;
+Driver info: io.appium.java_client.android.AndroidDriver
+Command: [null, newSession {capabilities=[Capabilities {appium:appActivity: com.effiasoft.justbilling.h..., appium:appPackage: cloud.effiasoft.justbillingstd, appium:automationName: UIAutomator2, appium:newCommandTimeout: 2000, appium:noReset: true, appium:udid: OVFYJFJRROW4PFZ5, appium:unlockKey: 7878, appium:unlockType: pin, platformName: ANDROID}]}]
+Capabilities {appium:appActivity: com.effiasoft.justbilling.h..., appium:appPackage: cloud.effiasoft.justbillingstd, appium:automationName: UIAutomator2, appium:newCommandTimeout: 2000, appium:noReset: true, appium:udid: OVFYJFJRROW4PFZ5, appium:unlockKey: 7878, appium:unlockType: pin, platformName: ANDROID}
+	at org.openqa.selenium.remote.ProtocolHandshake.createSession(ProtocolHandshake.java:114)
+	at org.openqa.selenium.remote.ProtocolHandshake.createSession(ProtocolHandshake.java:75)
+	at org.openqa.selenium.remote.ProtocolHandshake.createSession(ProtocolHandshake.java:61)
+	at io.appium.java_client.remote.AppiumCommandExecutor.createSession(AppiumCommandExecutor.java:178)
+	at io.appium.java_client.remote.AppiumCommandExecutor.execute(AppiumCommandExecutor.java:243)
+	at org.openqa.selenium.remote.RemoteWebDriver.execute(RemoteWebDriver.java:545)
+	at io.appium.java_client.AppiumDriver.startSession(AppiumDriver.java:313)
+	at org.openqa.selenium.remote.RemoteWebDriver.&lt;init&gt;(RemoteWebDriver.java:174)
+	at io.appium.java_client.AppiumDriver.&lt;init&gt;(AppiumDriver.java:101)
+	at io.appium.java_client.AppiumDriver.&lt;init&gt;(AppiumDriver.java:113)
+	at io.appium.java_client.android.AndroidDriver.&lt;init&gt;(AndroidDriver.java:109)
+	at appiumComponents.DriverSetup.initializeDriver(DriverSetup.java:110)
+	... 28 more
+... Removed 25 stack frames</div></td></tr></table><p class="totop"><a href="#summary">back to summary</a></p>
+<h3 id="m21">mobileTests.Transaction.Expenses.POS_ExpensesTest#editexpenserecordwithMandatoryDetails</h3><table class="result"><tr><th>Exception</th></tr><tr><td><div class="stacktrace">java.lang.RuntimeException: Driver initialization failed
+	at reusableComponents.BaseTest.setupDrivers(BaseTest.java:155)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1511)
+Caused by: java.lang.RuntimeException: Driver setup failed
+	at appiumComponents.DriverSetup.initializeDriver(DriverSetup.java:131)
+	at reusableComponents.BaseTest.initMobileDriver(BaseTest.java:238)
+	at reusableComponents.BaseTest.setupDrivers(BaseTest.java:144)
+	... 26 more
+Caused by: org.openqa.selenium.SessionNotCreatedException: Could not start a new session. Response code 500. Message: An unknown server-side error occurred while processing the command. Original error: Device OVFYJFJRROW4PFZ5 was not in the list of connected devices 
+Host info: host: &apos;DEBASISH-PANDA-&apos;, ip: &apos;192.168.1.177&apos;
+Build info: version: &apos;4.30.0&apos;, revision: &apos;509c7f17cc*&apos;
+System info: os.name: &apos;Windows 11&apos;, os.arch: &apos;amd64&apos;, os.version: &apos;10.0&apos;, java.version: &apos;17.0.9&apos;
+Driver info: io.appium.java_client.android.AndroidDriver
+Command: [null, newSession {capabilities=[Capabilities {appium:appActivity: com.effiasoft.justbilling.h..., appium:appPackage: cloud.effiasoft.justbillingstd, appium:automationName: UIAutomator2, appium:newCommandTimeout: 2000, appium:noReset: true, appium:udid: OVFYJFJRROW4PFZ5, appium:unlockKey: 7878, appium:unlockType: pin, platformName: ANDROID}]}]
+Capabilities {appium:appActivity: com.effiasoft.justbilling.h..., appium:appPackage: cloud.effiasoft.justbillingstd, appium:automationName: UIAutomator2, appium:newCommandTimeout: 2000, appium:noReset: true, appium:udid: OVFYJFJRROW4PFZ5, appium:unlockKey: 7878, appium:unlockType: pin, platformName: ANDROID}
+	at org.openqa.selenium.remote.ProtocolHandshake.createSession(ProtocolHandshake.java:114)
+	at org.openqa.selenium.remote.ProtocolHandshake.createSession(ProtocolHandshake.java:75)
+	at org.openqa.selenium.remote.ProtocolHandshake.createSession(ProtocolHandshake.java:61)
+	at io.appium.java_client.remote.AppiumCommandExecutor.createSession(AppiumCommandExecutor.java:178)
+	at io.appium.java_client.remote.AppiumCommandExecutor.execute(AppiumCommandExecutor.java:243)
+	at org.openqa.selenium.remote.RemoteWebDriver.execute(RemoteWebDriver.java:545)
+	at io.appium.java_client.AppiumDriver.startSession(AppiumDriver.java:313)
+	at org.openqa.selenium.remote.RemoteWebDriver.&lt;init&gt;(RemoteWebDriver.java:174)
+	at io.appium.java_client.AppiumDriver.&lt;init&gt;(AppiumDriver.java:101)
+	at io.appium.java_client.AppiumDriver.&lt;init&gt;(AppiumDriver.java:113)
+	at io.appium.java_client.android.AndroidDriver.&lt;init&gt;(AndroidDriver.java:109)
+	at appiumComponents.DriverSetup.initializeDriver(DriverSetup.java:110)
+	... 28 more
+... Removed 25 stack frames</div></td></tr></table><p class="totop"><a href="#summary">back to summary</a></p>
+<h3 id="m22">mobileTests.Transaction.Expenses.POS_ExpensesTest#expensesCreationFromDashboardValidationTest</h3><table class="result"><tr><th>Exception</th></tr><tr><td><div class="stacktrace">java.lang.RuntimeException: Driver recovery failed
+	at reusableComponents.BaseTest.recoverMobileDriver(BaseTest.java:321)
+	at reusableComponents.BaseTest.safeRestartApp(BaseTest.java:343)
+	at reusableComponents.BaseTest.setThreadContextForTest(BaseTest.java:169)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1511)
+Caused by: java.lang.RuntimeException: Driver setup failed
+	at appiumComponents.DriverSetup.initializeDriver(DriverSetup.java:131)
+	at reusableComponents.BaseTest.initMobileDriver(BaseTest.java:238)
+	at reusableComponents.BaseTest.recoverMobileDriver(BaseTest.java:313)
+	... 34 more
+Caused by: org.openqa.selenium.SessionNotCreatedException: Could not start a new session. Response code 500. Message: An unknown server-side error occurred while processing the command. Original error: Device OVFYJFJRROW4PFZ5 was not in the list of connected devices 
+Host info: host: &apos;DEBASISH-PANDA-&apos;, ip: &apos;192.168.1.177&apos;
+Build info: version: &apos;4.30.0&apos;, revision: &apos;509c7f17cc*&apos;
+System info: os.name: &apos;Windows 11&apos;, os.arch: &apos;amd64&apos;, os.version: &apos;10.0&apos;, java.version: &apos;17.0.9&apos;
+Driver info: io.appium.java_client.android.AndroidDriver
+Command: [null, newSession {capabilities=[Capabilities {appium:appActivity: com.effiasoft.justbilling.h..., appium:appPackage: cloud.effiasoft.justbillingstd, appium:automationName: UIAutomator2, appium:newCommandTimeout: 2000, appium:noReset: true, appium:udid: OVFYJFJRROW4PFZ5, appium:unlockKey: 7878, appium:unlockType: pin, platformName: ANDROID}]}]
+Capabilities {appium:appActivity: com.effiasoft.justbilling.h..., appium:appPackage: cloud.effiasoft.justbillingstd, appium:automationName: UIAutomator2, appium:newCommandTimeout: 2000, appium:noReset: true, appium:udid: OVFYJFJRROW4PFZ5, appium:unlockKey: 7878, appium:unlockType: pin, platformName: ANDROID}
+	at org.openqa.selenium.remote.ProtocolHandshake.createSession(ProtocolHandshake.java:114)
+	at org.openqa.selenium.remote.ProtocolHandshake.createSession(ProtocolHandshake.java:75)
+	at org.openqa.selenium.remote.ProtocolHandshake.createSession(ProtocolHandshake.java:61)
+	at io.appium.java_client.remote.AppiumCommandExecutor.createSession(AppiumCommandExecutor.java:178)
+	at io.appium.java_client.remote.AppiumCommandExecutor.execute(AppiumCommandExecutor.java:243)
+	at org.openqa.selenium.remote.RemoteWebDriver.execute(RemoteWebDriver.java:545)
+	at io.appium.java_client.AppiumDriver.startSession(AppiumDriver.java:313)
+	at org.openqa.selenium.remote.RemoteWebDriver.&lt;init&gt;(RemoteWebDriver.java:174)
+	at io.appium.java_client.AppiumDriver.&lt;init&gt;(AppiumDriver.java:101)
+	at io.appium.java_client.AppiumDriver.&lt;init&gt;(AppiumDriver.java:113)
+	at io.appium.java_client.android.AndroidDriver.&lt;init&gt;(AndroidDriver.java:109)
+	at appiumComponents.DriverSetup.initializeDriver(DriverSetup.java:110)
+	... 36 more
+... Removed 31 stack frames</div></td></tr></table><p class="totop"><a href="#summary">back to summary</a></p>
+<h3 id="m23">mobileTests.Transaction.Expenses.POS_ExpensesTest#expensesCreationWithPastDateValidationTest</h3><table class="result"><tr><th>Exception</th></tr><tr><td><div class="stacktrace">java.lang.RuntimeException: Driver recovery failed
+	at reusableComponents.BaseTest.recoverMobileDriver(BaseTest.java:321)
+	at reusableComponents.BaseTest.safeRestartApp(BaseTest.java:343)
+	at reusableComponents.BaseTest.setThreadContextForTest(BaseTest.java:169)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1511)
+Caused by: java.lang.RuntimeException: Driver setup failed
+	at appiumComponents.DriverSetup.initializeDriver(DriverSetup.java:131)
+	at reusableComponents.BaseTest.initMobileDriver(BaseTest.java:238)
+	at reusableComponents.BaseTest.recoverMobileDriver(BaseTest.java:313)
+	... 34 more
+Caused by: org.openqa.selenium.SessionNotCreatedException: Could not start a new session. Response code 500. Message: An unknown server-side error occurred while processing the command. Original error: Device OVFYJFJRROW4PFZ5 was not in the list of connected devices 
+Host info: host: &apos;DEBASISH-PANDA-&apos;, ip: &apos;192.168.1.177&apos;
+Build info: version: &apos;4.30.0&apos;, revision: &apos;509c7f17cc*&apos;
+System info: os.name: &apos;Windows 11&apos;, os.arch: &apos;amd64&apos;, os.version: &apos;10.0&apos;, java.version: &apos;17.0.9&apos;
+Driver info: io.appium.java_client.android.AndroidDriver
+Command: [null, newSession {capabilities=[Capabilities {appium:appActivity: com.effiasoft.justbilling.h..., appium:appPackage: cloud.effiasoft.justbillingstd, appium:automationName: UIAutomator2, appium:newCommandTimeout: 2000, appium:noReset: true, appium:udid: OVFYJFJRROW4PFZ5, appium:unlockKey: 7878, appium:unlockType: pin, platformName: ANDROID}]}]
+Capabilities {appium:appActivity: com.effiasoft.justbilling.h..., appium:appPackage: cloud.effiasoft.justbillingstd, appium:automationName: UIAutomator2, appium:newCommandTimeout: 2000, appium:noReset: true, appium:udid: OVFYJFJRROW4PFZ5, appium:unlockKey: 7878, appium:unlockType: pin, platformName: ANDROID}
+	at org.openqa.selenium.remote.ProtocolHandshake.createSession(ProtocolHandshake.java:114)
+	at org.openqa.selenium.remote.ProtocolHandshake.createSession(ProtocolHandshake.java:75)
+	at org.openqa.selenium.remote.ProtocolHandshake.createSession(ProtocolHandshake.java:61)
+	at io.appium.java_client.remote.AppiumCommandExecutor.createSession(AppiumCommandExecutor.java:178)
+	at io.appium.java_client.remote.AppiumCommandExecutor.execute(AppiumCommandExecutor.java:243)
+	at org.openqa.selenium.remote.RemoteWebDriver.execute(RemoteWebDriver.java:545)
+	at io.appium.java_client.AppiumDriver.startSession(AppiumDriver.java:313)
+	at org.openqa.selenium.remote.RemoteWebDriver.&lt;init&gt;(RemoteWebDriver.java:174)
+	at io.appium.java_client.AppiumDriver.&lt;init&gt;(AppiumDriver.java:101)
+	at io.appium.java_client.AppiumDriver.&lt;init&gt;(AppiumDriver.java:113)
+	at io.appium.java_client.android.AndroidDriver.&lt;init&gt;(AndroidDriver.java:109)
+	at appiumComponents.DriverSetup.initializeDriver(DriverSetup.java:110)
+	... 36 more
+... Removed 31 stack frames</div></td></tr></table><p class="totop"><a href="#summary">back to summary</a></p>
+<h3 id="m24">mobileTests.Transaction.Expenses.POS_ExpensesTest#expensesCreationwithMandatoryDetails</h3><table class="result"><tr><th>Exception</th></tr><tr><td><div class="stacktrace">java.lang.RuntimeException: Driver recovery failed
+	at reusableComponents.BaseTest.recoverMobileDriver(BaseTest.java:321)
+	at reusableComponents.BaseTest.safeRestartApp(BaseTest.java:343)
+	at reusableComponents.BaseTest.setThreadContextForTest(BaseTest.java:169)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1511)
+Caused by: java.lang.RuntimeException: Driver setup failed
+	at appiumComponents.DriverSetup.initializeDriver(DriverSetup.java:131)
+	at reusableComponents.BaseTest.initMobileDriver(BaseTest.java:238)
+	at reusableComponents.BaseTest.recoverMobileDriver(BaseTest.java:313)
+	... 34 more
+Caused by: org.openqa.selenium.SessionNotCreatedException: Could not start a new session. Response code 500. Message: An unknown server-side error occurred while processing the command. Original error: Device OVFYJFJRROW4PFZ5 was not in the list of connected devices 
+Host info: host: &apos;DEBASISH-PANDA-&apos;, ip: &apos;192.168.1.177&apos;
+Build info: version: &apos;4.30.0&apos;, revision: &apos;509c7f17cc*&apos;
+System info: os.name: &apos;Windows 11&apos;, os.arch: &apos;amd64&apos;, os.version: &apos;10.0&apos;, java.version: &apos;17.0.9&apos;
+Driver info: io.appium.java_client.android.AndroidDriver
+Command: [null, newSession {capabilities=[Capabilities {appium:appActivity: com.effiasoft.justbilling.h..., appium:appPackage: cloud.effiasoft.justbillingstd, appium:automationName: UIAutomator2, appium:newCommandTimeout: 2000, appium:noReset: true, appium:udid: OVFYJFJRROW4PFZ5, appium:unlockKey: 7878, appium:unlockType: pin, platformName: ANDROID}]}]
+Capabilities {appium:appActivity: com.effiasoft.justbilling.h..., appium:appPackage: cloud.effiasoft.justbillingstd, appium:automationName: UIAutomator2, appium:newCommandTimeout: 2000, appium:noReset: true, appium:udid: OVFYJFJRROW4PFZ5, appium:unlockKey: 7878, appium:unlockType: pin, platformName: ANDROID}
+	at org.openqa.selenium.remote.ProtocolHandshake.createSession(ProtocolHandshake.java:114)
+	at org.openqa.selenium.remote.ProtocolHandshake.createSession(ProtocolHandshake.java:75)
+	at org.openqa.selenium.remote.ProtocolHandshake.createSession(ProtocolHandshake.java:61)
+	at io.appium.java_client.remote.AppiumCommandExecutor.createSession(AppiumCommandExecutor.java:178)
+	at io.appium.java_client.remote.AppiumCommandExecutor.execute(AppiumCommandExecutor.java:243)
+	at org.openqa.selenium.remote.RemoteWebDriver.execute(RemoteWebDriver.java:545)
+	at io.appium.java_client.AppiumDriver.startSession(AppiumDriver.java:313)
+	at org.openqa.selenium.remote.RemoteWebDriver.&lt;init&gt;(RemoteWebDriver.java:174)
+	at io.appium.java_client.AppiumDriver.&lt;init&gt;(AppiumDriver.java:101)
+	at io.appium.java_client.AppiumDriver.&lt;init&gt;(AppiumDriver.java:113)
+	at io.appium.java_client.android.AndroidDriver.&lt;init&gt;(AndroidDriver.java:109)
+	at appiumComponents.DriverSetup.initializeDriver(DriverSetup.java:110)
+	... 36 more
+... Removed 31 stack frames</div></td></tr></table><p class="totop"><a href="#summary">back to summary</a></p>
+<h3 id="m25">mobileTests.Transaction.Expenses.POS_ExpensesTest#expensesDeletionValidationTest</h3><table class="result"><tr><th>Exception</th></tr><tr><td><div class="stacktrace">java.lang.RuntimeException: Driver recovery failed
+	at reusableComponents.BaseTest.recoverMobileDriver(BaseTest.java:321)
+	at reusableComponents.BaseTest.safeRestartApp(BaseTest.java:343)
+	at reusableComponents.BaseTest.setThreadContextForTest(BaseTest.java:169)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1511)
+Caused by: java.lang.RuntimeException: Driver setup failed
+	at appiumComponents.DriverSetup.initializeDriver(DriverSetup.java:131)
+	at reusableComponents.BaseTest.initMobileDriver(BaseTest.java:238)
+	at reusableComponents.BaseTest.recoverMobileDriver(BaseTest.java:313)
+	... 34 more
+Caused by: org.openqa.selenium.SessionNotCreatedException: Could not start a new session. Response code 500. Message: An unknown server-side error occurred while processing the command. Original error: Device OVFYJFJRROW4PFZ5 was not in the list of connected devices 
+Host info: host: &apos;DEBASISH-PANDA-&apos;, ip: &apos;192.168.1.177&apos;
+Build info: version: &apos;4.30.0&apos;, revision: &apos;509c7f17cc*&apos;
+System info: os.name: &apos;Windows 11&apos;, os.arch: &apos;amd64&apos;, os.version: &apos;10.0&apos;, java.version: &apos;17.0.9&apos;
+Driver info: io.appium.java_client.android.AndroidDriver
+Command: [null, newSession {capabilities=[Capabilities {appium:appActivity: com.effiasoft.justbilling.h..., appium:appPackage: cloud.effiasoft.justbillingstd, appium:automationName: UIAutomator2, appium:newCommandTimeout: 2000, appium:noReset: true, appium:udid: OVFYJFJRROW4PFZ5, appium:unlockKey: 7878, appium:unlockType: pin, platformName: ANDROID}]}]
+Capabilities {appium:appActivity: com.effiasoft.justbilling.h..., appium:appPackage: cloud.effiasoft.justbillingstd, appium:automationName: UIAutomator2, appium:newCommandTimeout: 2000, appium:noReset: true, appium:udid: OVFYJFJRROW4PFZ5, appium:unlockKey: 7878, appium:unlockType: pin, platformName: ANDROID}
+	at org.openqa.selenium.remote.ProtocolHandshake.createSession(ProtocolHandshake.java:114)
+	at org.openqa.selenium.remote.ProtocolHandshake.createSession(ProtocolHandshake.java:75)
+	at org.openqa.selenium.remote.ProtocolHandshake.createSession(ProtocolHandshake.java:61)
+	at io.appium.java_client.remote.AppiumCommandExecutor.createSession(AppiumCommandExecutor.java:178)
+	at io.appium.java_client.remote.AppiumCommandExecutor.execute(AppiumCommandExecutor.java:243)
+	at org.openqa.selenium.remote.RemoteWebDriver.execute(RemoteWebDriver.java:545)
+	at io.appium.java_client.AppiumDriver.startSession(AppiumDriver.java:313)
+	at org.openqa.selenium.remote.RemoteWebDriver.&lt;init&gt;(RemoteWebDriver.java:174)
+	at io.appium.java_client.AppiumDriver.&lt;init&gt;(AppiumDriver.java:101)
+	at io.appium.java_client.AppiumDriver.&lt;init&gt;(AppiumDriver.java:113)
+	at io.appium.java_client.android.AndroidDriver.&lt;init&gt;(AndroidDriver.java:109)
+	at appiumComponents.DriverSetup.initializeDriver(DriverSetup.java:110)
+	... 36 more
+... Removed 31 stack frames</div></td></tr></table><p class="totop"><a href="#summary">back to summary</a></p>
+<h3 id="m26">mobileTests.Transaction.Expenses.POS_ExpensesTest#expensesFilterValidationTest</h3><table class="result"><tr><th>Exception</th></tr><tr><td><div class="stacktrace">java.lang.RuntimeException: Driver recovery failed
+	at reusableComponents.BaseTest.recoverMobileDriver(BaseTest.java:321)
+	at reusableComponents.BaseTest.safeRestartApp(BaseTest.java:343)
+	at reusableComponents.BaseTest.setThreadContextForTest(BaseTest.java:169)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1511)
+Caused by: java.lang.RuntimeException: Driver setup failed
+	at appiumComponents.DriverSetup.initializeDriver(DriverSetup.java:131)
+	at reusableComponents.BaseTest.initMobileDriver(BaseTest.java:238)
+	at reusableComponents.BaseTest.recoverMobileDriver(BaseTest.java:313)
+	... 34 more
+Caused by: org.openqa.selenium.SessionNotCreatedException: Could not start a new session. Response code 500. Message: An unknown server-side error occurred while processing the command. Original error: Device OVFYJFJRROW4PFZ5 was not in the list of connected devices 
+Host info: host: &apos;DEBASISH-PANDA-&apos;, ip: &apos;192.168.1.177&apos;
+Build info: version: &apos;4.30.0&apos;, revision: &apos;509c7f17cc*&apos;
+System info: os.name: &apos;Windows 11&apos;, os.arch: &apos;amd64&apos;, os.version: &apos;10.0&apos;, java.version: &apos;17.0.9&apos;
+Driver info: io.appium.java_client.android.AndroidDriver
+Command: [null, newSession {capabilities=[Capabilities {appium:appActivity: com.effiasoft.justbilling.h..., appium:appPackage: cloud.effiasoft.justbillingstd, appium:automationName: UIAutomator2, appium:newCommandTimeout: 2000, appium:noReset: true, appium:udid: OVFYJFJRROW4PFZ5, appium:unlockKey: 7878, appium:unlockType: pin, platformName: ANDROID}]}]
+Capabilities {appium:appActivity: com.effiasoft.justbilling.h..., appium:appPackage: cloud.effiasoft.justbillingstd, appium:automationName: UIAutomator2, appium:newCommandTimeout: 2000, appium:noReset: true, appium:udid: OVFYJFJRROW4PFZ5, appium:unlockKey: 7878, appium:unlockType: pin, platformName: ANDROID}
+	at org.openqa.selenium.remote.ProtocolHandshake.createSession(ProtocolHandshake.java:114)
+	at org.openqa.selenium.remote.ProtocolHandshake.createSession(ProtocolHandshake.java:75)
+	at org.openqa.selenium.remote.ProtocolHandshake.createSession(ProtocolHandshake.java:61)
+	at io.appium.java_client.remote.AppiumCommandExecutor.createSession(AppiumCommandExecutor.java:178)
+	at io.appium.java_client.remote.AppiumCommandExecutor.execute(AppiumCommandExecutor.java:243)
+	at org.openqa.selenium.remote.RemoteWebDriver.execute(RemoteWebDriver.java:545)
+	at io.appium.java_client.AppiumDriver.startSession(AppiumDriver.java:313)
+	at org.openqa.selenium.remote.RemoteWebDriver.&lt;init&gt;(RemoteWebDriver.java:174)
+	at io.appium.java_client.AppiumDriver.&lt;init&gt;(AppiumDriver.java:101)
+	at io.appium.java_client.AppiumDriver.&lt;init&gt;(AppiumDriver.java:113)
+	at io.appium.java_client.android.AndroidDriver.&lt;init&gt;(AndroidDriver.java:109)
+	at appiumComponents.DriverSetup.initializeDriver(DriverSetup.java:110)
+	... 36 more
+... Removed 31 stack frames</div></td></tr></table><p class="totop"><a href="#summary">back to summary</a></p>
+<h3 id="m27">mobileTests.Transaction.Expenses.POS_ExpensesTest#expensesSearchBarValidationTest</h3><table class="result"><tr><th>Exception</th></tr><tr><td><div class="stacktrace">java.lang.RuntimeException: Driver recovery failed
+	at reusableComponents.BaseTest.recoverMobileDriver(BaseTest.java:321)
+	at reusableComponents.BaseTest.safeRestartApp(BaseTest.java:343)
+	at reusableComponents.BaseTest.setThreadContextForTest(BaseTest.java:169)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1511)
+Caused by: java.lang.RuntimeException: Driver setup failed
+	at appiumComponents.DriverSetup.initializeDriver(DriverSetup.java:131)
+	at reusableComponents.BaseTest.initMobileDriver(BaseTest.java:238)
+	at reusableComponents.BaseTest.recoverMobileDriver(BaseTest.java:313)
+	... 34 more
+Caused by: org.openqa.selenium.SessionNotCreatedException: Could not start a new session. Response code 500. Message: An unknown server-side error occurred while processing the command. Original error: Device OVFYJFJRROW4PFZ5 was not in the list of connected devices 
+Host info: host: &apos;DEBASISH-PANDA-&apos;, ip: &apos;192.168.1.177&apos;
+Build info: version: &apos;4.30.0&apos;, revision: &apos;509c7f17cc*&apos;
+System info: os.name: &apos;Windows 11&apos;, os.arch: &apos;amd64&apos;, os.version: &apos;10.0&apos;, java.version: &apos;17.0.9&apos;
+Driver info: io.appium.java_client.android.AndroidDriver
+Command: [null, newSession {capabilities=[Capabilities {appium:appActivity: com.effiasoft.justbilling.h..., appium:appPackage: cloud.effiasoft.justbillingstd, appium:automationName: UIAutomator2, appium:newCommandTimeout: 2000, appium:noReset: true, appium:udid: OVFYJFJRROW4PFZ5, appium:unlockKey: 7878, appium:unlockType: pin, platformName: ANDROID}]}]
+Capabilities {appium:appActivity: com.effiasoft.justbilling.h..., appium:appPackage: cloud.effiasoft.justbillingstd, appium:automationName: UIAutomator2, appium:newCommandTimeout: 2000, appium:noReset: true, appium:udid: OVFYJFJRROW4PFZ5, appium:unlockKey: 7878, appium:unlockType: pin, platformName: ANDROID}
+	at org.openqa.selenium.remote.ProtocolHandshake.createSession(ProtocolHandshake.java:114)
+	at org.openqa.selenium.remote.ProtocolHandshake.createSession(ProtocolHandshake.java:75)
+	at org.openqa.selenium.remote.ProtocolHandshake.createSession(ProtocolHandshake.java:61)
+	at io.appium.java_client.remote.AppiumCommandExecutor.createSession(AppiumCommandExecutor.java:178)
+	at io.appium.java_client.remote.AppiumCommandExecutor.execute(AppiumCommandExecutor.java:243)
+	at org.openqa.selenium.remote.RemoteWebDriver.execute(RemoteWebDriver.java:545)
+	at io.appium.java_client.AppiumDriver.startSession(AppiumDriver.java:313)
+	at org.openqa.selenium.remote.RemoteWebDriver.&lt;init&gt;(RemoteWebDriver.java:174)
+	at io.appium.java_client.AppiumDriver.&lt;init&gt;(AppiumDriver.java:101)
+	at io.appium.java_client.AppiumDriver.&lt;init&gt;(AppiumDriver.java:113)
+	at io.appium.java_client.android.AndroidDriver.&lt;init&gt;(AndroidDriver.java:109)
+	at appiumComponents.DriverSetup.initializeDriver(DriverSetup.java:110)
+	... 36 more
+... Removed 31 stack frames</div></td></tr></table><p class="totop"><a href="#summary">back to summary</a></p>
+</body>
+</html>

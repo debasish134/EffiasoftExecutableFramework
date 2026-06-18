@@ -1,0 +1,71 @@
+package webTests.Master.Supplier;
+
+import java.io.File;
+
+import org.testng.ITestResult;
+import org.testng.annotations.AfterMethod;
+import org.testng.annotations.BeforeMethod;
+import org.testng.annotations.Test;
+
+import JBBackOffice.Masters.BackOffice_Dashboard;
+import JBBackOffice.Masters.BackOffice_Login;
+import JBBackOffice.Masters.BackOffice_Products;
+import reusableComponents.BaseTest;
+import reusableComponents.DriverManager;
+import reusableComponents.ExcelFileUtility;
+import reusableComponents.IpathConstant;
+import reusableComponents.PropertyFileUtility;
+import reusableComponents.WebDriverUtility;
+import webPages.Master.ProductBrand.BO_BrandCreationPage;
+import webPages.Master.ProductBrand.BO_BrandListPage;
+import webPages.Master.Supplier.BO_SupplierListPage;
+
+
+//Created By Priyanka Z 11-03-2026
+public class BackOffice_SupplierTest extends BaseTest {
+	
+	BackOffice_Login refLoginBackOffice;
+	BackOffice_Dashboard refDashboardBackOffice;
+	BackOffice_Products refProductsBackOffice;
+	WebDriverUtility webDriverUtility;
+	ExcelFileUtility eutil;
+	BO_SupplierListPage bO_SupplierListPage;
+	
+	
+
+	@BeforeMethod(alwaysRun = true)
+	public void fn_Do_Login_And_Open_Brand_page() {
+		bO_SupplierListPage=new BO_SupplierListPage();
+		webDriverUtility = new WebDriverUtility();
+		refLoginBackOffice = new BackOffice_Login();
+		refDashboardBackOffice = new BackOffice_Dashboard();
+		
+		String supplierScreen = PropertyFileUtility.readDataFromJson(
+				IpathConstant.excelFIleFolder + File.separator + "backofficeScreen.json", "supplierScreen");
+		refDashboardBackOffice.fn_Login_And_Open_Page(supplierScreen);
+		eutil = new ExcelFileUtility();
+
+	}
+	
+	
+	//Created By Priyanka Z 11-03-2026
+		@Test(priority=0)
+		public void verifyElementsOnSupplierListPageTest()
+		{
+			
+			bO_SupplierListPage.Check_Element_Display();
+			DriverManager.getWebDriver().switchTo().parentFrame();
+
+		}
+	
+	
+	
+		
+		
+	
+	@AfterMethod(alwaysRun = true)
+	public void fn_Logout_Application(ITestResult result) {
+		refDashboardBackOffice.fn_Verify_Logout_Process();
+	}
+
+}

@@ -1,0 +1,148 @@
+package webTests.Master.ProductBrand;
+
+import org.testng.ITestResult;
+import org.testng.annotations.AfterMethod;
+import org.testng.annotations.BeforeMethod;
+import org.testng.annotations.Test;
+
+import JBBackOffice.Masters.BackOffice_Dashboard;
+import JBBackOffice.Masters.BackOffice_Login;
+import JBBackOffice.Masters.BackOffice_Products;
+import commonClass.GenericMethods;
+import reusableComponents.BaseTest;
+import reusableComponents.DriverManager;
+import reusableComponents.ExcelFileUtility;
+import reusableComponents.IpathConstant;
+import reusableComponents.WebDriverUtility;
+import webPages.Master.ProductBrand.BO_BrandCreationPage;
+import webPages.Master.ProductBrand.BO_BrandListPage;
+
+public class POS_ProductBrandTest extends BaseTest {
+	
+	BackOffice_Login refLoginBackOffice;
+	BackOffice_Dashboard refDashboardBackOffice;
+	BackOffice_Products refProductsBackOffice;
+	WebDriverUtility webDriverUtility;
+	BO_BrandListPage bO_BrandListPage;
+	BO_BrandCreationPage bO_BrandCreationPage;
+	ExcelFileUtility eutil;
+	
+	
+	
+	@BeforeMethod(alwaysRun = true)
+	public void fn_Do_Login_And_Open_Brand_page() {
+		bO_BrandListPage=new BO_BrandListPage();
+		webDriverUtility = new WebDriverUtility();
+		refLoginBackOffice = new BackOffice_Login();
+		refDashboardBackOffice = new BackOffice_Dashboard();		
+		refDashboardBackOffice.fn_Login_And_Open_Page("Product Brands");
+		bO_BrandCreationPage =new BO_BrandCreationPage();
+		eutil = new ExcelFileUtility();
+
+	}
+	
+	
+	
+	//Created By Priyanka Z 10-03-2026
+	@Test(priority=0)
+	public void VerifyElementsOnBrandListPageTest()
+	{
+		
+		bO_BrandListPage.Check_Element_Display();
+		DriverManager.getWebDriver().switchTo().parentFrame();
+
+	}
+	
+	
+	//Created By Priyanka Z 10-03-2026
+	@Test(priority=1)
+	public void VerifyBrandCreationWithAllDetailsAndSearchValidationTest()
+	{
+		webDriverUtility.frameByIndex(3);
+		bO_BrandListPage.clickOnBrandAddIcon();
+		String BrandName = eutil.fetchExcelData(IpathConstant.excelFIlepath, "brand", 1, 1) + webDriverUtility.random();
+		String Manufacturer = eutil.fetchExcelData(IpathConstant.excelFIlepath, "productBrands", 1, 1);
+		String DiscountName = eutil.fetchExcelData(IpathConstant.excelFIlepath, "productBrands", 1, 2);
+		String Description = eutil.fetchExcelData(IpathConstant.excelFIlepath, "productBrands", 1, 3);
+		bO_BrandCreationPage.BrandCreation_withAllData(BrandName,Manufacturer,DiscountName,Description);
+		bO_BrandListPage.clearSerachBar();
+		bO_BrandListPage.enterDataIntoSearchBar(BrandName);
+		bO_BrandListPage.clickOnSearchIcon();
+		bO_BrandListPage.validatedCreatedBrand(BrandName);
+
+
+		
+	}
+	
+	
+	//Created By Priyanka Z 10-03-2026
+	@Test(priority=2)
+	 public void CreateBrandWithMandatoryDetailsAndSearchValidationTest ()
+	 {
+		 webDriverUtility.frameByIndex(3);
+			bO_BrandListPage.clickOnBrandAddIcon();
+			String BrandName = eutil.fetchExcelData(IpathConstant.excelFIlepath, "brand", 1, 1) + webDriverUtility.random();
+
+			bO_BrandCreationPage.BrandCreation_withMandatoryData(BrandName);
+			bO_BrandListPage.clearSerachBar();
+			bO_BrandListPage.enterDataIntoSearchBar(BrandName);
+			bO_BrandListPage.clickOnSearchIcon();
+			bO_BrandListPage.validatedCreatedBrand(BrandName);
+
+	 }
+	
+	
+	//Created By Priyanka Z 10-03-2026
+	@Test(priority=3)
+	public void brandMandatoryFieldValidationTest()
+	{
+		 webDriverUtility.frameByIndex(3);
+		bO_BrandListPage.clickOnBrandAddIcon();
+		bO_BrandCreationPage.clickProductBrandSaveIcon();
+		bO_BrandCreationPage.BrandNameMandatoryFieldValidation();
+		bO_BrandCreationPage.clickProductBrandCloseIcon();
+		DriverManager.getWebDriver().switchTo().parentFrame();
+
+		
+	}
+	
+	
+	//Created By Priyanka Z 10-03-2026
+	@Test(priority=4)
+	public void EditBrandWithAllDetailsAndSearchValidationTest()
+	{
+		webDriverUtility.frameByIndex(3);
+		bO_BrandListPage.clickOnBrandAddIcon();
+		String BrandName = eutil.fetchExcelData(IpathConstant.excelFIlepath, "brand", 1, 1) + webDriverUtility.random();
+		String Manufacturer = eutil.fetchExcelData(IpathConstant.excelFIlepath, "productBrands", 1, 1);
+		String DiscountName = eutil.fetchExcelData(IpathConstant.excelFIlepath, "productBrands", 1, 2);
+		String Description = eutil.fetchExcelData(IpathConstant.excelFIlepath, "productBrands", 1, 3);
+		bO_BrandCreationPage.BrandCreation_withAllData(BrandName,Manufacturer,DiscountName,Description);
+		bO_BrandListPage.clearSerachBar();
+		bO_BrandListPage.enterDataIntoSearchBar(BrandName);
+		bO_BrandListPage.clickOnSearchIcon();
+		bO_BrandListPage.validatedCreatedBrand(BrandName);	
+		bO_BrandListPage.clickOnEditIcon();
+		String BrandName1 = GenericMethods.generateBrandName();
+		String Manufacturer1 = eutil.fetchExcelData(IpathConstant.excelFIlepath, "productBrands", 7, 1);
+		String DiscountName1 = eutil.fetchExcelData(IpathConstant.excelFIlepath, "productBrands", 7, 2);
+		String Description1 = eutil.fetchExcelData(IpathConstant.excelFIlepath, "productBrands", 7, 3);
+		bO_BrandCreationPage.EditBrand_withAllData(BrandName1, Manufacturer1, DiscountName1, Description1);
+		bO_BrandListPage.clearSerachBar();
+		bO_BrandListPage.enterDataIntoSearchBar(BrandName1);
+		bO_BrandListPage.clickOnSearchIcon();
+		bO_BrandListPage.validatedCreatedBrand(BrandName1);	
+
+		
+		
+	}
+	
+	
+	
+	
+	@AfterMethod(alwaysRun = true)
+	public void fn_Logout_Application(ITestResult result) {
+		refDashboardBackOffice.fn_Verify_Logout_Process();
+	}
+
+}

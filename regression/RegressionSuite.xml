@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+<suite name="Suite">
+	<listeners>
+		<listener class-name="reusableComponents.ListnerImplementation"></listener>
+	</listeners>
+  <test thread-count="5" name="Test">
+	 <parameter name="platform" value="mobile"></parameter>
+	<parameter name="udid" value="R9ZY20KHDYP"/>
+	<parameter name="platformType" value="android"/>
+    <classes>
+		
+		<!--purchase invoice script-->
+      
+      <class name="mobileTests.Transaction.VerifyDuePurchaseInvoiceRecallAndStockValidationTest"/>
+      <class name="mobileTests.Transaction.VerifyHoldPurchaseInvoiceEditAndStockValidationTest"/>
+      <class name="mobileTests.Transaction.VerifyPurchaseInvoiceCreationAndStockValidationForSerialProductTest"/>
+      <class name="mobileTests.Transaction.VerifyPurchaseInvoiceCreationTest"/>
+      <class name="mobileTests.Transaction.VerifyPurcaseInvoiceCreationAndStockValidationForBatchProductTest"/>
+      <class name="mobileTests.Transaction.VerifyPurchaseInvoiceEditAndStockvalidationTest"/>
+
+        
+        
+         <!--Sales order script-->
+      <class name="mobileTests.Transaction.Orders.VerifyProductWithRuntimeCustomerOrderToInvoiceTest"/>    
+      <class name="mobileTests.Transaction.Orders.VerifyDineInOrderRecallAndCheckoutWithStockTest"/>
+      <class name="mobileTests.Transaction.Orders.VerifyBatchProductOrderToInvoiceTest"/>
+      <class name="mobileTests.Transaction.Orders.VerifyDineInOrderWithKOTAndStockTest"/>
+      <class name="mobileTests.Transaction.Orders.VerifyDineInOrderTableAvailabilityAndStockTest"/>
+      <class name="mobileTests.Transaction.Orders.VerifySerialProductOrderToInvoiceTest"/>
+      <class name="mobileTests.Transaction.Orders.VerifyOrderToInvoiceCreationTest"/>
+        
+              
+      <!--Sales invoice script-->
+      <class name="mobileTests.Transaction.Invoices.VerifySerialProductInvoiceStockValidationTest"/>
+      <class name="mobileTests.Transaction.Invoices.VerifyProductCustomerHoldInvoiceKOTRecallAndUpdateTest"/>     
+      <class name="mobileTests.Transaction.Invoices.VerifySalesInvoiceCreationTest"/>
+      <class name="mobileTests.Transaction.Invoices.VerifyBatchProductInvoiceStockValidationTest"/>
+      <class name="mobileTests.Transaction.Invoices.VerifyRuntimeProductAndCustomerSalesInvoiceStockValidationTest"/>     
+      <class name="mobileTests.Transaction.Invoices.VerifyDepartmentProductMappingInvoiceKOTDepartmentDisplayTest"/>
+      <class name="mobileTests.Transaction.Invoices.VerifyModifierProductSalesInvoiceStockValidationTest"/>
+      <class name="mobileTests.Transaction.Invoices.VerifyProductStockIncreaseInInvoiceStockValidationTest"/>
+      
+         
+      <!--Sales Estimation script-->
+      <class name="mobileTests.Transaction.Estimations.VerifyEstimationToInvoiceStockTest"/>
+      <class name="mobileTests.Transaction.Estimations.VerifyBatchProductEstimationToInvoiceTest"/>
+      <class name="mobileTests.Transaction.Estimations.VerifyEstimationToInvoiceCreationTest"/>
+      <class name="mobileTests.Transaction.Estimations.VerifyEstimationToOrderToInvoiceStockTest"/>
+      <class name="mobileTests.Transaction.Estimations.VerifyNonNegativeStockEstimationToInvoiceTest"/>
+      <class name="mobileTests.Transaction.Estimations.VerifySerialProductEstimationToInvoiceTest"/>
+      
+     
+      <!--Sales return script-->
+      <class name="mobileTests.Transaction.Returns.VerifySalesReturnWalletStockTest"/>
+      <class name="mobileTests.Transaction.Returns.VerifySalesReturnsCreationTest"/>
+      <class name="mobileTests.Transaction.Returns.VerifySalesReturnCashStockTest"/>
+      <class name="mobileTests.Transaction.Returns.VerifyExchangeInvoiceStockTest"/>
+           
+      <!--Loyalty script-->
+      <class name="mobileTests.Master.Loyalty.VerifyLoyaltyRuleCustomerInvoiceAndAmountTest"/>
+      
+    </classes>
+  </test> <!-- Test -->
+</suite> <!-- Suite -->

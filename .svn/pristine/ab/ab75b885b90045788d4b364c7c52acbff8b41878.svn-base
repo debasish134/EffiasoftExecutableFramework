@@ -1,0 +1,215 @@
+package mobileTests.Master.TaxRates;
+
+import org.testng.annotations.AfterMethod;
+import org.testng.annotations.BeforeMethod;
+import org.testng.annotations.Test;
+
+import io.appium.java_client.android.AndroidDriver;
+import io.appium.java_client.appmanagement.ApplicationState;
+import mobilePages.Dashboard.DashboardPage;
+import mobilePages.Master.TaxRates.TaxRatesCreationPage;
+import mobilePages.Master.TaxRates.TaxRatesListPage;
+import mobilePages.Registration.SignInPage;
+import mobileTests.Transaction.Invoices.POS_SalesInvoiceTest;
+import reusableComponents.BaseTest;
+import reusableComponents.DriverManager;
+import reusableComponents.ExcelFileUtility;
+import reusableComponents.IpathConstant;
+import reusableComponents.PropertyFileUtility;
+import reusableComponents.WebDriverUtility;
+
+public class POS_TaxRatesTest extends BaseTest {
+
+	String CLASS_NAME = Thread.currentThread().getStackTrace()[1].getClassName();
+
+	SignInPage sp;
+	DashboardPage dbp;
+	WebDriverUtility wutil;
+	ExcelFileUtility eutil;
+	PropertyFileUtility putil;
+	TaxRatesListPage taxRatesListPage;
+	TaxRatesCreationPage taxRatesCreationPage;
+
+	@BeforeMethod
+	public void before() {
+		// AndroidDriver androidDriver = (AndroidDriver)
+		// DriverManager.getMobileDriver();
+
+		putil = new PropertyFileUtility();
+		// androidDriver.activateApp(putil.getPropertyFileData("androidApppackage",
+		// IpathConstant.propertyFIlepath));
+
+		if (DashboardPage.isAppRunning(putil.getPropertyFileData("udid", IpathConstant.propertyFIlepath),
+				putil.getPropertyFileData("androidApppackage", IpathConstant.propertyFIlepath))) {
+			BaseTest.getLogger(POS_SalesInvoiceTest.class)
+					.info(CLASS_NAME + "App is already running. Relaunching fresh...");
+			DashboardPage.relaunchApp(putil.getPropertyFileData("udid", IpathConstant.propertyFIlepath),
+					putil.getPropertyFileData("androidApppackage", IpathConstant.propertyFIlepath),
+					putil.getPropertyFileData("androidAppActivity", IpathConstant.propertyFIlepath));
+		} else {
+			BaseTest.getLogger(POS_SalesInvoiceTest.class).info(CLASS_NAME + "App is not running. Launching app...");
+			DashboardPage.startAppUsingAdb(putil.getPropertyFileData("udid", IpathConstant.propertyFIlepath),
+					putil.getPropertyFileData("androidApppackage", IpathConstant.propertyFIlepath),
+					putil.getPropertyFileData("androidAppActivity", IpathConstant.propertyFIlepath));
+		}
+		wutil = new WebDriverUtility();
+		eutil = new ExcelFileUtility();
+		sp = new SignInPage();
+		dbp = new DashboardPage();
+		taxRatesListPage = new TaxRatesListPage();
+		taxRatesCreationPage = new TaxRatesCreationPage();
+
+	}
+
+	// Created By Debasish on 26/02/2026
+	@Test
+	public void verifyTaxRatesCreationWithMandatoryDetailsTest() {
+		// click to signin button
+		sp.clickOnSignInBtn();
+
+		// click on menu button
+		dbp.clickOnMenu();
+
+		// click on tax rates feature
+		dbp.clickTaxRatesFeature();
+
+		// click on add icon
+		taxRatesListPage.clickOnTaxRatesAddIcon();
+
+		// create tax rates with all details
+		String taxName = taxRatesCreationPage.generateRandomTaxName();
+		// String taxType = eutil.fetchExcelData(IpathConstant.excelFIlepath,
+		// "TaxRates", 1, 10);
+		String inputLedger = eutil.fetchExcelData(IpathConstant.excelFIlepath, "TaxRates", 1, 1);
+		String taxRates = eutil.fetchExcelData(IpathConstant.excelFIlepath, "TaxRates", 1, 2);
+
+		// create tax rates with mandatory details
+		taxRatesCreationPage.createTaxRatesWithMandatoryInformation(taxName, inputLedger, taxRates);
+
+		// click on search icon
+		taxRatesListPage.clickOnSearchIcon();
+
+		// enter tax name into search bar
+		taxRatesListPage.enterDataIntoSearchBar(taxName);
+
+		// validate
+		taxRatesListPage.taxRatesValidationAfterDelete(taxName, BaseTest.platformType, true);
+
+		// click on back icon
+		taxRatesListPage.clickOnTaxRatesBackIcon();
+
+		// click on menu
+		dbp.clickOnMenu();
+
+		// signoutJB
+		dbp.signoutJbApp();
+
+	}
+
+	// Created By Debasish on 26/02/2026
+	@Test
+	public void verifyTaxRatesCreationWithAllDetailsTest() {
+		// click to signin button
+		sp.clickOnSignInBtn();
+
+		// click on menu button
+		dbp.clickOnMenu();
+
+		// click on tax rates feature
+		dbp.clickTaxRatesFeature();
+
+		// click on add icon
+		taxRatesListPage.clickOnTaxRatesAddIcon();
+
+		// create tax rates with all details
+		String taxName = taxRatesCreationPage.generateRandomTaxName();
+		String taxType = eutil.fetchExcelData(IpathConstant.excelFIlepath, "TaxRates", 1, 0);
+		String inputLedger = eutil.fetchExcelData(IpathConstant.excelFIlepath, "TaxRates", 1, 1);
+		String taxRates = eutil.fetchExcelData(IpathConstant.excelFIlepath, "TaxRates", 1, 2);
+
+		// create tax rates with mandatory details
+		taxRatesCreationPage.createTaxRatesWithAllInformation(taxName, taxType, inputLedger, taxRates);
+
+		// click on search icon
+		taxRatesListPage.clickOnSearchIcon();
+
+		// enter tax name into search bar
+		taxRatesListPage.enterDataIntoSearchBar(taxName);
+
+		// validate
+		taxRatesListPage.taxRatesValidationAfterDelete(taxName, BaseTest.platformType, true);
+
+		// click on back icon
+		taxRatesListPage.clickOnTaxRatesBackIcon();
+
+		// click on menu
+		dbp.clickOnMenu();
+
+		// signoutJB
+		dbp.signoutJbApp();
+
+	}
+
+	// Created By Debasish on 26/02/2026
+	@Test
+	public void verifyTaxRatesCreationWithAllDetailsAndWithReturnableRateTest() {
+		// click to signin button
+		sp.clickOnSignInBtn();
+
+		// click on menu button
+		dbp.clickOnMenu();
+
+		// click on tax rates feature
+		dbp.clickTaxRatesFeature();
+
+		// click on add icon
+		taxRatesListPage.clickOnTaxRatesAddIcon();
+
+		// create tax rates with all details
+		String taxName = taxRatesCreationPage.generateRandomTaxName();
+		String taxType = eutil.fetchExcelData(IpathConstant.excelFIlepath, "TaxRates", 1, 0);
+		String inputLedger = eutil.fetchExcelData(IpathConstant.excelFIlepath, "TaxRates", 1, 1);
+		String taxRates = eutil.fetchExcelData(IpathConstant.excelFIlepath, "TaxRates", 2, 2);
+		String returnableTaxRate = eutil.fetchExcelData(IpathConstant.excelFIlepath, "TaxRates", 1, 2);
+
+		
+		// create tax rates with mandatory details
+		taxRatesCreationPage.createTaxRatesWithAllInformationAndReturnable(taxName, taxType, inputLedger, taxRates,returnableTaxRate);
+
+		// click on search icon
+		taxRatesListPage.clickOnSearchIcon();
+
+		// enter tax name into search bar
+		taxRatesListPage.enterDataIntoSearchBar(taxName);
+
+		// validate
+		taxRatesListPage.taxRatesValidationAfterDelete(taxName, BaseTest.platformType, true);
+
+		// click on back icon
+		taxRatesListPage.clickOnTaxRatesBackIcon();
+
+		// click on menu
+		dbp.clickOnMenu();
+
+		// signoutJB
+		dbp.signoutJbApp();
+
+	}
+
+	@AfterMethod(alwaysRun = true)
+	public void after() {
+		// srutil.stopRecording("BalanceDueAmount");
+		// AndroidDriver androidDriver = (AndroidDriver)
+		// DriverManager.getMobileDriver();
+
+		// androidDriver.terminateApp(putil.getPropertyFileData("androidApppackage",
+		// IpathConstant.propertyFIlepath));
+		DashboardPage.forceStopApp(putil.getPropertyFileData("udid", IpathConstant.propertyFIlepath),
+				putil.getPropertyFileData("androidApppackage", IpathConstant.propertyFIlepath));
+		ApplicationState state = ((AndroidDriver) DriverManager.getMobileDriver())
+				.queryAppState(putil.getPropertyFileData("androidApppackage", IpathConstant.propertyFIlepath));
+		BaseTest.getLogger(POS_SalesInvoiceTest.class).info("App state after force-stop: " + state);
+
+	}
+
+}

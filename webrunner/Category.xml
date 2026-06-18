@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+<suite name="Suite">
+<listeners>
+		<listener class-name="reusableComponents.ListnerImplementation"/>
+	</listeners>
+  <test thread-count="5" name="Test">
+     <parameter name="platform" value="web"></parameter>
+  
+    <classes>
+      <class name="JBBackOffice_Retail.BackOffice_Retail_Categories_UnitTest">
+      
+      <methods>
+      <include name="fn_Verifly_New_Category_Mandatory_Field_Validation_001"></include>
+      </methods>
+      </class>
+    </classes>
+  </test> <!-- Test -->
+</suite> <!-- Suite -->

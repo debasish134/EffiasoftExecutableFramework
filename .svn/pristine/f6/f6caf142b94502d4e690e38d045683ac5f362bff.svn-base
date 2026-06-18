@@ -1,0 +1,236 @@
+package mobilePages.Master.Agents;
+
+import org.openqa.selenium.WebElement;
+import org.openqa.selenium.support.PageFactory;
+
+import com.github.javafaker.Faker;
+
+import io.appium.java_client.pagefactory.AndroidFindBy;
+import io.appium.java_client.pagefactory.AppiumFieldDecorator;
+import io.appium.java_client.pagefactory.iOSXCUITFindBy;
+import reusableComponents.BaseTest;
+import reusableComponents.DriverManager;
+import reusableComponents.IpathConstant;
+import reusableComponents.PropertyFileUtility;
+import reusableComponents.WebDriverUtility;
+
+public class AgentsListPage extends WebDriverUtility {
+	String CLASS_NAME = Thread.currentThread().getStackTrace()[1].getClassName();
+
+
+    @AndroidFindBy(uiAutomator = "new UiSelector().description(\"Navigate up\")")
+    @iOSXCUITFindBy(xpath="//XCUIElementTypeButton[@name=\"iconsBackDark\"]")
+    private WebElement backIcon;
+
+    @AndroidFindBy(uiAutomator = "new UiSelector().resourceId(\"cloud.effiasoft.justbillingstd:id/action_search\")")
+    private WebElement searchIcon;
+
+    @AndroidFindBy(uiAutomator = "new UiSelector().resourceId(\"cloud.effiasoft.justbillingstd:id/action_add\")")
+    @iOSXCUITFindBy(xpath="//XCUIElementTypeButton[@name=\"iconsAddWhite\"]")
+    private WebElement addIcon;
+
+    @AndroidFindBy(uiAutomator = "new UiSelector().resourceId(\"cloud.effiasoft.justbillingstd:id/action_sort\")")
+    private WebElement sortIcon;
+
+    @AndroidFindBy(uiAutomator = "new UiSelector().resourceId(\"cloud.effiasoft.justbillingstd:id/etSearchView\")")
+    private WebElement searchBar;
+
+    @AndroidFindBy(xpath = "(//androidx.recyclerview.widget.RecyclerView[@resource-id=\"cloud.effiasoft.justbillingstd:id/rcv_agents\"]/android.widget.LinearLayout/android.widget.LinearLayout/android.widget.LinearLayout)[1]")
+    private WebElement firstAgent;
+
+    @AndroidFindBy(xpath = "//android.widget.EditText[@resource-id='cloud.effiasoft.justbillingstd:id/edt_first_name']")
+    @iOSXCUITFindBy(xpath="//XCUIElementTypeScrollView/XCUIElementTypeOther[1]/XCUIElementTypeOther[1]/XCUIElementTypeTextField[1]")
+    private WebElement addName;
+    
+    @AndroidFindBy(xpath = "//android.widget.EditText[@resource-id=\"cloud.effiasoft.justbillingstd:id/edtMobileNumber\"]")
+    
+    @iOSXCUITFindBy(xpath="//XCUIElementTypeScrollView/XCUIElementTypeOther[1]/XCUIElementTypeOther[2]/XCUIElementTypeTextField[1]")
+    private WebElement addNumber;
+    
+    @AndroidFindBy(xpath = "//android.widget.EditText[@resource-id=\"cloud.effiasoft.justbillingstd:id/edt_email\"]")
+    @iOSXCUITFindBy(xpath="//XCUIElementTypeScrollView/XCUIElementTypeOther[1]/XCUIElementTypeOther[2]/XCUIElementTypeTextField[2]")
+    private WebElement addEmail;
+    
+    
+    @AndroidFindBy(xpath = "//android.widget.TextView[@resource-id=\"cloud.effiasoft.justbillingstd:id/headerTxtView\" and @text=\"Email\"]")
+    private WebElement emailText;
+    @AndroidFindBy(id="cloud.effiasoft.justbillingstd:id/action_save")
+    @iOSXCUITFindBy(xpath="//XCUIElementTypeButton[@name=\"SAVE\"]")
+    private WebElement saveButton;
+
+    public AgentsListPage() {
+        PageFactory.initElements(new AppiumFieldDecorator(DriverManager.getMobileDriver()), this);
+    }
+
+    String TIMEOUT = new PropertyFileUtility().getPropertyFileData("timeout", IpathConstant.propertyFIlepath);
+
+    public void clickOnBackIcon() {
+        try {
+            clickCustom(backIcon, "Back Icon", TIMEOUT, DriverManager.getMobileDriver());
+            BaseTest.getLogger(AgentsListPage.class).info(CLASS_NAME + "-" + "Back icon clicked successfully");
+        } catch (Exception e) {
+        	try {
+				DriverManager.getMobileDriver().navigate().back();
+				BaseTest.getLogger(AgentsListPage.class).info(CLASS_NAME + "-" + "back icon clicked successfully using navigate back");
+
+			}catch (Exception ex) {
+				BaseTest.getErrorLogger().error(CLASS_NAME + "-" + "back icon not clicked", ex.getMessage());
+				throw ex;
+			}
+        }
+    }
+
+    public void clickOnSearchIcon() {
+        try {
+            clickCustom(searchIcon, "Search Icon", TIMEOUT, DriverManager.getMobileDriver());
+            BaseTest.getLogger(AgentsListPage.class).info(CLASS_NAME + "-" + "Search icon clicked successfully");
+        } catch (Exception e) {
+            BaseTest.getErrorLogger().error(CLASS_NAME + "-" + "failed to click Search icon", e);
+            throw e;
+        }
+    }
+
+    public void clickOnAddIcon() {
+        try {
+            clickCustom(addIcon, "Add Icon", TIMEOUT, DriverManager.getMobileDriver());
+            BaseTest.getLogger(AgentsListPage.class).info(CLASS_NAME + "-" + "Add icon clicked successfully");
+        } catch (Exception e) {
+            BaseTest.getErrorLogger().error(CLASS_NAME + "-" + "failed to click Add icon", e);
+            throw e;
+        }
+    }
+
+    public void clickOnSortIcon() {
+        try {
+            clickCustom(sortIcon, "Sort Icon", TIMEOUT, DriverManager.getMobileDriver());
+            BaseTest.getLogger(AgentsListPage.class).info(CLASS_NAME + "-" + "Sort icon clicked successfully");
+        } catch (Exception e) {
+            BaseTest.getErrorLogger().error(CLASS_NAME + "-" + "failed to click Sort icon", e);
+            throw e;
+        }
+    }
+
+    public void enterDataIntoSearchBar(String agentData) {
+        try {
+            sendKeys(searchBar, "Search Bar", agentData, TIMEOUT, DriverManager.getMobileDriver());
+            BaseTest.getLogger(AgentsListPage.class).info(CLASS_NAME + "-" + "agent search data enetred successfully");
+        } catch (Exception e) {
+            BaseTest.getErrorLogger().error(CLASS_NAME + "-" + "failed to enter data in agent search bar", e);
+            throw e;
+        }
+    }
+
+    public void clickOnFirstAgent() {
+        try {
+            clickCustom(firstAgent, "First Agent", TIMEOUT, DriverManager.getMobileDriver());
+            BaseTest.getLogger(AgentsListPage.class).info(CLASS_NAME + "-" + "Agent clicked successfully");
+        } catch (Exception e) {
+            BaseTest.getErrorLogger().error(CLASS_NAME + "-" + "failed to click Agent", e);
+            throw e;
+        }
+    }
+    
+    public void clickOnSaveButton() {
+        try {
+            waitForElementVisibility(saveButton, TIMEOUT, DriverManager.getMobileDriver());
+            clickCustom(saveButton, "Save Button", TIMEOUT, DriverManager.getMobileDriver());
+            BaseTest.getLogger(AgentsListPage.class).info(CLASS_NAME + "-" + "Save clicked successfully");
+        } catch (Exception e) {
+            BaseTest.getErrorLogger().error(CLASS_NAME + "-" + "failed to click Save", e);
+            throw e;
+        }
+    }
+
+    public String createNewAgent(String platform) {
+    	
+    	if(platform.equalsIgnoreCase("aandroid"))
+    	{
+        clickOnAddIcon();
+
+        Faker faker = new Faker();
+        String name = faker.name().firstName();
+        String mobile = faker.phoneNumber().cellPhone().replaceAll("[^0-9]", "");
+        if (mobile.length() > 10) {
+            mobile = mobile.substring(0, 10); // Truncate to 10 digits
+        } else if (mobile.length() < 10) {
+            // Pad with random digits if less than 10 (optional, adjust as needed)
+            while (mobile.length() < 10) {
+                mobile += faker.number().digit();
+            }
+        }
+        String email = name + "@email.com";
+        try {
+            sendKeys(addName, "Agent Name", name, TIMEOUT, DriverManager.getMobileDriver());
+            BaseTest.getLogger(AgentsListPage.class).info(CLASS_NAME + "-" + "agent name entered successfully");
+        } catch (Exception e) {
+            BaseTest.getErrorLogger().error(CLASS_NAME + "-" + "failed to enter agent name", e);
+            throw e;
+        }
+        try {
+            clickCustom(addNumber, "addNum", TIMEOUT, DriverManager.getMobileDriver());
+            sendKeys(addNumber, "Agent Number", mobile, TIMEOUT, DriverManager.getMobileDriver());
+            BaseTest.getLogger(AgentsListPage.class).info(CLASS_NAME + "-" + "agent number entered successfully");
+            hideKeyboard(DriverManager.getMobileDriver());
+            DriverManager.getMobileDriver().navigate().back();
+} catch (Exception e) {
+            BaseTest.getErrorLogger().error(CLASS_NAME + "-" + "failed to enter agent number", e);
+            throw e;
+        }
+        try {
+            scrollByText("Email", DriverManager.getMobileDriver(),BaseTest.platform);
+            sendKeys(addEmail, "Agent Email", email, TIMEOUT, DriverManager.getMobileDriver());
+            BaseTest.getLogger(AgentsListPage.class).info(CLASS_NAME + "-" + "agent email entered successfully");
+            DriverManager.getMobileDriver().navigate().back();
+        } catch (Exception e) {
+            BaseTest.getErrorLogger().error(CLASS_NAME + "-" + "failed to enter agent email", e);
+            throw e;
+        }
+        return name;
+    }
+    
+    else {
+    	{
+            clickOnAddIcon();
+
+            Faker faker = new Faker();
+            String name = faker.name().firstName();
+            String mobile = faker.phoneNumber().cellPhone().replaceAll("[^0-9]", "");
+            if (mobile.length() > 10) {
+                mobile = mobile.substring(0, 10); // Truncate to 10 digits
+            } else if (mobile.length() < 10) {
+                // Pad with random digits if less than 10 (optional, adjust as needed)
+                while (mobile.length() < 10) {
+                    mobile += faker.number().digit();
+                }
+            }
+            String email = name + "@email.com";
+            try {
+                sendKeys(addName, "Agent Name", name, TIMEOUT, DriverManager.getMobileDriver());
+                BaseTest.getLogger(AgentsListPage.class).info(CLASS_NAME + "-" + "agent name entered successfully");
+            } catch (Exception e) {
+                BaseTest.getErrorLogger().error(CLASS_NAME + "-" + "failed to enter agent name", e);
+                throw e;
+            }
+            try {
+                scrollByText("Email", DriverManager.getMobileDriver(),BaseTest.platform);
+                clickCustom(addNumber, "addNum", TIMEOUT, DriverManager.getMobileDriver());
+                sendKeys(addNumber, "Agent Number", mobile, TIMEOUT, DriverManager.getMobileDriver());
+                BaseTest.getLogger(AgentsListPage.class).info(CLASS_NAME + "-" + "agent number entered successfully");
+            } catch (Exception e) {
+                BaseTest.getErrorLogger().error(CLASS_NAME + "-" + "failed to enter agent number", e);
+                throw e;
+            }
+            try {
+               // clickCustom(addEmail, "addEmail", timeout, DriverManager.getMobileDriver());
+                sendKeys(addEmail, "Agent Email", email, TIMEOUT, DriverManager.getMobileDriver());
+                BaseTest.getLogger(AgentsListPage.class).info(CLASS_NAME + "-" + "agent email entered successfully");
+            } catch (Exception e) {
+                BaseTest.getErrorLogger().error(CLASS_NAME + "-" + "failed to enter agent email", e);
+                throw e;
+            }
+            return name;
+        }
+    	
+    	
+    }
+}}

@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Configuration status="WARN">
+  <Properties>
+    <Property name="BaseTest.getLogger(getClass()).path">logs</Property>
+  </Properties>
+
+  <Appenders>
+
+    <!-- Selenium INFO -->
+    <File name="SeleniumInfo" fileName="${BaseTest.getLogger(getClass()).path}/selenium/selenium-info.log" append="false">
+      <PatternLayout>
+        <Pattern>%d{HH:mm:ss.SSS} [%t] %-5level %logger{36} - %msg%n</Pattern>
+      </PatternLayout>
+      <Filters>
+        <ThreadContextMapFilter onMatch="NEUTRAL" onMismatch="DENY">
+          <KeyValuePair key="type" value="selenium"/>
+        </ThreadContextMapFilter>
+        <ThresholdFilter level="INFO" onMatch="ACCEPT" onMismatch="DENY"/>
+      </Filters>
+    </File>
+
+    <!-- Selenium ERROR -->
+    <File name="SeleniumError" fileName="${BaseTest.getLogger(getClass()).path}/selenium/selenium-error.log" append="false">
+      <PatternLayout>
+        <Pattern>%d{HH:mm:ss.SSS} [%t] %-5level %logger{36} - %msg%n</Pattern>
+      </PatternLayout>
+      <Filters>
+        <ThreadContextMapFilter onMatch="NEUTRAL" onMismatch="DENY">
+          <KeyValuePair key="type" value="selenium"/>
+        </ThreadContextMapFilter>
+        <ThresholdFilter level="ERROR" onMatch="ACCEPT" onMismatch="DENY"/>
+      </Filters>
+    </File>
+
+    <!-- Appium INFO -->
+    <File name="AppiumInfo" fileName="${BaseTest.getLogger(getClass()).path}/appium/appium-info.log" append="false">
+      <PatternLayout>
+        <Pattern>%d{HH:mm:ss.SSS} [%t] %-5level %logger{36} - %msg%n</Pattern>
+      </PatternLayout>
+      <Filters>
+        <ThreadContextMapFilter onMatch="NEUTRAL" onMismatch="DENY">
+          <KeyValuePair key="type" value="appium"/>
+        </ThreadContextMapFilter>
+        <ThresholdFilter level="INFO" onMatch="ACCEPT" onMismatch="DENY"/>
+      </Filters>
+    </File>
+
+    <!-- Appium ERROR -->
+    <File name="AppiumError" fileName="${BaseTest.getLogger(getClass()).path}/appium/appium-error.log" append="false">
+      <PatternLayout>
+        <Pattern>%d{HH:mm:ss.SSS} [%t] %-5level %logger{36} - %msg%n</Pattern>
+      </PatternLayout>
+      <Filters>
+        <ThreadContextMapFilter onMatch="NEUTRAL" onMismatch="DENY">
+          <KeyValuePair key="type" value="appium"/>
+        </ThreadContextMapFilter>
+        <ThresholdFilter level="ERROR" onMatch="ACCEPT" onMismatch="DENY"/>
+      </Filters>
+    </File>
+
+  </Appenders>
+
+  <Loggers>
+    <Logger name="seleniumLogger" level="info" additivity="false">
+      <AppenderRef ref="SeleniumInfo"/>
+    </Logger>
+    
+    <Logger name="seleniumLogger.error" level="info" additivity="false">
+      <AppenderRef ref="SeleniumError"/>
+    </Logger>
+
+    <Logger name="appiumLogger" level="info" additivity="false">
+      <AppenderRef ref="AppiumInfo"/>
+    </Logger>
+    
+    <Logger name="appiumLogger.error" level="info" additivity="false">
+      <AppenderRef ref="AppiumError"/>
+    </Logger>
+
+    <Root level="info">
+      <!-- No console appender -->
+    </Root>
+  </Loggers>
+</Configuration>

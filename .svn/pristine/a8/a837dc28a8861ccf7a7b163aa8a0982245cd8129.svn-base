@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE suite SYSTEM "testng-1.0.dtd">
+<suite thread-count="2" parallel="tests" name="Suite">
+	<listeners>
+		<listener class-name="reusableComponents.ListnerImplementation"/>
+	</listeners>
+  <test thread-count="2" parallel="tests" name="webTest">
+	  <parameter name="platform" value="web"></parameter>
+    <classes>
+      <class name="webTests.appLogin.VerifyUserLogin"/>
+      
+    </classes>
+  </test> <!-- Test -->
+  
+  <test thread-count="2" parallel="tests" name="mobileTest">
+	   <parameter name="platform" value="mobile"></parameter>
+	<parameter name="udid" value="OVFYJFJRROW4PFZ5"/>
+	<parameter name="platformType" value="android"/>
+    <classes>
+      
+      <class name="mobileTests.Master.Products.VerifyProductCreationTest"/>
+    </classes>
+  </test> <!-- Test -->
+</suite> <!-- Suite -->

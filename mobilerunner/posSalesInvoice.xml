@@ -1,0 +1,129 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+<suite name="Suite">
+	<listeners>
+		<listener class-name="reusableComponents.ListnerImplementation"></listener>
+	</listeners>
+  <test thread-count="5" name="Test">
+	   <parameter name="platform" value="mobile"></parameter>
+	<parameter name="udid" value="OVFYJFJRROW4PFZ5"/>
+	<parameter name="platformType" value="android"/>
+    <classes>
+      <class name="mobileTests.Transaction.Invoices.POS_SalesInvoiceTest">
+		  <methods>
+			  <exclude name="createInvoiceWithNewB2BCustomerAndCompletePaymentAndStockValidationTest"></exclude>
+			  <exclude name="createInvoiceWithExistingB2BCustomerAndCompletePaymentAndStockValidationTest"></exclude>
+			  <exclude name="createInvoiceWithExistingB2CCustomerAndCompletePaymentAndStockValidationTest"></exclude>
+			  <exclude name="createInvoiceWithoutCustomerAndCompletePaymentAndStockValidationTest"></exclude>
+			  <exclude name="createInvoiceWithNewProductAndCustomerAndCompletePaymentAndStockValidationTest"></exclude>
+			  <exclude name="createInvoiceWithNewProductAndSamePriceCatalogueAndCompletePaymentAndStockValidationTest"></exclude>
+			  <exclude name="createInvoiceWithNewProductAndDifferentPriceCatalogueAndCompletePaymentAndStockValidationTest"></exclude>
+			  <exclude name="createInvoiceWithCustomerDiscountProductAndStockValidationTest"></exclude>
+			  <exclude name="createDueInvoiceWithNewB2BCustomerAndStockValidationTest"></exclude>
+			  <exclude name="createDueInvoiceWithNewB2CCustomerAndStockValidationTest"></exclude>
+			  <exclude name="createDueInvoiceWithExistingB2BCustomerAndStockValidationTest"></exclude>
+			  <exclude name="createDueInvoiceWithExistingB2CCustomerAndStockValidationTest"></exclude>
+			  <exclude name="createDueInvoiceWithNewItemAndB2CCustomerAndStockValidationTest"></exclude>
+			  <exclude name="createHoldInvoiceWithNewItemAndWithOutCustomerTest"></exclude>
+			  <exclude name="createHoldInvoiceWithExistingB2BCustomerAndStockValidationTest"></exclude>
+			  <exclude name="createHoldInvoiceWithExistingB2CCustomerAndStockValidationTest"></exclude>
+			  <exclude name="createPartialInvoiceWithNewB2BCustomerCompletePaymentAndValidateStockTest"></exclude>
+			  <exclude name="createPartialInvoiceWithNewB2CCustomerCompletePaymentAndValidateStockTest"></exclude>
+			  <exclude name="recallDueInvoiceWithExistingB2CCustomerAndStockValidationTest"></exclude>
+			  <exclude name="createInvoiceWith_ItemLevelPercentageDiscount_And_Tax_ExistingB2CCustomer_AndStockValidationTest"></exclude>
+			  <exclude name="createInvoiceWith_ItemLevelPercentageDiscount_And_Tax_ExistingB2BCustomer_AndStockValidationTest"></exclude>
+			  <exclude name="createInvoiceWith_ItemLevelFixedDiscount_And_Tax_ExistingB2CCustomer_AndStockValidationTest"></exclude>
+			  <exclude name="createInvoiceWith_ItemLevelFixedDiscount_And_Tax_ExistingB2BCustomer_AndStockValidationTest"></exclude>
+			  <exclude name="clearCartFunctionalityTest"></exclude>
+			  <exclude name="createInvoiceWith_InvoiceLevelPercentageDiscount_And_Tax_ExistingB2CCustomer_AndStockValidationTest"></exclude>
+			  <exclude name="createInvoiceWith_InvoiceLevelPercentageDiscount_And_Tax_ExistingB2BCustomer_AndStockValidationTest"></exclude>
+			  <exclude name="createInvoiceWith_InvoiceLevelFixedDiscount_And_Tax_ExistingB2CCustomer_AndStockValidationTest"></exclude>
+			  <exclude name="createInvoiceWith_InvoiceLevelFixedDiscount_And_Tax_ExistingB2BCustomer_AndStockValidationTest"></exclude>
+			  <exclude name="createInvoiceWith_InvoiceLevelRuleDiscount_And_Tax_ExistingB2BCustomer_AndStockValidationTest"></exclude>
+			  <exclude name="createInvoiceWith_InvoiceLevelRuleDiscount_And_Tax_ExistingB2CCustomer_AndStockValidationTest"></exclude>
+			  <exclude name="recallInvoiceWith_ItemLevelPercentageDiscount_And_Tax_ExistingB2CCustomer_AndStockValidationTest"></exclude>
+			  <exclude name="recallInvoiceWith_ItemLevelPercentageDiscount_And_Tax_ExistingB2BCustomer_AndStockValidationTest"></exclude>
+			  <exclude name="editInvoiceWith_ItemLevelPercentageDiscount_And_Tax_ExistingB2CCustomer_AndStockValidationTest"></exclude>
+			  <exclude name="editInvoiceWith_ItemLevelPercentageDiscount_And_Tax_ExistingB2BCustomer_AndStockValidationTest"></exclude>
+			  <exclude name="createInvoiceWithNewProductAndDifferentPriceCatalogueCompletePaymentAndStockValidationTest"></exclude>
+			  <exclude name="createInvoiceWithExistingB2CCustomerAndPastVoucherAndPaymentDateAndStockValidationTest"></exclude>
+			  <exclude name="createDueInvoiceWithExistingB2CCustomerAndCompletePaymentInInvoiceListStockValidationTest"></exclude>
+			  <exclude name="createDueInvoiceWithNewB2BCustomerAndCompletePaymentInCustomerDuePaymentTest"></exclude>
+			  <exclude name="createDueInvoiceWithNewB2CCustomerAndCompletePaymentInCustomerAdvanceReceivedTest"></exclude>
+			  <exclude name="createPartialInvoiceWithExistingB2CCustomerCompletePaymentAndValidateStockTest"></exclude>
+			  <exclude name="createPartialInvoiceWithExistingB2BCustomerCompletePaymentAndValidateStockTest"></exclude>
+			  <exclude name="editDueInvoiceWithExistingB2CCustomerAndAddNewProductAndCompletePaymentAndStockValidationTest"></exclude>
+			  <exclude name="recallHoldInvoiceWithoutCustomerAndStockValidationTest"></exclude>
+			  <exclude name="recallHoldInvoiceWithExistingB2BCustomerAndStockValidationTest"></exclude>
+			  <exclude name="createInvoiceWith_ItemLevelRuleDiscount_And_Tax_ExistingB2BCustomer_AndStockValidationTest"></exclude>
+			  <exclude name="createInvoiceWith_ItemLevelFixedDiscount_And_Tax_WithoutCustomer_AndStockValidationTest"></exclude>
+			  <exclude name="createInvoiceWith_ItemLevelPercentageDiscount_And_Tax_WithCustomer_AndStockValidationTest"></exclude>
+			  <exclude name="createInvoiceWith_ItemLevelRuleDiscount_And_Tax_WithoutCustomer_AndStockValidationTest"></exclude>
+			  <exclude name="createInvoiceWith_InvoiceLevelPercentageDiscount_And_Tax_WithoutCustomer_AndStockValidationTest"></exclude>
+			  <exclude name="createInvoiceWith_InvoiceLevelFixedDiscount_And_Tax_WithoutCustomer_AndStockValidationTest"></exclude>
+			  <exclude name="createInvoiceWith_InvoiceLevelRuleDiscount_And_Tax_WithoutCustomer_AndStockValidationTest"></exclude>
+			  <exclude name="createDueInvoiceWith_ItemLevelPercentageDiscount_And_Tax_ExistingB2CCustomer_AndStockValidationTest"></exclude>
+			  <exclude name="createDueInvoiceWith_ItemLevelPercentageDiscount_And_Tax_ExistingB2BCustomer_AndStockValidationTest"></exclude>
+			  <exclude name="createDueInvoiceWith_ItemLevelFixedDiscount_And_Tax_ExistingB2BCustomer_AndStockValidationTest"></exclude>
+			  <exclude name="createDueInvoiceWith_ItemLevelFixedDiscount_And_Tax_ExistingB2CCustomer_AndStockValidationTest"></exclude>
+			  <exclude name="createDueInvoiceWith_ItemLevelRuleDiscount_And_Tax_ExistingB2BCustomer_AndStockValidationTest"></exclude>
+			  <exclude name="createDueInvoiceWith_ItemLevelRuleDiscount_And_Tax_ExistingB2CCustomer_AndStockValidationTest"></exclude>
+			  <exclude name="createDueInvoiceWith_InvoiceLevelPercentageDiscount_And_Tax_ExistingB2CCustomer_AndStockValidationTest"></exclude>
+			  <exclude name="createDueInvoiceWith_InvoiceLevelPercentageDiscount_And_Tax_ExistingB2BCustomer_AndStockValidationTest"></exclude>
+			  <exclude name="createDueInvoiceWith_InvoiceLevelFixedDiscount_And_Tax_ExistingB2CCustomer_AndStockValidationTest"></exclude>
+			  <exclude name="createDueInvoiceWith_InvoiceLevelFixedDiscount_And_Tax_ExistingB2BCustomer_AndStockValidationTest"></exclude>
+			  <exclude name="createDueInvoiceWith_InvoiceLevelRuleDiscount_And_Tax_ExistingB2BCustomer_AndStockValidationTest"></exclude>
+			  <exclude name="createDueInvoiceWith_InvoiceLevelRuleDiscount_And_Tax_ExistingB2CCustomer_AndStockValidationTest"></exclude>
+			  <exclude name="editDueInvoiceWithItemLevelFixedDiscountWithExistingB2CCustomerAndAddNewProductAndCompletePaymentAndStockValidationTest"></exclude>
+			  <exclude name="editDueInvoiceWithItemLevelFixedDiscountWithExistingB2BCustomerAndAddNewProductAndCompletePaymentAndStockValidationTest"></exclude>
+			  <exclude name="recallDueInvoiceWithItemLevelFixedDiscountWithExistingB2CCustomerAndAddNewProductAndCompletePaymentAndStockValidationTest"></exclude>
+			  <exclude name="recallDueInvoiceWithItemLevelFixedDiscountWithExistingB2BCustomerAndAddNewProductAndCompletePaymentAndStockValidationTest"></exclude>
+			  <exclude name="recallDueInvoiceWithItemLevelRuleDiscountWithExistingB2CCustomerAndAddNewProductAndCompletePaymentAndStockValidationTest"></exclude>
+			  <exclude name="recallDueInvoiceWithItemLevelPercentageDiscountWithExistingB2CCustomerAndAddNewProductAndCompletePaymentAndStockValidationTest"></exclude>
+			  <exclude name="recallDueInvoiceWithItemLevelPercentageDiscountWithExistingB2BCustomerAndAddNewProductAndCompletePaymentAndStockValidationTest"></exclude>
+			  <exclude name="editDueInvoiceWith_ItemLevelPercentageDiscount_And_Tax_ExistingB2CCustomer_AndStockValidationTest"></exclude>
+			  <exclude name="editDueInvoiceWith_ItemLevelPercentageDiscount_And_Tax_ExistingB2BCustomer_AndStockValidationTest"></exclude>
+			  <exclude name="editDueInvoiceWith_InvoiceLevelPercentageDiscount_And_Tax_ExistingB2CCustomer_AndStockValidationTest"></exclude>
+			  <exclude name="editDueInvoiceWith_InvoiceLevelPercentageDiscount_And_Tax_ExistingB2BCustomer_AndStockValidationTest"></exclude>
+			  <exclude name="recallDueInvoiceWith_InvoiceLevelPercentageDiscount_And_Tax_ExistingB2BCustomer_AndStockValidationTest"></exclude>
+			  <exclude name="recallDueInvoiceWith_InvoiceLevelPercentageDiscount_And_Tax_ExistingB2CCustomer_AndStockValidationTest"></exclude>
+			  <exclude name="editDueInvoiceWith_InvoiceLevelFixedDiscount_And_Tax_ExistingB2BCustomer_AndStockValidationTest"></exclude>
+			  <exclude name="editDueInvoiceWith_InvoiceLevelFixedDiscount_And_Tax_ExistingB2CCustomer_AndStockValidationTest"></exclude>
+			  <exclude name="recallDueInvoiceWith_InvoiceLevelFixedDiscount_And_Tax_ExistingB2CCustomer_AndStockValidationTest"></exclude>
+			  <exclude name="recallDueInvoiceWith_InvoiceLevelFixedDiscount_And_Tax_ExistingB2BCustomer_AndStockValidationTest"></exclude>
+			  <exclude name="editDueInvoiceWith_InvoiceLevelRuleDiscount_And_Tax_ExistingB2CCustomer_AndStockValidationTest"></exclude>
+			  <exclude name="editDueInvoiceWith_InvoiceLevelRuleDiscount_And_Tax_ExistingB2BCustomer_AndStockValidationTest"></exclude>
+			  <exclude name="recallDueInvoiceWith_InvoiceLevelRulesDiscount_And_Tax_ExistingB2BCustomer_AndStockValidationTest"></exclude>
+			  <exclude name="recallDueInvoiceWith_InvoiceLevelRulesDiscount_And_Tax_ExistingB2CCustomer_AndStockValidationTest"></exclude>
+			  <exclude name="editDueInvoiceWithExistingB2CCustomerAndCompletePaymentAndStockValidationTest"></exclude>
+			  <exclude name="paymentDueInvoiceWithExistingB2CCustomerAndCompletePaymentAndStockValidationTest"></exclude>			  
+			  <exclude name="createInvoiceWithQuickAddProductAndWithNewRuntimeB2CCustomer_CompletePaymentAndStockValidationTest"></exclude>
+			  <exclude name="createInvoiceWithQuickAddProductAndWithNewRuntimeB2BCustomer_CompletePaymentAndStockValidationTest"></exclude>
+			  <exclude name="createInvoiceWithQuickAddProductAndWithNewRuntimeB2BCustomerInSpecialOfferPriceCatalogue_CompletePaymentAndStockValidationTest"></exclude>
+			  <exclude name="createInvoiceWithQuickAddProductAndWithNewRuntimeB2CCustomerInSpecialOfferPriceCatalogue_CompletePaymentAndStockValidationTest"></exclude>
+			  <exclude name="createProductWithCategoryBrandDepartmentDiscountAndValidateInvoiceAndInventoryTest"></exclude>
+			  <exclude name="editDueInvoiceByDecreasingItemQuantityWithExistingB2CCustomerAndAddNewProductAndCompletePaymentAndStockValidationTest"></exclude>
+			  <exclude name="createInvoiceWithItemDiscountAndValidateMSPWarningTest"></exclude>
+			  <exclude name="verifyMSPWarningWhenCustomerDiscountMakesInvoiceAmountBelowMSPTest"></exclude>
+			  <exclude name="verifyCreditLimitWarningWhenCreatingDueInvoiceTest"></exclude>
+			  <exclude name="deleteCreatedInvoiceAndStockValidationTest"></exclude>
+			  <exclude name="createInvoiceWithZeroPriceProductTest"></exclude>
+			  <exclude name="createInvoiceWith_InvoiceLevelPromocodeDiscount_And_Tax_ExistingB2CCustomer_AndStockValidationTest"></exclude>
+			  <exclude name="createInvoiceWith_InvoiceLevelPromocodeDiscount_And_Tax_WithoutCustomer_AndStockValidationTest"></exclude>
+			  <exclude name="createDueInvoiceWith_InvoiceLevelPromocodeDiscount_And_Tax_WithB2BCustomer_AndStockValidationTest"></exclude>
+			  <exclude name="editDueInvoiceWith_InvoiceLevelPromocodeDiscount_And_Tax_WithB2BCustomer_AndStockValidationTest"></exclude>
+			  <exclude name="searchBarValidationInListScreenTest"></exclude>
+			  <exclude name="verifyInvoicePopularProductTest"></exclude>
+			  <exclude name="verifyCustomerSearchBarValidationInBillingTest"></exclude>
+			  <exclude name="verifySortingFunctionalityByPrice"></exclude>
+			  <exclude name="verifySortingFunctionalityByName"></exclude>
+			  <exclude name="verifySortingFunctionalityByDateInInvoiceListTest"></exclude>
+			  <exclude name="verifySortingFunctionalityByAmountInInvoiceListTest"></exclude>
+			  <exclude name="createInvoiceWithExistingB2BCustomerAndBySelectingAgentNameInCompletePaymentScreenAndStockValidationTest"></exclude>
+			  <include name="validateBatchProductInvoiceAndStockValidationTest"></include>
+			  
+		  </methods>
+      </class>
+    </classes>
+  </test> <!-- Test -->
+</suite> <!-- Suite -->

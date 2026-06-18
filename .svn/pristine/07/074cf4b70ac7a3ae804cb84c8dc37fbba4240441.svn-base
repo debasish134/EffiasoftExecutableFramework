@@ -1,0 +1,121 @@
+package mobilePages.Master.Departments;
+
+import org.openqa.selenium.By;
+import org.openqa.selenium.WebElement;
+import org.openqa.selenium.support.PageFactory;
+import org.testng.Assert;
+
+import io.appium.java_client.pagefactory.AndroidFindBy;
+import io.appium.java_client.pagefactory.AppiumFieldDecorator;
+import io.appium.java_client.pagefactory.iOSXCUITFindBy;
+import mobilePages.Master.ProductBrands.ProductBrandListPage;
+import mobilePages.Master.ProductCategories.ProductCategoriesListPage;
+import mobilePages.Master.ProductCategories.ProductCategoryCreationPage;
+import reusableComponents.BaseTest;
+import reusableComponents.DriverManager;
+import reusableComponents.IpathConstant;
+import reusableComponents.PropertyFileUtility;
+import reusableComponents.WebDriverUtility;
+
+public class DepartmentListPage extends WebDriverUtility {
+	String CLASS_NAME = Thread.currentThread().getStackTrace()[1].getClassName();
+
+	
+	@AndroidFindBy(id = "cloud.effiasoft.justbillingstd:id/action_search")private WebElement searchIocn;
+	@AndroidFindBy(xpath="//android.widget.EditText[@resource-id=\"cloud.effiasoft.justbillingstd:id/etSearchView\"]")
+    private WebElement searchBar;
+
+	@AndroidFindBy(id = "cloud.effiasoft.justbillingstd:id/action_add")
+	@iOSXCUITFindBy(xpath="//XCUIElementTypeButton[@name=\"iconsAddDark 1\"]")
+	private WebElement addIcon;
+	
+	@AndroidFindBy(id = "cloud.effiasoft.justbillingstd:id/action_sort")private WebElement sortingAndActionsIocn;
+	
+	@AndroidFindBy(accessibility = "Navigate up")
+	@iOSXCUITFindBy(xpath="//XCUIElementTypeButton[@name=\"iconsBackDark\"]")
+	private WebElement backIcon;
+	
+	
+	public DepartmentListPage() {
+		PageFactory.initElements(new AppiumFieldDecorator(DriverManager.getMobileDriver()), this);
+	}
+	
+	String TIMEOUT=new PropertyFileUtility().getPropertyFileData("timeout", IpathConstant.propertyFIlepath);
+	
+	
+	public void clickOnSearchIcon() {
+		try {
+			clickCustom(searchIocn, "search back icon", TIMEOUT, DriverManager.getMobileDriver());
+			BaseTest.getLogger(ProductBrandListPage.class).info(CLASS_NAME+"-"+"brand search icon clicked successfully");
+		} catch (Exception e) {
+			BaseTest.getErrorLogger().error(CLASS_NAME+"-"+"failed to click brand search icon",e);
+			throw e;
+		}
+	}
+	
+
+	public void enterDataIntoSearchBar(String productbrandName) {
+		try {
+			sendKeys(searchBar, "searchbar", productbrandName, TIMEOUT, DriverManager.getMobileDriver());
+			BaseTest.getLogger(ProductCategoryCreationPage.class).info(CLASS_NAME+"-"+"description value entered successful");
+
+		} catch (Exception e) {
+			BaseTest.getErrorLogger().error(CLASS_NAME+"-"+"failed to click brand searchBar ",e);
+			throw e;
+		}
+	}
+	
+	public void clickOnDepartmentAddIcon() {
+		try {
+			clickCustom(addIcon, "New brand creation Add icon", TIMEOUT, DriverManager.getMobileDriver());
+			BaseTest.getLogger(ProductCategoriesListPage.class).info(CLASS_NAME+"-"+"New brand creation Add icon clicked successfully");
+		} catch (Exception e) {
+			BaseTest.getErrorLogger().error(CLASS_NAME+"-"+"failed to click brand creation add icon",e);
+			throw e;
+		}
+	}
+	
+	public void clickOnDepartmentBackIcon() {
+		try {
+			clickCustom(backIcon, "brand back icon", TIMEOUT, DriverManager.getMobileDriver());
+			BaseTest.getLogger(ProductCategoriesListPage.class).info(CLASS_NAME+"-"+"brand back icon clicked successfully");
+		} catch (Exception e) {
+			BaseTest.getErrorLogger().error(CLASS_NAME+"-"+"failed to click brand back icon",e);
+			throw e;
+		}
+	}
+	
+	
+	
+	public void selectDepartment(String department, String platform) {
+		if(platform.equalsIgnoreCase("android"))
+		{
+		
+		try {
+			
+			By paymentLocator =By.xpath("//android.widget.TextView[@text='" + department + "']");
+			waitForElementVisibility(DriverManager.getMobileDriver().findElement(paymentLocator), TIMEOUT,
+					DriverManager.getMobileDriver());
+			WebElement ele = DriverManager.getMobileDriver().findElement(paymentLocator);
+			//clickCustom(ele, "payment mode selected", timeout, DriverManager.getMobileDriver());
+			String Brandnametext=getAttributeValue(ele, DriverManager.getMobileDriver(), TIMEOUT, "name");
+			Assert.assertEquals(Brandnametext, department);
+
+			BaseTest.getLogger(ProductBrandListPage.class)
+					.info(CLASS_NAME + "-" + "payment mode" + department + "clicked successfully");
+
+		} catch (Exception e) {
+			BaseTest.getErrorLogger().error(CLASS_NAME + "-" + "Failed to click on payment mode '" + department + "'",
+					e);
+			throw e;
+		}
+		}
+		
+		else {
+			
+		}
+	}
+
+	
+
+}

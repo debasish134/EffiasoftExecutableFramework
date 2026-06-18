@@ -1,0 +1,254 @@
+package webPages.Master.ProductBrand;
+
+import org.openqa.selenium.By;
+import org.openqa.selenium.WebElement;
+import org.openqa.selenium.support.FindBy;
+import org.openqa.selenium.support.PageFactory;
+import org.testng.Assert;
+
+import commonClass.GenericMethods;
+import io.appium.java_client.pagefactory.AppiumFieldDecorator;
+import mobilePages.Master.ProductBrands.ProductBrandListPage;
+import mobilePages.Master.ProductCategories.ProductCategoriesListPage;
+import reusableComponents.BaseTest;
+import reusableComponents.DriverManager;
+import reusableComponents.IpathConstant;
+import reusableComponents.PropertyFileUtility;
+import reusableComponents.WebDriverUtility;
+
+public class BO_BrandListPage extends WebDriverUtility {
+	String CLASS_NAME = Thread.currentThread().getStackTrace()[1].getClassName();
+	//Created By Priyanka Z 10-03-2026
+	// Header elements
+		@FindBy(xpath = "//div[@id = 'body_parentCallbackPanel_ParentGrid_btnAdd_CD']")
+		WebElement btnAdd;
+		@FindBy(xpath = "//input[@id = 'body_parentCallbackPanel_ParentGrid_txt_CustomSearch_I']")
+		WebElement txtSearchBox;
+		@FindBy(xpath = "//td[@id = 'body_parentCallbackPanel_ParentGrid_txt_CustomSearch_B1']")
+		WebElement imgSearchIcon;
+		@FindBy(xpath = "//td[@id = 'body_parentCallbackPanel_ParentGrid_txt_CustomSearch_B0']")
+		WebElement clearSearchIcon;
+		@FindBy(xpath = "//div[@id = 'body_parentCallbackPanel_ParentGrid_refreshCallback_btnRefresh_CD']")
+		WebElement btnRefresh;
+		@FindBy(xpath = "//div[@id = 'body_parentCallbackPanel_ParentGrid_menuSettings_DXI0_T']")
+		WebElement btnSetting;
+		@FindBy(xpath = "//div[@id = 'body_parentCallbackPanel_ParentGrid_menuExport_DXI0_T']")
+		WebElement btnExport;
+		@FindBy(xpath = "//div[@id = 'body_parentCallbackPanel_ParentGrid_menuUtilities_DXI0_T']")
+		WebElement btnMisc;
+		//Created By Priyanka Z 10-03-2026
+		@FindBy(id = "body_parentCallbackPanel_ParentGrid_txt_CustomSearch_I")private WebElement searchBar;
+		@FindBy(id = "body_parentCallbackPanel_ParentGrid_txt_CustomSearch_B1Img")private WebElement searchIcon;
+		@FindBy(id = "body_parentCallbackPanel_ParentGrid_appGrid_DXCBtn0Img")
+		private WebElement editIcon;
+		//Created By Priyanka Z 10-03-2026
+		@FindBy(id = "body_parentCallbackPanel_ParentGrid_appGrid_cell0_6_Brand_0")
+		private WebElement searchedBrand;
+
+		public BO_BrandListPage()		
+	{
+		PageFactory.initElements(DriverManager.getWebDriver(), this);
+	}
+	
+		String TIMEOUT=new PropertyFileUtility().getPropertyFileData("timeout", IpathConstant.propertyFIlepath);
+
+	
+		
+		//Created By Priyanka Z 10-03-2026
+		public void clickOnBrandAddIcon() {
+			try {
+				   threadSleep(new PropertyFileUtility().getPropertyFileData("threadSleeptime", IpathConstant.propertyFIlepath));
+				clickCustom(btnAdd, "New brand creation Add icon", TIMEOUT, DriverManager.getWebDriver());
+				BaseTest.getLogger(BO_BrandListPage.class).info(CLASS_NAME+"-"+"New brand creation Add icon clicked successfully");
+			} catch (Exception e) {
+				BaseTest.getErrorLogger().error(CLASS_NAME+"-"+"failed to click brand creation add icon",e);
+				throw e;
+			}
+		}
+		
+		
+		
+		//Created By Priyanka Z 10-03-2026
+		public void clearSerachBar() {
+			try {
+				   threadSleep(new PropertyFileUtility().getPropertyFileData("threadSleeptime", IpathConstant.propertyFIlepath));
+				clearCustom(searchBar, "clear Search", TIMEOUT, DriverManager.getWebDriver());
+				BaseTest.getLogger(BO_BrandListPage.class).info(CLASS_NAME+"-"+"clear Search Icon clicked successfully");
+			} catch (Exception e) {
+				BaseTest.getErrorLogger().error(CLASS_NAME+"-"+"failed to click clear Search Icon",e);
+				throw e;
+			}
+		}
+		
+		
+		//Created By Priyanka Z 10-03-2026
+
+		public void enterDataIntoSearchBar(String discountOption) {
+			try {
+				   threadSleep(new PropertyFileUtility().getPropertyFileData("threadSleeptime", IpathConstant.propertyFIlepath));
+				sendKeys(searchBar, "txtSearchBox", discountOption, TIMEOUT, DriverManager.getWebDriver());
+				BaseTest.getLogger(BO_BrandListPage.class).info(CLASS_NAME+"-"+"txtSearchBox value entered successful");
+
+			} catch (Exception e) {
+				BaseTest.getErrorLogger().error(CLASS_NAME+"-"+"failed to enter txtSearchBox value",e);
+				throw e;
+			}
+		}
+		
+		
+
+		//Created By Priyanka Z 10-03-2026
+		public void clickOnSearchIcon() {
+			try {
+				   threadSleep(new PropertyFileUtility().getPropertyFileData("threadSleeptime", IpathConstant.propertyFIlepath));
+				clickCustom(searchIcon, " Search Icon", TIMEOUT, DriverManager.getWebDriver());
+				BaseTest.getLogger(BO_BrandListPage.class).info(CLASS_NAME+"-"+" Search Icon clicked successfully");
+			} catch (Exception e) {
+				BaseTest.getErrorLogger().error(CLASS_NAME+"-"+"failed to click  Search Icon",e);
+				throw e;
+			}
+		}
+	
+		
+		
+		//Created By Priyanka Z 10-03-2026
+				public void clickOnEditIcon() {
+					try {
+						   threadSleep(new PropertyFileUtility().getPropertyFileData("threadSleeptime", IpathConstant.propertyFIlepath));
+						clickCustom(editIcon, " edit Icon", TIMEOUT, DriverManager.getWebDriver());
+						BaseTest.getLogger(BO_BrandListPage.class).info(CLASS_NAME+"-"+" edit Icon clicked successfully");
+					} catch (Exception e) {
+						BaseTest.getErrorLogger().error(CLASS_NAME+"-"+"failed to click  edit Icon",e);
+						throw e;
+					}
+				}
+				
+				
+				
+				
+		//Created By Priyanka Z 10-03-2026
+		public void Check_Element_Display() {			
+			frameByIndex(3);
+			try {
+				
+				waitForElementVisibility(btnAdd, TIMEOUT, DriverManager.getWebDriver());
+				BaseTest.getLogger(BO_BrandListPage.class).info(CLASS_NAME+"-"+"Add Button is displaying ");
+
+			}
+			catch (Exception e) {
+				BaseTest.getErrorLogger().error(CLASS_NAME+"-"+" Add Button is not displaying",e);
+				throw e;
+			}			
+			
+			
+               try {
+				
+				waitForElementVisibility(txtSearchBox, TIMEOUT, DriverManager.getWebDriver());
+				BaseTest.getLogger(BO_BrandListPage.class).info(CLASS_NAME+"-"+"SearchBox Button is displaying ");
+
+			}
+			catch (Exception e) {
+				BaseTest.getErrorLogger().error(CLASS_NAME+"-"+" SearchBoxis not displaying",e);
+				throw e;
+			}	
+			
+               
+               try {
+   				
+   				waitForElementVisibility(imgSearchIcon, TIMEOUT, DriverManager.getWebDriver());
+   				BaseTest.getLogger(BO_BrandListPage.class).info(CLASS_NAME+"-"+"SearchIcon Button is displaying ");
+
+   			}
+   			catch (Exception e) {
+   				BaseTest.getErrorLogger().error(CLASS_NAME+"-"+" Image Search Icon not displaying",e);
+   				throw e;
+   			}	
+   			
+               try {
+      				
+      				waitForElementVisibility(clearSearchIcon, TIMEOUT, DriverManager.getWebDriver());
+      				BaseTest.getLogger(BO_BrandListPage.class).info(CLASS_NAME+"-"+"Image Search Cancel Icon  is displaying ");
+
+      			}
+      			catch (Exception e) {
+      				BaseTest.getErrorLogger().error(CLASS_NAME+"-"+" Image Search Cancel Icon not displaying",e);
+      				throw e;
+      			}	
+      			 
+               try {
+     				
+     				waitForElementVisibility(btnRefresh, TIMEOUT, DriverManager.getWebDriver());
+     				BaseTest.getLogger(BO_BrandListPage.class).info(CLASS_NAME+"-"+"Refresh Button is displaying ");
+
+     			}
+     			catch (Exception e) {
+     				BaseTest.getErrorLogger().error(CLASS_NAME+"-"+" Refresh Button not displaying",e);
+     				throw e;
+     			}
+               try {
+    				
+    				waitForElementVisibility(btnSetting, TIMEOUT, DriverManager.getWebDriver());
+    				BaseTest.getLogger(BO_BrandListPage.class).info(CLASS_NAME+"-"+"Setting Button is displaying ");
+
+    			}
+    			catch (Exception e) {
+    				BaseTest.getErrorLogger().error(CLASS_NAME+"-"+" Setting Button not displaying",e);
+    				throw e;
+    			}
+			
+               try {
+   				
+   				waitForElementVisibility(btnExport, TIMEOUT, DriverManager.getWebDriver());
+   				BaseTest.getLogger(BO_BrandListPage.class).info(CLASS_NAME+"-"+"Export Button is displaying ");
+
+   			}
+   			catch (Exception e) {
+   				BaseTest.getErrorLogger().error(CLASS_NAME+"-"+" Export Button not displaying",e);
+   				throw e;
+   			}
+			
+               try {
+      				
+      				waitForElementVisibility(btnMisc, TIMEOUT, DriverManager.getWebDriver());
+      				BaseTest.getLogger(BO_BrandListPage.class).info(CLASS_NAME+"-"+"Misc Button is displaying ");
+
+      			}
+      			catch (Exception e) {
+      				BaseTest.getErrorLogger().error(CLASS_NAME+"-"+" Misc Button not displaying",e);
+      				throw e;
+      			}
+		}
+		
+		
+		
+		
+		//Created By Priyanka Z 10-03-2026
+		public void validatedCreatedBrand(String productBrand) {
+			
+			
+		try {
+				threadSleep(
+						new PropertyFileUtility().getPropertyFileData("threadSleeptime", IpathConstant.propertyFIlepath));
+				threadSleep(
+						new PropertyFileUtility().getPropertyFileData("threadSleeptime", IpathConstant.propertyFIlepath));
+				new GenericMethods().fn_WebElement_Highlight("Web", searchedBrand);
+	 
+				String actual = getElementText(searchedBrand, DriverManager.getWebDriver(), TIMEOUT);
+				Assert.assertEquals(actual, productBrand);
+	 
+				BaseTest.getLogger(BO_BrandListPage.class)
+						.info(CLASS_NAME + "-" + "successfully verified category");
+				DriverManager.getWebDriver().switchTo().parentFrame();
+
+			} catch (Exception e) {
+				BaseTest.getErrorLogger().error(CLASS_NAME + "-" + "failed to verify category ", e);
+				throw e;
+			}
+			
+	
+	
+	
+	
+			}
+	
+}

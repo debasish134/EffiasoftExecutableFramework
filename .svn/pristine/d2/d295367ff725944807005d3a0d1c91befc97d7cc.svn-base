@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+<suite name="Suite">
+	<listeners>
+		<listener class-name="reusableComponents.ListnerImplementation"/>
+	</listeners>
+  <test thread-count="5" name="Test">
+	   <parameter name="platform" value="web"></parameter>
+    <classes>
+      <class name="JBBackOffice_Masters.BackOffice_DashboardPage_UnitTest"/>
+      <class name="JBBackOffice_Masters.BackOffice_DiscountRulesPage_UnitTest"/>
+      <class name="JBBackOffice_Masters.LoginTest"/>
+      <class name="JBBackOffice_Masters.BackOffice_Productspage_UnitTest"/>
+      <class name="JBBackOffice_Masters.BackOffice_AdjustmentsTypes_UnitTest"/>
+      <class name="JBBackOffice_Masters.BackOffice_GiftVouchersPage_UnitTest"/>
+      <class name="JBBackOffice_Masters.BackOffice_LoyaltyRulesPage_UnitTest"/>
+      <class name="JBBackOffice_Masters.BackOffice_PriceCatalogsPage_UnitTest"/>
+      <class name="JBBackOffice_Masters.BackOffice_ReferralRulesPage_UnitTest"/>
+      <class name="JBBackOffice_Masters.BackOffice_LoginPage_UnitTest"/>
+      <class name="JBBackOffice_Masters.BackOffice_CustomerSegmentsPage_UnitTest"/>
+      <class name="JBBackOffice_Masters.BackOffice_BrandPage_UnitTest"/>
+      <class name="JBBackOffice_Masters.BackOffice_Customer_UnitTest"/>
+      <class name="JBBackOffice_Masters.BackOffice_SuppliersPage_UnitTest"/>
+      <class name="JBBackOffice_Masters.BackOffice_LoyaltyTypesPage_UnitTest"/>
+      <class name="JBBackOffice_Masters.BackOffice_ZoneMasterPage_UnitTest"/>
+      <class name="JBBackOffice_Masters.BackOffice_ProductCategorypage_UnitTest"/>
+      <class name="JBBackOffice_Masters.BackOffice_Categorypage_UnitTest"/>
+      <class name="JBBackOffice_Masters.BackOffice_MeasurementUnitPage_UnitTest"/>
+    </classes>
+  </test> <!-- Test -->
+</suite> <!-- Suite -->
